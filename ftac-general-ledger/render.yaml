@@ -1,0 +1,30 @@
+# Render Blueprint: one click makes the web server and its PostgreSQL database.
+# In Render choose New > Blueprint and pick the GitHub repository that holds this file.
+services:
+  - type: web
+    name: ftac-general-ledger
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ftac-ledger-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_NAME
+        sync: false
+
+databases:
+  - name: ftac-ledger-db
+    plan: free
+    databaseName: ledger
