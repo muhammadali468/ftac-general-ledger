@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" type="image/png" href="favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Client General Ledger</title>
+<title>FTA Consultancy – General Ledger</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -21,12 +22,13 @@ header{padding:18px 16px 10px;max-width:1240px;margin:0 auto;display:flex;flex-w
 header h1{font-weight:300;font-size:clamp(28px,5vw,42px);line-height:1.05;margin:0}
 header p{margin:4px 0 0;color:var(--muted);font-size:14px}
 #clientSel{min-width:220px;max-width:100%}
+.brand{display:flex;align-items:center;gap:14px}.logo{width:64px;height:auto;background:#fff;border-radius:10px;padding:4px;flex:none}
 nav{display:flex;overflow-x:auto;gap:4px;padding:0 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
 nav button{background:none;border:0;padding:12px 12px;min-height:44px;font:500 15px Inter,sans-serif;color:var(--muted);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
 nav button.on{color:var(--ink);border-bottom-color:var(--rose)}
 </style>
 <header>
-  <div><h1>General Ledger</h1><p id="status">Connecting…</p></div>
+  <div class="brand"><img src="logo.png" alt="FTA Consultancy logo" class="logo"><div><h1>General Ledger</h1><p id="status">Connecting…</p></div></div>
   <div class="row" id="topRight" style="display:none"><div><label for="clientSel">Client</label><br><select id="clientSel"></select></div>
   <button class="btn sec sm" id="pwBtn" type="button">Change password</button><button class="btn sec sm" id="outBtn" type="button">Sign out</button></div>
 </header>
