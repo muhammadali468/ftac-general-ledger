@@ -3,9 +3,8 @@
 
 <head>
   <meta charset="UTF-8">
-  <link rel="icon" type="image/png" href="favicon.png">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FTA Consultancy – General Ledger</title>
+  <title>Client General Ledger</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -93,21 +92,6 @@
       max-width: 100%
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px
-    }
-
-    .logo {
-      width: 64px;
-      height: auto;
-      background: #fff;
-      border-radius: 10px;
-      padding: 4px;
-      flex: none
-    }
-
     nav {
       display: flex;
       overflow-x: auto;
@@ -138,17 +122,14 @@
     }
   </style>
   <header>
-    <div class="brand"><img src="logo.png" alt="FTA Consultancy logo" class="logo">
+    <div style="display:flex;gap:14px;align-items:center"><img id="hdrLogo" alt="Firm logo" hidden
+        style="max-height:56px;max-width:140px;background:#fff;border-radius:8px;padding:4px">
       <div>
         <h1>General Ledger</h1>
-        <p id="status">Connecting…</p>
+        <p id="status">Connecting to saved books…</p>
       </div>
     </div>
-    <div class="row" id="topRight" style="display:none">
-      <div><label for="clientSel">Client</label><br><select id="clientSel"></select></div>
-      <button class="btn sec sm" id="pwBtn" type="button">Change password</button><button class="btn sec sm" id="outBtn"
-        type="button">Sign out</button>
-    </div>
+    <div><label for="clientSel">Client</label><br><select id="clientSel"></select></div>
   </header>
   <nav id="tabs"></nav>
 
@@ -378,6 +359,32 @@
     .small {
       font-size: 13px
     }
+
+    .tw {
+      background: none;
+      border: 0;
+      color: var(--rose);
+      font-size: 17px;
+      width: 30px;
+      min-height: 30px;
+      padding: 0;
+      cursor: pointer;
+      vertical-align: middle
+    }
+
+    .paper .tw {
+      display: none
+    }
+
+    .accdd {
+      margin-top: 6px;
+      min-width: 240px;
+      max-width: 100%;
+      font-size: 15px;
+      background: #fff;
+      color: #1a0f1f;
+      border-color: #ccc
+    }
   </style>
   <main id="main">
     <div class="card">
@@ -439,6 +446,167 @@
     <div class="box" id="dlgBox"></div>
   </div>
   <div id="toast" role="status"></div>
+  <style>
+    #pv {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 5, 12, .88);
+      z-index: 25;
+      display: none;
+      overflow: auto;
+      padding: 12px
+    }
+
+    #pv.on {
+      display: block
+    }
+
+    .pvbar {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      max-width: 210mm;
+      margin: 0 auto 10px;
+      padding: 8px 0
+    }
+
+    .paper {
+      background: #fff;
+      color: #000;
+      max-width: 210mm;
+      min-height: 200mm;
+      margin: 0 auto;
+      padding: 12mm;
+      font: 13px/1.45 Arial, sans-serif;
+      border-radius: 4px
+    }
+
+    .paper table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin: 6px 0
+    }
+
+    .paper th,
+    .paper td {
+      border: 1px solid #ccc;
+      padding: 5px 6px;
+      color: #000;
+      text-align: left
+    }
+
+    .paper th {
+      background: #eee;
+      color: #000;
+      font-weight: bold
+    }
+
+    .paper .n {
+      text-align: right
+    }
+
+    .paper tr.tot td {
+      font-weight: bold;
+      border-top: 2px solid #000
+    }
+
+    .paper tr.sub td {
+      font-weight: bold
+    }
+
+    .paper tr.grp td {
+      font-weight: bold;
+      background: #f4f4f4;
+      color: #000
+    }
+
+    .paper .muted {
+      color: #555
+    }
+
+    .paper .ok,
+    .paper .bad {
+      color: #000;
+      font-weight: bold
+    }
+
+    .paper .pill {
+      background: none;
+      color: #000;
+      padding: 0
+    }
+
+    .paper .rpt-head {
+      text-align: center;
+      margin: 8px 0
+    }
+
+    .paper .rpt-head div {
+      color: #333
+    }
+
+    .paper .rpt-head h3 {
+      font-size: 17px;
+      margin: 0
+    }
+
+    .paper hr {
+      border: 0;
+      border-top: 2px solid #444
+    }
+
+    .paper .sig {
+      display: flex;
+      gap: 20px;
+      margin-top: 56px
+    }
+
+    .paper .sig span {
+      flex: 1;
+      border-top: 1px solid #000;
+      text-align: center;
+      padding-top: 4px;
+      font-size: 12px
+    }
+
+    .paper .pfoot {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 24px;
+      font-size: 11px;
+      color: #555
+    }
+
+    @media print {
+      body>*:not(#pv) {
+        display: none !important
+      }
+
+      #pv {
+        position: static;
+        display: block;
+        background: #fff;
+        padding: 0;
+        overflow: visible
+      }
+
+      .pvbar {
+        display: none !important
+      }
+
+      .paper {
+        max-width: none;
+        padding: 0;
+        min-height: 0;
+        border-radius: 0
+      }
+    }
+  </style>
+  <div id="pv" role="dialog" aria-modal="true" aria-label="Print preview"></div>
 
   <style>
     .chks {
@@ -514,19 +682,26 @@
 
   <script>
     {
-      /* ================= Server connection ================= */
-      const TKEY = 'ftac_gl_token', AKEY = 'ftac_gl_active';
-      let TOKEN = ''; try { TOKEN = localStorage.getItem(TKEY) || ''; } catch (e) { }
-      let me = null;                       // signed-in user {id,username,name,role,mustChangePassword}
-      let S = { clients: [], activeId: null };  // clients' books the user may open (with accounts and locations)
-      let booted = false;
-      const cache = {}, inflight = {};        // server replies by address, cleared after every change
+      /* ================= State & storage ================= */
+      const LKEY = 'ftac_gl_v1', AKEY = 'ftac_gl_active', OFFICE = 'office-books';
+      let db = null, dl = null, user = null, me = null, myName = '', mode = 'loading', role = 'loading';
+      let clientsLoaded = false, vLoaded = false, teamLoaded = false, savedActive = null;
+      let S = { clients: [], allClients: [], activeId: null };
+      let team = { members: {} };
+      const FIRM0 = { name: 'FTAConsultancy', address: '86A Galla Mandi Road, Okara', phone: '0321-4359990', web: 'ftacconsultancy.com', logo: '', logoW: 0, logoH: 0 };
+      let firm = { ...FIRM0 }, firmDraft = null; const FKEY = 'ftac_gl_firm';
+      const VB = {};          // vouchers by client id
+      const FK = {};          // client books by storage key
+      const keySubs = {}, keyLoaded = {};
+      const names = {};       // person id -> display name (resolved each render, never stored)
+      let unsubV = null, subFor = null;
 
       const $ = s => document.querySelector(s);
       const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       const jsq = s => esc(String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
-      const enc = encodeURIComponent;
+      const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
       const r2 = n => Math.round((+n || 0) * 100) / 100;
+      const clone = o => JSON.parse(JSON.stringify(o));
       const fmt = n => r2(n).toLocaleString('en-PK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       const fmtDC = n => Math.abs(r2(n)) < 0.005 ? '0.00' : fmt(Math.abs(n)) + (n >= 0 ? ' Dr' : ' Cr');
       const fmtAcc = n => Math.abs(r2(n)) < 0.005 ? '–' : (n < 0 ? '(' + fmt(-n) + ')' : fmt(n));
@@ -535,37 +710,33 @@
       const TYPES = ['Asset', 'Liability', 'Equity', 'Income', 'Expense'];
       const VTYPES = { JV: 'Journal Voucher', CPV: 'Cash Payment', CRV: 'Cash Receipt', BPV: 'Bank Payment', BRV: 'Bank Receipt' };
       const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-      const ROLE_LABEL = { admin: 'Admin', accountant: 'Accountant', client: 'Client' };
+      const okKey = k => typeof k === 'string' && /^[A-Za-z0-9_\-.~:@+]{1,190}$/.test(k) && k !== '.' && k !== '..';
 
-      async function api(method, path, body) {
-        let r; try { r = await fetch('/api' + path, { method, headers: { ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}), ...(TOKEN ? { Authorization: 'Bearer ' + TOKEN } : {}) }, body: body !== undefined ? JSON.stringify(body) : undefined }); }
-        catch (e) { throw new Error('Could not reach the server. Check your connection and that the ledger server is running.'); }
-        let d = null; try { d = await r.json(); } catch (e) { }
-        const msg = d && d.message ? (Array.isArray(d.message) ? d.message.join('. ') : d.message) : 'Something went wrong (' + r.status + ').';
-        if (r.status === 401 && path !== '/auth/login' && path !== '/auth/change-password') { signOut(msg); throw new Error(msg); }
-        if (r.status === 403 && /set a new password/.test(msg) && me) { me.mustChangePassword = true; render(); }
-        if (r.status === 429) throw new Error('Too many tries. Please wait a minute and try again.');
-        if (!r.ok) throw new Error(msg);
-        return d;
+      function defaultCOA() {
+        return [
+          ['1001', 'Cash in Hand', 'Asset'], ['1002', 'Cash at Bank', 'Asset'], ['1101', 'Accounts Receivable (Debtors)', 'Asset'],
+          ['1102', 'Advances & Prepayments', 'Asset'], ['1103', 'Advance Income Tax', 'Asset'], ['1104', 'Sales Tax Refundable / Input Tax', 'Asset'],
+          ['1201', 'Stock in Trade', 'Asset'], ['1501', 'Furniture & Fixtures', 'Asset'], ['1502', 'Office Equipment', 'Asset'], ['1503', 'Vehicles', 'Asset'],
+          ['1504', 'Plant & Machinery', 'Asset'], ['1599', 'Accumulated Depreciation', 'Asset'],
+          ['2001', 'Accounts Payable (Creditors)', 'Liability'], ['2002', 'Accrued Expenses', 'Liability'], ['2003', 'Sales Tax Payable', 'Liability'],
+          ['2004', 'Withholding Tax Payable', 'Liability'], ['2005', 'Income Tax Payable', 'Liability'], ['2101', 'Long Term Loan', 'Liability'],
+          ['3001', 'Capital', 'Equity'], ['3002', 'Drawings', 'Equity'], ['3003', 'Retained Earnings / Accumulated Profit', 'Equity'],
+          ['4001', 'Sales', 'Income'], ['4002', 'Service Revenue', 'Income'], ['4101', 'Other Income', 'Income'],
+          ['5001', 'Purchases / Cost of Sales', 'Expense'], ['5101', 'Salaries & Wages', 'Expense'], ['5102', 'Rent', 'Expense'],
+          ['5103', 'Electricity, Gas & Water', 'Expense'], ['5104', 'Telephone & Internet', 'Expense'], ['5105', 'Fuel & Vehicle Running', 'Expense'],
+          ['5106', 'Repair & Maintenance', 'Expense'], ['5107', 'Printing & Stationery', 'Expense'], ['5108', 'Legal & Professional Fees', 'Expense'],
+          ['5109', 'Depreciation', 'Expense'], ['5110', 'Bank Charges', 'Expense'], ['5111', 'Travelling & Conveyance', 'Expense'],
+          ['5112', 'Entertainment', 'Expense'], ['5113', 'Taxes & Duties', 'Expense'], ['5199', 'Miscellaneous Expenses', 'Expense']
+        ].map(([code, name, type]) => ({ code, name, type, location: '' }));
       }
-      function invalidate() { for (const k of Object.keys(cache)) delete cache[k]; }
-      /* Returns the server's reply for a GET address if we have it; otherwise starts fetching it and returns null. */
-      function need(path) {
-        if (path in cache) return cache[path];
-        if (!inflight[path]) { inflight[path] = api('GET', path).then(d => { cache[path] = d; }, e => { cache[path] = { __err: e.message }; }).finally(() => { delete inflight[path]; softRender(); }); }
-        return null;
-      }
-      const loadingCard = (t = 'Loading…') => `<div class="card"><p class="muted">${esc(t)}</p></div>`;
-      const errCard = m => `<div class="card"><p class="bad">${esc(m)}</p><button class="btn sec" onclick="retry()">Try again</button></div>`;
-      function retry() { invalidate(); render(); }
-      async function act(fn, okMsg) { try { const r = await fn(); invalidate(); if (okMsg) toast(okMsg); return r || true; } catch (e) { toast(e.message, true); return null; } }
 
-      /* ---- who may do what (the server checks this again on every request) ---- */
-      const canPost = () => !!me;  // admin: every client; accountant and client: only the books ticked for their login
-      const canManage = () => me && me.role === 'admin';
+      /* ---- who may do what on this page ---- */
+      const canPost = () => role === 'owner' || role === 'accountant' || role === 'local';
+      const canManage = () => role === 'owner' || role === 'local';
+      const ROLE_LABEL = { owner: 'Owner', accountant: 'Accountant', client: 'Client (view only)', local: 'This browser' };
 
       const C = () => S.clients.find(c => c.id === S.activeId);
-      const BP = () => '/books/' + enc(S.activeId);
+      const V = () => VB[S.activeId] || [];
       const accOf = code => C().accounts.find(a => a.code === code);
       const accName = code => { const a = accOf(code); return a ? a.name : '(deleted ' + code + ')'; };
       const accLoc = code => { const a = accOf(code); return a && a.location || ''; };
@@ -574,19 +745,25 @@
         const d = new Date(), m = d.getMonth() + 1; let y = d.getFullYear(); if (m < c.fyStart) y--;
         return [iso(new Date(y, c.fyStart - 1, 1)), iso(new Date(y + 1, c.fyStart - 1, 0))];
       }
+      function prevDay(d) { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() - 1); return iso(x); }
       const accLabel = a => `${a.code} – ${a.name}${a.location ? ' · ' + a.location : ''}`;
-      const accOptions = sel => sortedAccounts().map(a => `<option value="${esc(a.code)}"${a.code === sel ? ' selected' : ''}>${esc(accLabel(a))}</option>`).join('');
-
-      async function loadBooks() {
-        S.clients = await api('GET', '/books');
-        if (!C()) { let saved = null; try { saved = localStorage.getItem(AKEY); } catch (e) { } S.activeId = (S.clients.find(c => c.id === saved) || S.clients[0] || {}).id || null; }
+      const accOptions = sel => {
+        const c = C(), hs = (c.heads || []).filter(h => !/^[1-5]$/.test(h.parent)).sort((a, b) => String(a.code).localeCompare(String(b.code), undefined, { numeric: true })); const opt = a => `<option value="${esc(a.code)}"${a.code === sel ? ' selected' : ''}>${esc(accLabel(a))}</option>`;
+        if (!hs.length) return sortedAccounts().map(opt).join(''); const done = new Set();
+        const g = hs.map(h => { const l = sortedAccounts().filter(a => a.parent === h.code); l.forEach(a => done.add(a.code)); return l.length ? `<optgroup label="${esc(h.code + ' ' + h.name)}">${l.map(opt).join('')}</optgroup>` : ''; }).join('');
+        const rest = sortedAccounts().filter(a => !done.has(a.code)); return g + (rest.length ? `<optgroup label="Other">${rest.map(opt).join('')}</optgroup>` : '');
+      };
+      function balances(from, to) {
+        const b = {}; V().forEach(v => {
+          if ((from && v.date < from) || (to && v.date > to)) return;
+          v.lines.forEach(l => { b[l.acc] = r2((b[l.acc] || 0) + (+l.dr || 0) - (+l.cr || 0)); });
+        }); return b;
       }
-      function putBook(b) { if (!b || !b.id) return; const i = S.clients.findIndex(c => c.id === b.id); if (i >= 0) S.clients[i] = b; else S.clients.push(b); }
-      function rememberActive() { try { localStorage.setItem(AKEY, S.activeId || ''); } catch (e) { } }
 
       /* ---- location filter shared by the reports ---- */
       let locSel = '', locFor = '';
       function syncLoc() { if (locFor !== S.activeId) { locFor = S.activeId; locSel = ''; } if (locSel && locSel !== '__none' && !(C().locations || []).includes(locSel)) locSel = ''; }
+      const accIn = a => !locSel || (locSel === '__none' ? !a.location : a.location === locSel);
       const locText = () => locSel === '__none' ? 'Accounts with no location' : locSel ? 'Location: ' + locSel : '';
       function locFilter() {
         const L = C().locations || []; if (!L.length) return '';
@@ -595,11 +772,105 @@
       }
       function setLocSel(v) { locSel = v; render(); }
       const locNote = () => locSel ? `<p class="muted small">Showing only ${locSel === '__none' ? 'accounts with no location' : 'accounts at ' + esc(locSel)}, so these totals need not balance.</p>` : '';
-      const locQ = () => '&location=' + enc(locSel);
+
+      /* ---- persistence: cloud db when available, this browser otherwise ---- */
+      const fpath = c => `books/${c.key}/firms/${c.id}`;
+      function saveLocal() {
+        if (mode !== 'local') return; try { localStorage.setItem(LKEY, JSON.stringify({ clients: S.clients.map(c => ({ ...c, vouchers: VB[c.id] || [] })) })); }
+        catch (e) { toast('This browser could not save. Download a backup now.', true); }
+      }
+      function loadLocal() {
+        try {
+          const d = JSON.parse(localStorage.getItem(LKEY) || 'null'); if (d && Array.isArray(d.clients)) {
+            S.clients = d.clients.map(({ vouchers, ...c }) => { VB[c.id] = vouchers || []; return norm({ ...c, key: 'local' }); }); S.allClients = S.clients;
+          }
+        } catch (e) { }
+      }
+      function rememberActive() { try { localStorage.setItem(AKEY, S.activeId || ''); } catch (e) { } }
+      function norm(c) {
+        if (!Array.isArray(c.accounts)) c.accounts = []; if (!Array.isArray(c.locations)) c.locations = [];
+        if (!Array.isArray(c.heads)) c.heads = HEADS0.map(([code, name, parent]) => ({ code, name, parent }));
+        c.accounts.forEach(a => { const h = c.heads.find(x => x.code === a.parent); if (!h || hLevel(h) !== 3 || typeOfRoot(headRoot(c, h)) !== a.type) { let p = MAP0[a.code] || (a.type === 'Expense' ? '5-02-01' : ''); const ph = c.heads.find(x => x.code === p); if (!ph || typeOfRoot(headRoot(c, ph)) !== a.type) p = unclassified(c, a.type); a.parent = p; } });
+        c.accounts.forEach(a => { if (typeof a.location !== 'string') a.location = ''; }); c.fyStart = +c.fyStart || 7; return c;
+      }
+      const queues = {};
+      function write(path, fn) {
+        const p = (queues[path] || Promise.resolve()).then(fn).catch(e => {
+          toast(e && e.code === 'quota_exceeded' ? 'Storage is full – could not save.' : e && e.code === 'invalid_argument' ? 'Your access does not allow this change, so it was not saved.' : 'Could not save – check your connection.', true);
+        });
+        queues[path] = p; return p;
+      }
+      const clientBody = c => ({ name: c.name, ntn: c.ntn || '', address: c.address || '', fyStart: c.fyStart, accounts: c.accounts, locations: c.locations || [], heads: c.heads || [] });
+      const voucherBody = v => { const o = { type: v.type, no: v.no, date: v.date, narration: v.narration, lines: v.lines }; if (v.by) o.by = v.by; if (v.at) o.at = v.at; return o; };
+      function putClient(c) { if (mode === 'db') return write(fpath(c), () => db.doc(fpath(c)).set(clientBody(c))); saveLocal(); }
+      function putVoucher(c, v) { if (mode === 'db') { const p = fpath(c) + '/vouchers/' + v.id; return write(p, () => db.doc(p).set(voucherBody(v))); } saveLocal(); }
+      function dropVoucher(c, id) { if (mode === 'db') { const p = fpath(c) + '/vouchers/' + id; return write(p, () => db.doc(p).delete()); } saveLocal(); }
+      async function dropClient(c) {
+        if (mode === 'db') {
+          const s = await db.collection(fpath(c) + '/vouchers').get();
+          for (const d of s.docs) await db.doc(fpath(c) + '/vouchers/' + d.id).delete(); await db.doc(fpath(c)).delete();
+        } else saveLocal();
+      }
+      /* moving a client's books to a client login (or back to the office) copies everything, then removes the old copy */
+      async function moveFirm(c, newKey) {
+        if (c.key === newKey) return; const old = fpath(c), np = fpath({ ...c, key: newKey });
+        const s = await db.collection(old + '/vouchers').get();
+        await db.doc(np).set(clientBody(c));
+        for (const d of s.docs) await db.doc(np + '/vouchers/' + d.id).set(clone(d.data()));
+        const chk = await db.collection(np + '/vouchers').get(); if (chk.size < s.size) throw { code: 'unavailable' };
+        for (const d of s.docs) await db.doc(old + '/vouchers/' + d.id).delete();
+        await db.doc(old).delete();
+      }
+
+      function wantKeys() {
+        if (mode !== 'db') return []; if (role === 'client') return me && okKey(me) ? [me] : [];
+        return [OFFICE, ...Object.entries(team.members || {}).filter(([id, m]) => m && m.role === 'client' && okKey(id)).map(([id]) => id)];
+      }
+      function syncKeySubs() {
+        const want = new Set(wantKeys());
+        for (const k of Object.keys(keySubs)) if (!want.has(k)) { keySubs[k](); delete keySubs[k]; delete FK[k]; delete keyLoaded[k]; }
+        for (const k of want) if (!keySubs[k]) {
+          keySubs[k] = db.collection(`books/${k}/firms`).onSnapshot(s => {
+            FK[k] = s.docs.map(d => norm({ id: d.id, key: k, ...clone(d.data()) })); if (!s.metadata.fromCache || s.size) keyLoaded[k] = true; rebuild();
+          },
+            e => { keyLoaded[k] = true; FK[k] = FK[k] || []; if (e && e.code === 'resource_exhausted') toast('Too many client logins to watch live – reload to refresh.', true); rebuild(); });
+        }
+        rebuild();
+      }
+      function visible(c) { if (role !== 'accountant') return true; const m = (team.members || {})[me]; return !!(m && Array.isArray(m.firms) && m.firms.includes(c.id)); }
+      function rebuild() {
+        const seen = new Set(), all = [];
+        for (const k of Object.keys(FK)) for (const c of FK[k]) { if (seen.has(c.id)) continue; seen.add(c.id); all.push(c); }
+        S.allClients = all; S.clients = all.filter(visible);
+        clientsLoaded = role === 'client' ? !!(me && keyLoaded[me]) || !me : (teamLoaded && !!keyLoaded[OFFICE]);
+        if (!C()) S.activeId = (S.clients.find(c => c.id === savedActive) || S.clients[0] || {}).id || null;
+        subscribeVouchers(); softRender();
+      }
+      function subscribeVouchers() {
+        if (mode !== 'db') return; const c = C(), p = c ? fpath(c) : null; if (p === subFor) return;
+        if (unsubV) { unsubV(); unsubV = null; } subFor = p; vLoaded = false; if (!c) return; const cid = c.id;
+        unsubV = db.collection(p + '/vouchers').onSnapshot(s => {
+          VB[cid] = s.docs.map(d => ({ id: d.id, ...clone(d.data()) }));
+          if (!s.metadata.fromCache || s.size) vLoaded = true; softRender();
+        }, () => { vLoaded = true; toast('Lost connection to this client\'s vouchers.', true); softRender(); });
+      }
+      function saveTeam() { return write('team/members', () => db.doc('team/members').set({ members: team.members || {} })); }
+
+      /* ---- names of people (resolved for display only) ---- */
+      let nameBusy = false;
+      async function refreshNames(ids) {
+        if (!user || nameBusy) return; ids = [...new Set(ids.filter(okKey))]; if (!ids.length) return; nameBusy = true;
+        try {
+          const ps = await user.profiles(ids); let changed = false; for (const id of ids) { const n = (ps[id] && ps[id].name) || ''; if (names[id] !== n) { names[id] = n; changed = true; } }
+          nameBusy = false; if (changed) softRender();
+        } catch (e) { nameBusy = false; }
+      }
+      const who = id => id === me ? 'you' : (names[id] || 'Someone');
 
       /* ================= UI helpers ================= */
       let toastT;
-      function toast(msg, bad) { const t = $('#toast'); t.textContent = msg; t.className = bad ? 'bad' : ''; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => t.style.display = 'none', 4500); }
+      function toast(msg, bad) { const t = $('#toast'); t.textContent = msg; t.className = bad ? 'bad' : ''; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => t.style.display = 'none', 4000); }
+      const inClaude = !!(window.claude && window.claude.use);
       function dialog(html) { $('#dlgBox').innerHTML = html; $('#dlg').classList.add('on'); }
       function closeDlg() { $('#dlg').classList.remove('on'); setTimeout(() => { if (pending && !dirty) softRender(); }, 0); }
       function ask(msg, okLabel = 'Yes', danger) {
@@ -620,67 +891,205 @@
           $('#dIn').focus(); $('#dOk').onclick = () => { const v = $('#dIn').value.trim(); closeDlg(); res(v); }; $('#dNo').onclick = () => { closeDlg(); res(null); };
         });
       }
-      function offerFile(name, text) {
-        const type = /\.csv$/i.test(name) ? 'text/csv;charset=utf-8' : /\.json$/i.test(name) ? 'application/json' : 'text/html;charset=utf-8';
-        const u = URL.createObjectURL(new Blob([text], { type })); const a = document.createElement('a'); a.href = u; a.download = name.replace(/[\\/:*?"<>|]/g, '-'); a.style.display = 'none';
-        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); toast('Downloaded ' + name);
+      function browserDownload(name, text) {
+        const type = /\.csv$/i.test(name) ? 'text/csv;charset=utf-8' : /\.json$/i.test(name) ? 'application/json' : /\.pdf$/i.test(name) ? 'application/pdf' : 'text/html;charset=utf-8';
+        const u = URL.createObjectURL(text instanceof Blob ? text : new Blob([text], { type })); const a = document.createElement('a'); a.href = u; a.download = name; a.style.display = 'none';
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000);
       }
+      async function offerFile(name, text) {
+        if (!inClaude) { try { browserDownload(name, text); toast('Downloaded ' + name); return; } catch (e) { } }
+        if (dl) {
+          try { await dl.save({ filename: name, data: text }); toast('Saved ' + name); return; }
+          catch (e) { if (e && e.code === 'declined') return; if (e && e.code === 'rate_limited') { toast('Please wait a moment and try again.', true); return; } }
+        }
+        if (typeof text !== 'string') { toast('Downloads are not available in this view.', true); return; }
+        dialog(`<h3 style="margin-top:0">${esc(name)}</h3><p class="muted small">Downloads aren't available here. Copy this and save it in a file with the name above.</p>
+  <textarea id="dTxt" readonly>${esc(text)}</textarea><div class="row" style="margin-top:12px"><button class="btn" id="dCopy">Copy</button><button class="btn sec" id="dNo">Close</button></div>`);
+        $('#dNo').onclick = closeDlg; $('#dCopy').onclick = async () => { try { await navigator.clipboard.writeText(text); toast('Copied'); } catch (e) { $('#dTxt').select(); toast('Select all and copy', true); } };
+      }
+      async function copyCode() { try { await navigator.clipboard.writeText(me || ''); toast('Access code copied'); } catch (e) { const i = $('#myCode'); if (i) { i.select(); toast('Select the code and copy it', true); } } }
       const csvText = rows => '\ufeff' + rows.map(r => r.map(x => { x = String(x ?? ''); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }).join(',')).join('\r\n');
-      function printable(title) {
+      function printableHTML(title) {
         const body = document.querySelector('.report'); if (!body) return;
-        const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font:13px Arial,sans-serif;color:#000;margin:24px}table{width:100%;border-collapse:collapse}th,td{padding:5px 6px;border-bottom:1px solid #ccc;text-align:left}th{background:#f2f2f2}.n{text-align:right;white-space:nowrap}tr.tot td{font-weight:bold;border-top:2px solid #000}tr.sub td{font-weight:bold}tr.grp td{font-weight:bold;background:#f7f7f7}.rpt-head{text-align:center;margin-bottom:12px}.rpt-head h3{margin:0}.pill{font-weight:bold}.muted{color:#555}.ok,.bad{font-weight:bold}.foot{margin-top:40px;display:flex;justify-content:space-between;font-size:12px}</style></head><body onload="window.print()">${body.innerHTML}<div class="foot"><span>Prepared by: ____________</span><span>Checked by: ____________</span><span>Printed ${today()}</span></div></body></html>`;
-        const w = window.open('', '_blank'); if (w) { w.document.open(); w.document.write(html); w.document.close(); } else offerFile(title + '.html', html);
+        const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font:13px Arial,sans-serif;color:#000;margin:24px}table{width:100%;border-collapse:collapse}th,td{padding:5px 6px;border-bottom:1px solid #ccc;text-align:left}th{background:#f2f2f2}.n{text-align:right;white-space:nowrap}tr.tot td{font-weight:bold;border-top:2px solid #000}tr.sub td{font-weight:bold}tr.grp td{font-weight:bold;background:#f7f7f7}.rpt-head{text-align:center;margin-bottom:12px}.rpt-head h3{margin:0}.pill{font-weight:bold}.muted{color:#555}.ok,.bad{font-weight:bold}.foot{margin-top:40px;display:flex;justify-content:space-between;font-size:12px}</style></head><body onload="window.print()">${letterheadHTML()}${body.innerHTML}<div class="foot"><span>Prepared by: ____________</span><span>Checked by: ____________</span><span>Printed ${today()}</span></div></body></html>`;
+        if (!inClaude) { try { const w = window.open('', '_blank'); if (w) { w.document.open(); w.document.write(html); w.document.close(); return; } } catch (e) { } }
+        offerFile(title + '.html', html);
       }
       const reportHead = (title, sub, withLoc = true) => { const c = C(); return `<div class="rpt-head"><h3>${esc(c.name)}</h3>${c.ntn ? `<div>NTN: ${esc(c.ntn)}</div>` : ''}${c.address ? `<div>${esc(c.address)}</div>` : ''}<div><b>${esc(title)}</b></div><div>${esc(sub)}</div>${withLoc && locSel ? `<div>${esc(locText())}</div>` : ''}</div>`; };
-      const tools = (csvFn, title) => `<button class="btn sec" onclick="${csvFn}()">Export CSV</button><button class="btn sec" onclick="printable('${jsq(title)}')">Printable copy</button>`;
+      const tools = (csvFn, title) => `<button class="btn sec" onclick="${csvFn}()">Export CSV</button><button class="btn" onclick="previewReport('${jsq(title)}')">Print</button>`;
       const fileTag = () => locSel ? ' - ' + (locSel === '__none' ? 'No location' : locSel) : '';
 
-      /* ================= Sign in ================= */
-      function signOut(msg) { TOKEN = ''; me = null; try { localStorage.removeItem(TKEY); } catch (e) { } S = { clients: [], activeId: null }; invalidate(); tab = 'dash'; editing = null; dirty = false; draft = null; picked = false; loginMsg = msg || ''; render(); }
-      let loginMsg = '';
-      function loginView() {
-        return `<div class="card" style="max-width:420px;margin:24px auto"><h2>Sign in</h2>
-  <form id="loginF"><div style="display:grid;gap:12px"><div><label for="lu">Username</label><input id="lu" autocomplete="username" style="width:100%" autocapitalize="none"></div>
-  <div><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" style="width:100%"></div>
-  <p id="lMsg" class="bad" style="margin:0">${esc(loginMsg)}</p><button class="btn" type="submit">Sign in</button></div></form>
-  <p class="muted small">Ask the firm's admin for your username and first password.</p></div>`;
+      /* ================= Letterhead & PDF print ================= */
+      function applyFirm(d) {
+        firm = { ...FIRM0, ...(d && typeof d === 'object' ? d : {}) };['name', 'address', 'phone', 'web'].forEach(k => { if (typeof firm[k] !== 'string') firm[k] = ''; });
+        if (typeof firm.logo !== 'string' || !/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(firm.logo)) { firm.logo = ''; firm.logoW = 0; firm.logoH = 0; }
+        const h = $('#hdrLogo'); if (h) { if (firm.logo) { h.src = firm.logo; h.hidden = false; } else { h.hidden = true; h.removeAttribute('src'); } }
       }
-      function bindLogin() {
-        const f = $('#loginF'); if (!f) return; $('#lu').focus();
-        f.onsubmit = async e => {
-          e.preventDefault(); const b = f.querySelector('button'); b.disabled = true; $('#lMsg').textContent = '';
-          try { const r = await api('POST', '/auth/login', { username: $('#lu').value.trim(), password: $('#lp').value }); TOKEN = r.token; me = r.user; try { localStorage.setItem(TKEY, TOKEN); } catch (e) { } loginMsg = ''; await start(); }
-          catch (err) { $('#lMsg').textContent = err.message; b.disabled = false; }
-        };
+      function saveFirm() {
+        const body = { name: firm.name, address: firm.address, phone: firm.phone, web: firm.web, logo: firm.logo, logoW: firm.logoW, logoH: firm.logoH };
+        if (mode === 'db') return write('settings/firm', () => db.doc('settings/firm').set(body)); try { localStorage.setItem(FKEY, JSON.stringify(body)); } catch (e) { toast('Could not save the letterhead in this browser.', true); }
       }
-      function pwForm(first) {
-        return `<div class="card" style="max-width:460px;${first ? 'margin:24px auto' : ''}"><h2>${first ? 'Choose your own password' : 'Change password'}</h2>
-  ${first ? '<p class="muted small">You signed in with a password the admin gave you. Choose your own before you continue.</p>' : ''}
-  <form id="pwF"><div style="display:grid;gap:12px"><div><label for="pc">Current password</label><input id="pc" type="password" autocomplete="current-password" style="width:100%"></div>
-  <div><label for="pn">New password (at least 8 characters)</label><input id="pn" type="password" autocomplete="new-password" style="width:100%"></div>
-  <div><label for="pn2">New password again</label><input id="pn2" type="password" autocomplete="new-password" style="width:100%"></div>
-  <p id="pMsg" class="bad" style="margin:0"></p><div class="row"><button class="btn" type="submit">Save password</button>${first ? '<button class="btn sec" type="button" onclick="signOut()">Sign out</button>' : '<button class="btn sec" type="button" id="dNo">Cancel</button>'}</div></div></form></div>`;
-      }
-      function bindPw() {
-        const f = $('#pwF'); if (!f) return; if ($('#dNo')) $('#dNo').onclick = closeDlg;
-        f.onsubmit = async e => {
-          e.preventDefault(); const m = $('#pMsg'); if ($('#pn').value !== $('#pn2').value) return m.textContent = 'The two new passwords are not the same.';
+      function loadFirmLocal() { try { applyFirm(JSON.parse(localStorage.getItem(FKEY) || 'null')); } catch (e) { } }
+      /* if no logo was uploaded yet, use logo.png sitting next to this file */
+      function defaultLogo() {
+        if (firm.logo) return; const img = new Image();
+        img.onload = () => {
           try {
-            const r = await api('POST', '/auth/change-password', { current: $('#pc').value, next: $('#pn').value }); TOKEN = r.token; me = r.user; try { localStorage.setItem(TKEY, TOKEN); } catch (e) { }
-            closeDlg(); toast('Password changed'); await start();
-          } catch (err) { m.textContent = err.message; }
+            const k = Math.min(1, 600 / img.width, 240 / img.height), w = Math.max(1, Math.round(img.width * k)), h = Math.max(1, Math.round(img.height * k));
+            const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(img, 0, 0, w, h);
+            if (!firm.logo) { applyFirm({ ...firm, logo: cv.toDataURL('image/png'), logoW: w, logoH: h }); softRender(); }
+          } catch (e) { }
         };
+        img.src = 'logo.png';
       }
-      $('#pwBtn').onclick = () => { dialog(pwForm(false)); bindPw(); };
-      $('#outBtn').onclick = () => signOut();
+      const letterheadHTML = () => `<div style="display:flex;gap:14px;align-items:center;border-bottom:2px solid #444;padding-bottom:8px;margin-bottom:14px">${firm.logo ? `<img src="${esc(firm.logo)}" style="max-height:70px;max-width:180px">` : ''}<div><div style="font-size:20px;font-weight:bold">${esc(firm.name)}</div><div>${esc(firm.address)}</div><div>${esc([firm.phone && 'Phone: ' + firm.phone, firm.web].filter(Boolean).join('   '))}</div></div></div>`;
+      function firmCard() {
+        if (!canManage()) return ''; const lg = firmDraft ? firmDraft.logo : firm.logo;
+        return `<div class="card"><h2>Letterhead on prints</h2><p class="muted small">Your logo, firm name and address print at the top of every ledger and report, above the client's name and address.</p>
+  <div class="row"><div style="flex:1;min-width:200px"><label for="fName">Firm name</label><input id="fName" value="${esc(firm.name)}"></div>
+  <div style="flex:2;min-width:220px"><label for="fAddr">Address</label><input id="fAddr" value="${esc(firm.address)}"></div>
+  <div><label for="fPhone">Phone</label><input id="fPhone" value="${esc(firm.phone)}"></div><div><label for="fWeb">Website or email</label><input id="fWeb" value="${esc(firm.web)}"></div></div>
+  <div class="row" style="margin-top:12px;align-items:center"><img id="logoPrev" alt="Logo preview" ${lg ? `src="${esc(lg)}"` : 'hidden'} style="max-height:70px;max-width:180px;background:#fff;border-radius:8px;padding:4px">
+  <label class="btn sec" style="display:inline-flex;align-items:center;color:var(--ink);font-size:15px">${lg ? 'Change logo' : 'Upload logo'}<input type="file" accept="image/png,image/jpeg,image/webp" style="display:none" onchange="pickLogo(this.files[0])"></label>
+  <button class="btn del" onclick="clearLogo()">Remove logo</button></div>
+  <div class="row" style="margin-top:12px"><button class="btn" onclick="saveLetterhead()">Save letterhead</button></div></div>`;
+      }
+      function pickLogo(file) {
+        if (!file) return; if (!/^image\/(png|jpeg|webp|gif)$/.test(file.type)) return toast('Choose a PNG or JPG image.', true);
+        const img = new Image(), u = URL.createObjectURL(file);
+        img.onload = () => {
+          const k = Math.min(1, 600 / img.width, 240 / img.height), w = Math.max(1, Math.round(img.width * k)), h = Math.max(1, Math.round(img.height * k));
+          const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(img, 0, 0, w, h); let d = cv.toDataURL('image/png');
+          if (d.length > 180000) { const c2 = document.createElement('canvas'); c2.width = w; c2.height = h; const x = c2.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h); d = c2.toDataURL('image/jpeg', .85); }
+          URL.revokeObjectURL(u); firmDraft = { logo: d, logoW: w, logoH: h }; const p = $('#logoPrev'); if (p) { p.src = d; p.hidden = false; } toast('Logo ready – press Save letterhead');
+        };
+        img.onerror = () => { URL.revokeObjectURL(u); toast('That image could not be read.', true); }; img.src = u;
+      }
+      function clearLogo() { firmDraft = { logo: '', logoW: 0, logoH: 0 }; const p = $('#logoPrev'); if (p) { p.hidden = true; p.removeAttribute('src'); } }
+      function saveLetterhead() {
+        if (!canManage()) return; applyFirm({ ...firm, name: $('#fName').value.trim(), address: $('#fAddr').value.trim(), phone: $('#fPhone').value.trim(), web: $('#fWeb').value.trim(), ...(firmDraft || {}) });
+        firmDraft = null; saveFirm(); toast('Letterhead saved'); render();
+      }
+      const loadJS = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+      let pdfLib = null;
+      async function getPDF() {
+        if (pdfLib) return pdfLib; if (!(window.jspdf && window.jspdf.jsPDF)) await loadJS('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js');
+        if (!window.jspdf.jsPDF.API.autoTable) await loadJS('https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js'); pdfLib = window.jspdf.jsPDF; return pdfLib;
+      }
+      const pdfTxt = s => String(s || '').replace(/[✓⚠▸▾]/g, '').replace(/[ \t]*\n\s*/g, '\n').trim();
+      async function printable(title) {
+        const rep = document.querySelector('.report'); if (!rep) return; toast('Preparing PDF…');
+        let J; try { J = await getPDF(); } catch (e) { return printableHTML(title); }
+        try {
+          const doc = new J({ unit: 'mm', format: 'a4' }), W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 14; let y = pdfLetterhead(doc, W, M) - 1;
+          [...rep.querySelectorAll('.rpt-head > *')].forEach((e, i) => {
+            const b = e.tagName === 'H3' || !!e.querySelector('b'); doc.setFont('helvetica', b ? 'bold' : 'normal'); doc.setFontSize(i === 0 ? 13 : 10);
+            doc.text(pdfTxt(e.innerText || e.textContent), W / 2, y, { align: 'center', maxWidth: W - 2 * M }); y += i === 0 ? 6 : 5;
+          });
+          const note = [...rep.children].find(e => e.tagName === 'P'); if (note) { doc.setFont('helvetica', 'italic'); doc.setFontSize(8); doc.text(pdfTxt(note.innerText || note.textContent), W / 2, y, { align: 'center', maxWidth: W - 2 * M }); y += 5; }
+          const rows = [...rep.querySelector('table').rows];
+          const cell = (td, bold, fill) => ({ content: pdfTxt(td.innerText || td.textContent), colSpan: td.colSpan || 1, styles: { halign: td.classList.contains('n') ? 'right' : 'left', fontStyle: bold ? 'bold' : 'normal', ...(fill ? { fillColor: fill } : {}) } });
+          doc.autoTable({
+            head: [[...rows[0].cells].map(td => cell(td, true))], body: rows.slice(1).map(tr => { const b = /tot|sub|grp/.test(tr.className); return [...tr.cells].map(td => cell(td, b, tr.classList.contains('grp') ? [238, 238, 238] : null)); }),
+            startY: y + 1, margin: { left: M, right: M, bottom: 18 }, theme: 'grid', styles: { fontSize: 8.5, cellPadding: 1.6, textColor: 20, lineColor: 200, lineWidth: .1 }, headStyles: { fillColor: [60, 40, 70], textColor: 255 }
+          });
+          let fy = doc.lastAutoTable.finalY + 24; if (fy > H - 24) { doc.addPage(); fy = 40; } doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setDrawColor(60);
+          [['Prepared by', M], ['Checked by', W / 2 - 22], ['Approved by', W - M - 44]].forEach(([l, x]) => { doc.line(x, fy, x + 44, fy); doc.text(l, x, fy + 4.5); });
+          const n = doc.getNumberOfPages(); for (let i = 1; i <= n; i++) {
+            doc.setPage(i); doc.setFontSize(7.5); doc.setTextColor(110);
+            doc.text((firm.name || '') + (firm.phone ? '  ·  ' + firm.phone : ''), M, H - 8); doc.text('Printed ' + today() + '  ·  Page ' + i + ' of ' + n, W - M, H - 8, { align: 'right' }); doc.setTextColor(0);
+          }
+          const fname = (C().name + ' - ' + title).replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim() + '.pdf';
+          await offerFile(fname, doc.output('blob'));
+        }
+        catch (e) { toast('Could not make the PDF – opening a printable page instead.', true); printableHTML(title); }
+      }
+
+      /* ---------- single voucher print ---------- */
+      const W1 = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'], W10 = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+      const w2 = x => x < 20 ? W1[x] : W10[Math.floor(x / 10)] + (x % 10 ? ' ' + W1[x % 10] : ''), w3 = x => x >= 100 ? W1[Math.floor(x / 100)] + ' Hundred' + (x % 100 ? ' ' + w2(x % 100) : '') : w2(x);
+      function wn(x) {
+        if (!x) return 'Zero'; const s = [], cr = Math.floor(x / 1e7); x %= 1e7; const lk = Math.floor(x / 1e5); x %= 1e5; const th = Math.floor(x / 1000); x %= 1000;
+        if (cr) s.push(wn(cr) + ' Crore'); if (lk) s.push(w2(lk) + ' Lakh'); if (th) s.push(w2(th) + ' Thousand'); if (x) s.push(w3(x)); return s.join(' ');
+      }
+      function inWords(n) { n = r2(n); const r = Math.floor(n), p = Math.round((n - r) * 100); return 'Rupees ' + wn(r) + (p ? ' and ' + w2(p) + ' Paisa' : '') + ' Only'; }
+      function pdfLetterhead(doc, W, M) {
+        let y = M, tx = M;
+        if (firm.logo && firm.logoW && firm.logoH) { let h = 20, w = h * firm.logoW / firm.logoH; if (w > 50) { w = 50; h = w * firm.logoH / firm.logoW; } doc.addImage(firm.logo, firm.logo.startsWith('data:image/png') ? 'PNG' : 'JPEG', M, y, w, h); tx = M + w + 5; }
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.text(firm.name || '', tx, y + 6); doc.setFont('helvetica', 'normal'); doc.setFontSize(9); let ly = y + 11.5;
+        [firm.address, [firm.phone && ('Phone: ' + firm.phone), firm.web].filter(Boolean).join('     ')].filter(Boolean).forEach(l => { doc.text(l, tx, ly); ly += 4.5; });
+        y = Math.max(ly, y + 21) + 1; doc.setDrawColor(90); doc.setLineWidth(.5); doc.line(M, y, W - M, y); return y + 8;
+      }
+      async function printVoucher(id) {
+        const v = V().find(x => x.id === id); if (!v) return; toast('Preparing voucher…');
+        let J; try { J = await getPDF(); } catch (e) { return toast('Could not load the PDF maker – check your internet and try again.', true); }
+        try {
+          const c = C(), doc = new J({ unit: 'mm', format: 'a4' }), W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 14; let y = M + 6;
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(18); doc.text(c.name, W / 2, y, { align: 'center', maxWidth: W - 2 * M }); y += 6;
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(10); if (c.address) { doc.text(c.address, W / 2, y, { align: 'center', maxWidth: W - 2 * M }); y += 5; }
+          doc.setDrawColor(90); doc.setLineWidth(.5); doc.line(M, y, W - M, y); y += 9;
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.text((VTYPES[v.type] || 'Voucher').toUpperCase() + (/Voucher/i.test(VTYPES[v.type] || '') ? '' : ' VOUCHER'), W / 2, y, { align: 'center' }); y += 8;
+          doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.text('Voucher No: ' + v.type + '-' + v.no, M, y); doc.text('Date: ' + v.date, W - M, y, { align: 'right' }); y += 7;
+          doc.setFont('helvetica', 'bold'); doc.text('Narration:', M, y); doc.setFont('helvetica', 'normal'); const nl = doc.splitTextToSize(v.narration || '-', W - 2 * M - 22); doc.text(nl, M + 22, y); y += nl.length * 4.5 + 3;
+          const td = v.lines.reduce((s, l) => s + (+l.dr || 0), 0), tc = v.lines.reduce((s, l) => s + (+l.cr || 0), 0), R = { halign: 'right' };
+          doc.autoTable({
+            head: [['Code', 'Account', 'Memo', { content: 'Debit', styles: R }, { content: 'Credit', styles: R }]],
+            body: v.lines.map(l => [l.acc, accName(l.acc) + (accLoc(l.acc) ? ' (' + accLoc(l.acc) + ')' : ''), l.memo || '', { content: l.dr ? fmt(l.dr) : '', styles: R }, { content: l.cr ? fmt(l.cr) : '', styles: R }]),
+            foot: [[{ content: 'Total', colSpan: 3 }, { content: fmt(td), styles: R }, { content: fmt(tc), styles: R }]], startY: y, margin: { left: M, right: M }, theme: 'grid',
+            styles: { fontSize: 9, cellPadding: 1.8, textColor: 20, lineColor: 200, lineWidth: .1 }, headStyles: { fillColor: [60, 40, 70], textColor: 255 }, footStyles: { fillColor: [238, 238, 238], textColor: 20, fontStyle: 'bold' }
+          });
+          y = doc.lastAutoTable.finalY + 7; doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5); const wl = doc.splitTextToSize('Amount in words: ' + inWords(td), W - 2 * M); doc.text(wl, M, y); y += wl.length * 4.5 + 24;
+          if (y > H - 25) { doc.addPage(); y = 40; } doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setDrawColor(60); const sw = (W - 2 * M - 30) / 4;
+          ['Prepared by', 'Checked by', 'Approved by', 'Received by'].forEach((t, i) => { const x = M + i * (sw + 10); doc.line(x, y, x + sw, y); doc.text(t, x + sw / 2, y + 4.5, { align: 'center' }); });
+          doc.setFontSize(7.5); doc.setTextColor(110); doc.text((firm.name || '') + (firm.phone ? '  ·  ' + firm.phone : ''), M, H - 8); doc.text('Printed ' + today(), W - M, H - 8, { align: 'right' }); doc.setTextColor(0);
+          const fname = (c.name + ' - ' + v.type + '-' + v.no).replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim() + '.pdf';
+          await offerFile(fname, doc.output('blob'));
+        }
+        catch (e) { toast('Could not make the voucher PDF.', true); }
+      }
+
+      /* ---------- on-screen print preview ---------- */
+      const sigRow = list => `<div class="sig">${list.map(s => `<span>${s}</span>`).join('')}</div>`;
+      const paperFoot = () => `<div class="pfoot"><span>${esc(firm.name)}${firm.phone ? ' · ' + esc(firm.phone) : ''}</span><span>Printed ${today()}</span></div>`;
+      function voucherPaper(v) {
+        const c = C(), td = v.lines.reduce((s, l) => s + (+l.dr || 0), 0), tc = v.lines.reduce((s, l) => s + (+l.cr || 0), 0);
+        const t = (VTYPES[v.type] || 'Voucher') + (/Voucher/i.test(VTYPES[v.type] || '') ? '' : ' Voucher');
+        return `<div style="text-align:center"><div style="font-size:24px;font-weight:bold">${esc(c.name)}</div>${c.address ? `<div>${esc(c.address)}</div>` : ''}</div><hr>
+  <div style="text-align:center;font-size:17px;font-weight:bold;text-transform:uppercase;margin:10px 0">${esc(t)}</div>
+  <div style="display:flex;justify-content:space-between;font-weight:bold"><span>Voucher No: ${esc(v.type)}-${esc(v.no)}</span><span>Date: ${esc(v.date)}</span></div>
+  <p><b>Narration:</b> ${esc(v.narration || '-')}</p>
+  <table><tr><th>Code</th><th>Account</th><th>Memo</th><th class="n">Debit</th><th class="n">Credit</th></tr>
+  ${v.lines.map(l => `<tr><td>${esc(l.acc)}</td><td>${esc(accName(l.acc))}${accLoc(l.acc) ? ' (' + esc(accLoc(l.acc)) + ')' : ''}</td><td>${esc(l.memo || '')}</td><td class="n">${l.dr ? fmt(l.dr) : ''}</td><td class="n">${l.cr ? fmt(l.cr) : ''}</td></tr>`).join('')}
+  <tr class="tot"><td colspan="3">Total</td><td class="n">${fmt(td)}</td><td class="n">${fmt(tc)}</td></tr></table>
+  <p><b>Amount in words:</b> ${esc(inWords(td))}</p>${sigRow(['Prepared by', 'Checked by', 'Approved by', 'Received by'])}${paperFoot()}`;
+      }
+      function reportPaper() {
+        const rep = document.querySelector('#main .report'); if (!rep) return '';
+        return letterheadHTML() + rep.innerHTML + sigRow(['Prepared by', 'Checked by', 'Approved by']) + paperFoot();
+      }
+      let pvPdf = null;
+      function showPreview(html, pdf) {
+        pvPdf = pdf; const pv = $('#pv');
+        pv.innerHTML = `<div class="pvbar">${inClaude ? '' : '<button class="btn" id="pvPrint">Print</button>'}<button class="btn ${inClaude ? '' : 'sec'}" id="pvPdf">Download PDF</button><button class="btn sec" id="pvClose">Close</button>${inClaude ? '<span class="small" style="color:#fff">To print on paper, download the PDF and print it.</span>' : ''}</div><div class="paper">${html}</div>`;
+        pv.classList.add('on'); document.body.style.overflow = 'hidden'; pv.scrollTop = 0;
+        if ($('#pvPrint')) $('#pvPrint').onclick = () => window.print(); $('#pvPdf').onclick = () => { if (pvPdf) pvPdf(); }; $('#pvClose').onclick = closePreview; $('#pvClose').focus();
+      }
+      function closePreview() { const pv = $('#pv'); pv.classList.remove('on'); pv.innerHTML = ''; document.body.style.overflow = ''; }
+      function previewVoucher(id) { const v = V().find(x => x.id === id); if (v) showPreview(voucherPaper(v), () => printVoucher(id)); }
+      function previewReport(title) { const h = reportPaper(); if (h) showPreview(h, () => printable(title)); }
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#pv').classList.contains('on')) closePreview(); });
 
       /* ================= Rendering ================= */
-      const ALLTABS = [['dash', 'Dashboard'], ['vouchers', 'Vouchers'], ['ledger', 'Ledger'], ['tb', 'Trial balance'], ['pl', 'Profit & loss'], ['bs', 'Balance sheet'], ['coa', 'Chart of accounts'], ['clients', 'Clients & backup'], ['users', 'Users & access']];
-      const tabsFor = () => ALLTABS.filter(([k]) => k === 'clients' ? canPost() : k === 'users' ? canManage() : true);
-      let tab = 'dash', editing = null, dirty = false, pending = false, picked = false;
-      function renderTabs() { $('#tabs').innerHTML = me && !me.mustChangePassword ? tabsFor().map(([k, l]) => `<button class="${k === tab ? 'on' : ''}" onclick="go('${k}')">${l}</button>`).join('') : ''; }
+      const ALLTABS = [['dash', 'Dashboard'], ['vouchers', 'Vouchers'], ['ledger', 'Ledger'], ['tb', 'Trial balance'], ['pl', 'Profit & loss'], ['bs', 'Balance sheet'], ['coa', 'Chart of accounts'], ['clients', 'Clients & backup'], ['team', 'Team & access']];
+      const tabsFor = () => ALLTABS.filter(([k]) => k === 'clients' ? canPost() : k === 'team' ? (role === 'owner' && mode === 'db') : true);
+      let tab = 'dash', editing = null, dirty = false, pending = false, draft = null, picked = false;
+      function renderTabs() { $('#tabs').innerHTML = tabsFor().map(([k, l]) => `<button class="${k === tab ? 'on' : ''}" onclick="go('${k}')">${l}</button>`).join(''); }
       function renderClientSel() { $('#clientSel').innerHTML = S.clients.length ? [...S.clients].sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${esc(c.id)}"${c.id === S.activeId ? ' selected' : ''}>${esc(c.name)}</option>`).join('') : '<option value="">No clients yet</option>'; }
-      function setStatus() { $('#status').textContent = me ? `Signed in as ${me.name} · ${ROLE_LABEL[me.role] || ''}` : 'Please sign in'; $('#topRight').style.display = me ? 'flex' : 'none'; }
+      function setStatus() {
+        const s = $('#status');
+        if (mode === 'db') s.textContent = `Signed in as ${myName || 'you'} · ${ROLE_LABEL[role] || ''} · saved to Claude, open from any device`;
+        else s.textContent = mode === 'local' ? 'Saved in this browser only' : 'Connecting to saved books…';
+      }
       function go(t) {
         picked = true; if (dirty && tab === 'vouchers' && t !== 'vouchers') { ask('Discard the voucher you are entering?', 'Discard', true).then(y => { if (y) { dirty = false; go(t); } }); return; }
         tab = t; editing = null; dirty = false; render(); window.scrollTo(0, 0);
@@ -688,213 +1097,72 @@
       function softRender() { const a = document.activeElement; if (dirty || $('#dlg').classList.contains('on') || (a && $('#main').contains(a) && /INPUT|SELECT|TEXTAREA/.test(a.tagName))) { pending = true; return; } render(); }
       document.addEventListener('focusout', () => setTimeout(() => { if (pending && !dirty) { pending = false; softRender(); } }, 50));
       function noBooks() {
-        if (me.role === 'client') return `<div class="card"><h2>No books linked to your login yet</h2><p>Ask the firm's admin to give your login access to your business books.</p></div>`;
-        return `<div class="card"><h2>No client books assigned to you yet</h2><p>The firm's admin chooses which clients you work on, in <b>Users &amp; access</b>.</p></div>`;
+        const code = me ? `<div class="row" style="margin-top:10px"><div style="flex:1;min-width:220px"><label for="myCode">Your access code</label><input id="myCode" readonly value="${esc(me)}" onfocus="this.select()"></div><button class="btn" onclick="copyCode()">Copy code</button></div>` : '';
+        if (role === 'client') return `<div class="card"><h2>No books linked to your account yet</h2><p>Your accountant needs to link your business books to your Claude account. Send them the access code below, or ask them to find you by name.</p>${code}</div>`;
+        return `<div class="card"><h2>No client books assigned to you yet</h2><p>The firm's owner assigns which clients you work on, in <b>Team &amp; access</b>. If they can't find you by name, send them the access code below.</p>${code}</div>`;
       }
       function render() {
-        pending = false; setStatus();
-        if (!booted) { $('#main').innerHTML = loadingCard('Connecting…'); return; }
-        if (!me) { $('#tabs').innerHTML = ''; $('#main').innerHTML = loginView(); bindLogin(); return; }
-        if (me.mustChangePassword) { $('#tabs').innerHTML = ''; $('#topRight').style.display = 'none'; $('#main').innerHTML = pwForm(true); bindPw(); return; }
-        if (!tabsFor().some(([k]) => k === tab)) tab = 'dash'; renderTabs(); renderClientSel();
+        pending = false; if (!tabsFor().some(([k]) => k === tab)) tab = 'dash'; renderTabs(); renderClientSel(); setStatus();
         $('#clientSel').disabled = !S.clients.length;
+        if (mode === 'loading' || (mode === 'db' && !clientsLoaded)) { $('#main').innerHTML = '<div class="card"><p class="muted">Loading your clients…</p></div>'; return; }
         if (C()) syncLoc();
         if (!S.clients.length && canManage() && !picked && tab === 'dash') { tab = 'clients'; renderTabs(); }
-        if (!C() && tab !== 'clients' && tab !== 'users') {
+        if (!C() && tab !== 'clients' && tab !== 'team') {
           const lbl = (ALLTABS.find(([k]) => k === tab) || [, ''])[1];
           $('#main').innerHTML = canManage() ? `<div class="card"><h2>Add a client first</h2><p>${esc(lbl)} opens once you have at least one client. Add your first client in Clients &amp; backup.</p><button class="btn" onclick="go('clients')">Go to Clients &amp; backup</button></div>` : noBooks(); return;
         }
-        const warn = '';
-        $('#main').innerHTML = warn + ({ dash, vouchers, ledger, tb, pl, bs, coa, clients, users: usersTab }[tab])();
-        if (tab === 'vouchers' && canPost()) bindVoucherForm();
+        const warn = mode === 'local' ? '<div class="banner">These books are saved only in this browser on this computer. Other people and other devices can\'t see them, and clearing the browser\'s data deletes them. Download a backup regularly from <b>Clients &amp; backup</b>.</div>' :
+          role === 'client' ? '<div class="banner">You can view these books and download reports. Only your accountant can post or change entries.</div>' : '';
+        const wait = mode === 'db' && C() && !vLoaded && !V().length && tab !== 'team' && tab !== 'clients' ? '<div class="card"><p class="muted">Loading vouchers…</p></div>' : '';
+        $('#main').innerHTML = warn + (wait || ({ dash, vouchers, ledger, tb, pl, bs, coa, clients, team: teamTab }[tab])());
+        if (tab === 'vouchers' && !wait && canPost()) bindVoucherForm();
+        if (tab === 'team') bindTeam();
+        const ids = []; if (tab === 'team') ids.push(...Object.keys(team.members || {})); if (tab === 'vouchers' || tab === 'dash') V().forEach(v => { if (v.by) ids.push(v.by); }); if (tab === 'clients' && C() && C().key !== OFFICE) ids.push(C().key);
+        refreshNames(ids);
       }
-      $('#clientSel').onchange = e => { if (!e.target.value) return; S.activeId = e.target.value; rememberActive(); editing = null; dirty = false; render(); };
+      $('#clientSel').onchange = e => { if (!e.target.value) return; S.activeId = e.target.value; rememberActive(); editing = null; dirty = false; subscribeVouchers(); render(); };
 
       /* ---------- Dashboard ---------- */
       function dash() {
-        const [f, t] = fyRange(), d = need(`${BP()}/reports/dashboard?from=${f}&to=${t}`); if (!d) return loadingCard(); if (d.__err) return errCard(d.__err);
-        return `<div class="card"><h2>${esc(C().name)} <span class="muted small">· financial year ${f} to ${t}</span></h2>
-  <div class="kpis"><div class="kpi hero"><span>Net profit this year</span><b>${fmtAcc(d.netProfit)}</b></div>
-  <div class="kpi"><span>Income this year</span><b>${fmtAcc(d.income)}</b></div><div class="kpi"><span>Expenses this year</span><b>${fmtAcc(d.expenses)}</b></div>
-  <div class="kpi"><span>Cash &amp; bank</span><b>${fmtAcc(d.cash)}</b></div>
-  <div class="kpi"><span>Receivables</span><b>${fmtAcc(d.receivables)}</b></div><div class="kpi"><span>Payables</span><b>${fmtAcc(d.payables)}</b></div></div>
-  <p class="${Math.abs(d.difference) < 0.01 ? 'ok' : 'bad'}">${Math.abs(d.difference) < 0.01 ? '✓ Books are in balance' : 'Books out of balance by ' + fmt(d.difference)}</p></div>
-  <div class="card"><h2>Recent vouchers</h2>${d.recent.length ? voucherTable(d.recent, false) : `<p class="muted">No vouchers yet.${canPost() ? ' Open <b>Vouchers</b> to post the first entry, starting with opening balances as a JV.' : ''}</p>`}</div>`;
+        const [f, t] = fyRange(), b = balances(null, t), bp = balances(f, t); let cash = 0, ar = 0, ap = 0, inc = 0, exp = 0;
+        C().accounts.forEach(a => {
+          const v = b[a.code] || 0, p = bp[a.code] || 0;
+          if (a.code === '1001' || a.code === '1002') cash += v; if (a.code === '1101') ar += v; if (a.code === '2001') ap -= v;
+          if (a.type === 'Income') inc -= p; if (a.type === 'Expense') exp += p;
+        });
+        const tot = Object.values(b).reduce((s, x) => s + x, 0);
+        const recent = [...V()].sort((a, b) => b.date.localeCompare(a.date) || b.no - a.no).slice(0, 8);
+        const lh = `<div class="card" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div style="display:flex;gap:14px;align-items:center">${firm.logo ? `<img src="${esc(firm.logo)}" alt="Firm logo" style="max-height:72px;max-width:180px;background:#fff;border-radius:8px;padding:6px">` : ''}<div><div class="big" style="font-size:24px;font-weight:500;line-height:1.15">${esc(firm.name)}</div><div class="muted small">${esc(firm.address)}${firm.phone ? ' · ' + esc(firm.phone) : ''}</div>${!firm.logo && canManage() ? '<div class="muted small">Add your logo in <b>Clients &amp; backup</b> → Letterhead on prints.</div>' : ''}</div></div><button class="btn" onclick="previewReport('Dashboard summary')">Print</button></div>`;
+        const rep = `<div class="report" hidden>${reportHead('Dashboard summary', 'Financial year ' + f + ' to ' + t, false)}<table><tr><th>Particulars</th><th class="n">Rupees</th></tr>${[['Income this year', inc], ['Expenses this year', exp], ['Net profit / (loss) this year', inc - exp], ['Cash & bank', cash], ['Receivables', ar], ['Payables', ap]].map(([l, v], i) => `<tr${i === 2 ? ' class="tot"' : ''}><td>${esc(l)}</td><td class="n">${fmtAcc(v)}</td></tr>`).join('')}</table></div>`;
+        return lh + rep + `<div class="card"><h2>${esc(C().name)} <span class="muted small">· financial year ${f} to ${t}</span></h2>
+  <div class="kpis"><div class="kpi hero"><span>Net profit this year</span><b>${fmtAcc(inc - exp)}</b></div>
+  <div class="kpi"><span>Income this year</span><b>${fmtAcc(inc)}</b></div><div class="kpi"><span>Expenses this year</span><b>${fmtAcc(exp)}</b></div>
+  <div class="kpi"><span>Cash &amp; bank</span><b>${fmtAcc(cash)}</b></div>
+  <div class="kpi"><span>Receivables</span><b>${fmtAcc(ar)}</b></div><div class="kpi"><span>Payables</span><b>${fmtAcc(ap)}</b></div></div>
+  <p class="${Math.abs(tot) < 0.01 ? 'ok' : 'bad'}">${Math.abs(tot) < 0.01 ? '✓ Books are in balance' : 'Books out of balance by ' + fmt(tot)}</p></div>
+  <div class="card"><h2>Recent vouchers</h2>${recent.length ? voucherTable(recent) : `<p class="muted">No vouchers yet.${canPost() ? ' Open <b>Vouchers</b> to post the first entry, starting with opening balances as a JV.' : ''}</p>`}</div>`;
       }
 
       /* ---------- Vouchers ---------- */
-      let vList = [];
-      function voucherTable(list, withButtons = true) {
-        const w = withButtons && canPost(); return `<div class="scroll"><table><tr><th>Date</th><th>Voucher</th><th>Narration</th><th class="n">Amount</th>${w ? '<th></th>' : ''}</tr>
+      function voucherTable(list) {
+        const w = canPost(); return `<div class="scroll"><table><tr><th>Date</th><th>Voucher</th><th>Narration</th><th class="n">Amount</th><th></th></tr>
  ${list.map(v => `<tr><td style="white-space:nowrap">${esc(v.date)}</td><td><span class="pill">${esc(v.type)}-${esc(v.no)}</span></td>
- <td>${esc(v.narration)}<div class="muted small">${v.lines.map(l => esc(accName(l.acc))).join(' · ')}</div>${v.byName ? `<div class="muted small">Posted by ${esc(v.byName)}</div>` : ''}</td><td class="n">${fmt(v.lines.reduce((s, l) => s + (+l.dr || 0), 0))}</td>
-${w?`<td style="white-space:nowrap">
-<button class="btn sec sm" onclick="printVoucher('${jsq(v.id)}')">Print</button>
-<button class="btn sec sm" onclick="editV('${jsq(v.id)}')">Edit</button>
-<button class="btn del sm" onclick="delV('${jsq(v.id)}')">Delete</button>
-</td>`:''}
- </tr>`).join('')}</table></div>`;
+ <td>${esc(v.narration)}<div class="muted small">${v.lines.map(l => esc(accName(l.acc))).join(' · ')}</div>${v.by && mode === 'db' && role !== 'client' ? `<div class="muted small">Posted by ${esc(who(v.by))}</div>` : ''}</td><td class="n">${fmt(v.lines.reduce((s, l) => s + (+l.dr || 0), 0))}</td>
+ <td style="white-space:nowrap"><button class="btn sm" onclick="previewVoucher('${jsq(v.id)}')">Print</button>${w ? ` <button class="btn sec sm" onclick="editV('${jsq(v.id)}')">Edit</button> <button class="btn del sm" onclick="delV('${jsq(v.id)}')">Delete</button>` : ''}</td></tr>`).join('')}</table></div>`;
       }
       let vFilter = { from: '', to: '', q: '' };
-
-function printVoucher(id) {
-  const v = vList.find(x => x.id === id);
-
-  if (!v) {
-    toast('Voucher not found.', true);
-    return;
-  }
-
-  const c = C();
-  const totalDr = v.lines.reduce((s, l) => s + (+l.dr || 0), 0);
-  const totalCr = v.lines.reduce((s, l) => s + (+l.cr || 0), 0);
-
-  const rows = v.lines.map(l => `
-    <tr>
-      <td>${esc(l.acc)}</td>
-      <td>${esc(accName(l.acc))}</td>
-      <td>${esc(l.memo || '')}</td>
-      <td class="num">${l.dr ? fmt(l.dr) : '-'}</td>
-      <td class="num">${l.cr ? fmt(l.cr) : '-'}</td>
-    </tr>
-  `).join('');
-
-  const html = `
-  <!DOCTYPE html>
-  <html>
-  <head>
-    <meta charset="UTF-8">
-    <title>${esc(v.type)}-${esc(v.no)}</title>
-    <style>
-      body {
-        font-family: Arial, sans-serif;
-        color: #222;
-        margin: 40px;
-      }
-
-      h2, h3 { text-align: center; }
-
-      .details {
-        margin: 30px 0;
-        line-height: 2;
-      }
-
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 20px;
-      }
-
-      th, td {
-        border: 1px solid #ccc;
-        padding: 10px;
-        text-align: left;
-      }
-
-      th { background: #eee; }
-
-      .num {
-        text-align: right;
-        white-space: nowrap;
-      }
-
-      .total { font-weight: bold; }
-
-      .signatures {
-        display: flex;
-        justify-content: space-between;
-        margin-top: 100px;
-      }
-
-      .signatures div {
-        border-top: 1px solid #222;
-        width: 180px;
-        text-align: center;
-        padding-top: 8px;
-      }
-
-      @media print {
-        body { margin: 20px; }
-      }
-    </style>
-  </head>
-  <body>
-
-    <h2>${esc(c.name)}</h2>
-    ${c.ntn ? `<h3>NTN: ${esc(c.ntn)}</h3>` : ''}
-    ${c.address ? `<p style="text-align:center">${esc(c.address)}</p>` : ''}
-
-    <hr>
-
-    <h3>${esc(VTYPES[v.type] || 'Voucher')}</h3>
-
-    <div class="details">
-      <b>Voucher No:</b> ${esc(v.type)}-${esc(v.no)}<br>
-      <b>Date:</b> ${esc(v.date)}<br>
-      <b>Narration:</b> ${esc(v.narration)}<br>
-      <b>Posted By:</b> ${esc(v.byName || me.name)}
-    </div>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Code</th>
-          <th>Account</th>
-          <th>Memo</th>
-          <th class="num">Debit</th>
-          <th class="num">Credit</th>
-        </tr>
-      </thead>
-
-      <tbody>${rows}</tbody>
-
-      <tfoot>
-        <tr class="total">
-          <td colspan="3">Total</td>
-          <td class="num">${fmt(totalDr)}</td>
-          <td class="num">${fmt(totalCr)}</td>
-        </tr>
-      </tfoot>
-    </table>
-
-    <div class="signatures">
-      <div>Prepared By</div>
-      <div>Checked By</div>
-      <div>Approved By</div>
-    </div>
-
-    <script>
-      window.onload = function() {
-        window.print();
-      };
-    <\/script>
-
-  </body>
-  </html>`;
-
-  const win = window.open('', '_blank');
-
-  if (!win) {
-    toast('Please allow popups to print vouchers.', true);
-    return;
-  }
-
-  win.document.open();
-  win.document.write(html);
-  win.document.close();
-}
-
+      const nextNo = type => V().filter(v => v.type === type).reduce((m, v) => Math.max(m, +v.no || 0), 0) + 1;
       function vouchers() {
-        const d = need(`${BP()}/vouchers?from=${enc(vFilter.from)}&to=${enc(vFilter.to)}&q=${enc(vFilter.q)}&limit=300`);
-        if (d && !d.__err) vList = d.vouchers;
+        const list = V().filter(x => (!vFilter.from || x.date >= vFilter.from) && (!vFilter.to || x.date <= vFilter.to) &&
+          (!vFilter.q || (x.narration + ' ' + x.type + '-' + x.no).toLowerCase().includes(vFilter.q.toLowerCase()))).sort((a, b) => b.date.localeCompare(a.date) || b.no - a.no);
         const reg = `<div class="card"><h2>Voucher register</h2><div class="row" style="margin-bottom:10px">
   <div><label for="fFrom">From</label><input type="date" id="fFrom" value="${esc(vFilter.from)}" onchange="vFilter.from=this.value;render()"></div>
   <div><label for="fTo">To</label><input type="date" id="fTo" value="${esc(vFilter.to)}" onchange="vFilter.to=this.value;render()"></div>
   <div><label for="fQ">Search</label><input id="fQ" value="${esc(vFilter.q)}" onchange="vFilter.q=this.value;render()" placeholder="narration or number"></div>
   <button class="btn sec" onclick="exportVouchers()">Export day book CSV</button></div>
-  ${!d ? '<p class="muted">Loading…</p>' : d.__err ? `<p class="bad">${esc(d.__err)}</p>` : d.vouchers.length ? (d.total > d.shown ? `<p class="muted small">Showing the latest ${d.shown} of ${d.total} vouchers. Use the dates or search to find older ones.</p>` : '') + voucherTable(d.vouchers) : '<p class="muted">No vouchers found.</p>'}</div>`;
+  ${list.length ? voucherTable(list) : '<p class="muted">No vouchers found.</p>'}</div>`;
         if (!canPost()) return reg;
-        const v = editing ? vList.find(x => x.id === editing) : null, src = draft && draft.editing === editing ? draft : null;
+        const v = editing ? V().find(x => x.id === editing) : null, src = draft && draft.editing === editing ? draft : null;
         const lines = src ? src.lines : v ? v.lines : [{ acc: '', memo: '', dr: '', cr: '' }, { acc: '', memo: '', dr: '', cr: '' }];
         const vt = src ? src.type : v ? v.type : 'JV';
         return `<div class="card"><h2>${v ? 'Edit voucher ' + esc(v.type) + '-' + esc(v.no) : 'New voucher'}</h2>
@@ -904,10 +1172,8 @@ function printVoucher(id) {
   <div class="scroll" style="margin-top:12px"><table class="lines"><thead><tr><th style="min-width:220px">Account</th><th style="min-width:140px">Line memo</th><th class="n" style="min-width:120px">Debit</th><th class="n" style="min-width:120px">Credit</th><th></th></tr></thead>
   <tbody id="vLines">${lines.map(lineRow).join('')}</tbody>
   <tfoot><tr><td colspan="2"><button class="btn sec sm" id="addLine">+ Add line</button></td><td class="n" id="tDr"></td><td class="n" id="tCr"></td><td></td></tr></tfoot></table></div>
-  <p id="vMsg"></p><div class="row"><button class="btn" id="saveV">${v ? 'Update voucher' : 'Post voucher'}</button><button class="btn sec" id="cancelV">${v ? 'Cancel' : 'Clear'}</button></div>
-  ${v ? '' : '<p class="muted small">The server gives the voucher its number when you post it.</p>'}</div>` + reg;
+  <p id="vMsg"></p><div class="row"><button class="btn" id="saveV">${v ? 'Update voucher' : 'Post voucher'}</button>${v || dirty ? '<button class="btn sec" id="cancelV">Cancel</button>' : ''}</div></div>` + reg;
       }
-      let draft = null;
       const lineRow = l => `<tr><td><select class="lAcc" aria-label="Account"><option value="">Select account</option>${accOptions(l.acc)}</select></td>
  <td><input class="lMemo" aria-label="Memo" value="${esc(l.memo || '')}"></td><td><input type="number" inputmode="decimal" step="0.01" min="0" class="lDr" aria-label="Debit" value="${esc(l.dr || '')}"></td>
  <td><input type="number" inputmode="decimal" step="0.01" min="0" class="lCr" aria-label="Credit" value="${esc(l.cr || '')}"></td><td><button class="btn del sm rmLine" aria-label="Remove line">✕</button></td></tr>`;
@@ -915,53 +1181,48 @@ function printVoucher(id) {
         acc: tr.querySelector('.lAcc').value, memo: tr.querySelector('.lMemo').value.trim(),
         dr: r2(tr.querySelector('.lDr').value), cr: r2(tr.querySelector('.lCr').value)
       }));
+      function readDraft() { if (tab !== 'vouchers' || !$('#vLines')) return null; return { editing, type: $('#vType').value, date: $('#vDate').value, narration: $('#vNarr').value, lines: readLines() }; }
       function updTotals() {
         const ls = readLines(), d = ls.reduce((s, l) => s + l.dr, 0), c = ls.reduce((s, l) => s + l.cr, 0);
         $('#tDr').textContent = fmt(d); $('#tCr').textContent = fmt(c);
         $('#vMsg').innerHTML = Math.abs(d - c) < 0.005 ? (d > 0 ? '<span class="ok">✓ Balanced</span>' : '') : `<span class="bad">Difference: ${fmt(d - c)}</span>`;
       }
       function bindVoucherForm() {
-        const tb = $('#vLines'); if (!tb) return; const card = tb.closest('.card');
-        const keep = () => { draft = { editing, type: $('#vType').value, date: $('#vDate').value, narration: $('#vNarr').value, lines: readLines() }; };
+        const tb = $('#vLines'); if (!tb) return; const card = tb.closest('.card'); draft = null;
         card.addEventListener('input', e => {
           dirty = true; const tr = e.target.closest('#vLines tr');
           if (tr && e.target.classList.contains('lDr') && e.target.value) tr.querySelector('.lCr').value = '';
-          if (tr && e.target.classList.contains('lCr') && e.target.value) tr.querySelector('.lDr').value = ''; updTotals(); keep();
+          if (tr && e.target.classList.contains('lCr') && e.target.value) tr.querySelector('.lDr').value = ''; updTotals();
         });
-        card.addEventListener('change', () => { dirty = true; keep(); });
-        tb.addEventListener('click', e => { if (e.target.classList.contains('rmLine')) { if (tb.children.length > 2) e.target.closest('tr').remove(); dirty = true; updTotals(); keep(); } });
+        card.addEventListener('change', () => { dirty = true; });
+        tb.addEventListener('click', e => { if (e.target.classList.contains('rmLine')) { if (tb.children.length > 2) e.target.closest('tr').remove(); dirty = true; updTotals(); } });
         $('#addLine').onclick = () => {
           const ls = readLines(), d = ls.reduce((s, l) => s + l.dr, 0) - ls.reduce((s, l) => s + l.cr, 0);
-          tb.insertAdjacentHTML('beforeend', lineRow({ acc: '', memo: '', dr: d < 0 ? r2(-d) : '', cr: d > 0 ? r2(d) : '' })); dirty = true; updTotals(); keep();
+          tb.insertAdjacentHTML('beforeend', lineRow({ acc: '', memo: '', dr: d < 0 ? r2(-d) : '', cr: d > 0 ? r2(d) : '' })); dirty = true; updTotals();
         };
-        $('#saveV').onclick = saveVoucher; if ($('#cancelV')) $('#cancelV').onclick = () => { dirty = false; draft = null; editing = null; render(); }; updTotals();
+        $('#saveV').onclick = saveVoucher; if ($('#cancelV')) $('#cancelV').onclick = () => { dirty = false; editing = null; render(); }; updTotals();
       }
-      async function saveVoucher() {
+      function saveVoucher() {
         if (!canPost()) return; const lines = readLines().filter(l => l.acc || l.dr || l.cr), date = $('#vDate').value, narration = $('#vNarr').value.trim();
-        const err = m => { $('#vMsg').innerHTML = `<span class="bad">${esc(m)}</span>`; };
+        const err = m => { $('#vMsg').innerHTML = `<span class="bad">${m}</span>`; };
         if (!date) return err('Enter a date.'); if (lines.length < 2) return err('A voucher needs at least two lines.');
         if (lines.some(l => !l.acc)) return err('Select an account on every line.');
         if (lines.some(l => l.dr < 0 || l.cr < 0 || (l.dr && l.cr) || (!l.dr && !l.cr))) return err('Each line needs either a debit or a credit amount, not both.');
         const d = lines.reduce((s, l) => s + l.dr, 0), c = lines.reduce((s, l) => s + l.cr, 0); if (Math.abs(d - c) >= 0.005) return err('Debits and credits must be equal.');
-        const btn = $('#saveV'); btn.disabled = true;
-        try {
-          const body = { type: $('#vType').value, date, narration, lines };
-          const v = editing ? await api('PUT', `${BP()}/vouchers/${enc(editing)}`, body) : await api('POST', `${BP()}/vouchers`, body);
-          toast(`Voucher ${v.type}-${v.no} ${editing ? 'updated' : 'posted'}`); dirty = false; draft = null; editing = null; invalidate(); render();
-        }
-        catch (e) { err(e.message); btn.disabled = false; }
+        const cl = C(), cid = cl.id; let v; const stamp = { at: new Date().toISOString() }; if (me) stamp.by = me;
+        if (editing) { v = V().find(x => x.id === editing); Object.assign(v, { date, narration, lines }, stamp); }
+        else { const type = $('#vType').value; v = { id: uid(), type, no: nextNo(type), date, narration, lines, ...stamp }; (VB[cid] = VB[cid] || []).push(v); }
+        putVoucher(cl, v); toast(`Voucher ${v.type}-${v.no} ${editing ? 'updated' : 'posted'}`); dirty = false; editing = null; render();
       }
-      function editV(id) { if (!canPost()) return; if (dirty) return toast('Post or cancel the voucher you are entering first.', true); editing = id; draft = null; tab = 'vouchers'; render(); window.scrollTo(0, 0); }
+      function editV(id) { if (!canPost()) return; if (dirty) return toast('Post or cancel the voucher you are entering first.', true); editing = id; tab = 'vouchers'; render(); window.scrollTo(0, 0); }
       async function delV(id) {
-        if (!canPost()) return; const v = vList.find(x => x.id === id); if (!v || !await ask(`Delete voucher ${esc(v.type)}-${esc(v.no)}? This cannot be undone.`, 'Delete', true)) return;
-        if (await act(() => api('DELETE', `${BP()}/vouchers/${enc(id)}`), 'Voucher deleted')) render();
+        if (!canPost()) return; const v = V().find(x => x.id === id); if (!v || !await ask(`Delete voucher ${esc(v.type)}-${esc(v.no)}? This cannot be undone.`, 'Delete', true)) return;
+        const cl = C(); VB[cl.id] = V().filter(x => x.id !== id); dropVoucher(cl, id); render();
       }
-      async function exportVouchers() {
-        try {
-          const list = await api('GET', `${BP()}/reports/day-book`); const rows = [['Date', 'Voucher', 'Narration', 'Account Code', 'Account', 'Location', 'Memo', 'Debit', 'Credit']];
-          list.forEach(v => v.lines.forEach(l => rows.push([v.date, v.type + '-' + v.no, v.narration, l.acc, accName(l.acc), accLoc(l.acc), l.memo, l.dr || '', l.cr || ''])));
-          offerFile(C().name + ' - Day Book.csv', csvText(rows));
-        } catch (e) { toast(e.message, true); }
+      function exportVouchers() {
+        const rows = [['Date', 'Voucher', 'Narration', 'Account Code', 'Account', 'Location', 'Memo', 'Debit', 'Credit']];
+        [...V()].sort((a, b) => a.date.localeCompare(b.date) || a.no - b.no).forEach(v => v.lines.forEach(l => rows.push([v.date, v.type + '-' + v.no, v.narration, l.acc, accName(l.acc), accLoc(l.acc), l.memo, l.dr || '', l.cr || ''])));
+        offerFile(C().name + ' - Day Book.csv', csvText(rows));
       }
 
       /* ---------- Ledger ---------- */
@@ -969,84 +1230,435 @@ function printVoucher(id) {
       function ledger() {
         const [f, t] = fyRange(); if (lg.cid !== S.activeId) { Object.assign(lg, { acc: '', from: f, to: t, cid: S.activeId }); }
         if (!C().accounts.some(a => a.code === lg.acc)) lg.acc = (sortedAccounts()[0] || {}).code || '';
-        const head = `<div class="card"><div class="row"><div style="min-width:240px;flex:1"><label for="lgAcc">Account</label><select id="lgAcc" onchange="lg.acc=this.value;render()">${accOptions(lg.acc)}</select></div>
+        const ob = balances(null, prevDay(lg.from))[lg.acc] || 0; let bal = ob, td = 0, tc = 0; const rows = [];
+        V().filter(v => v.date >= lg.from && v.date <= lg.to).sort((a, b) => a.date.localeCompare(b.date) || a.no - b.no)
+          .forEach(v => v.lines.forEach(l => {
+            if (l.acc !== lg.acc) return; bal = r2(bal + (+l.dr || 0) - (+l.cr || 0)); td += +l.dr || 0; tc += +l.cr || 0;
+            rows.push({ v, l, bal, other: v.lines.filter(x => x.acc !== lg.acc).map(x => accName(x.acc)).join(', ') });
+          }));
+        lastLedger = { ob, rows, td, tc, bal }; const loc = accLoc(lg.acc);
+        return `<div class="card"><div class="row"><div style="min-width:240px;flex:1"><label for="lgAcc">Account</label><select id="lgAcc" onchange="lg.acc=this.value;render()">${accOptions(lg.acc)}</select></div>
   <div><label for="lgF">From</label><input type="date" id="lgF" value="${esc(lg.from)}" onchange="lg.from=this.value;render()"></div>
   <div><label for="lgT">To</label><input type="date" id="lgT" value="${esc(lg.to)}" onchange="lg.to=this.value;render()"></div>
-  ${tools('exportLedger', 'Ledger ' + lg.acc)}</div></div>`;
-        if (!lg.acc) return head + '<div class="card"><p class="muted">Add an account first.</p></div>';
-        const d = need(`${BP()}/reports/ledger?account=${enc(lg.acc)}&from=${enc(lg.from)}&to=${enc(lg.to)}`); if (!d) return head + loadingCard(); if (d.__err) return head + errCard(d.__err);
-        lastLedger = d; const loc = d.account.location;
-        return head + `<div class="card report">${reportHead('Ledger: ' + d.account.code + ' – ' + d.account.name, (loc ? 'Location: ' + loc + ' · ' : '') + 'From ' + d.from + ' to ' + d.to, false)}
+  ${tools('exportLedger', 'Ledger ' + lg.acc)}</div></div>
+  <div class="card report">${reportHead('Ledger: ' + lg.acc + ' – ' + accName(lg.acc), (loc ? 'Location: ' + loc + ' · ' : '') + 'From ' + lg.from + ' to ' + lg.to, false)}
   <div class="scroll"><table><tr><th>Date</th><th>Voucher</th><th>Particulars</th><th class="n">Debit</th><th class="n">Credit</th><th class="n">Balance</th></tr>
-  <tr class="sub"><td colspan="5">Opening balance</td><td class="n">${fmtDC(d.opening)}</td></tr>
-  ${d.rows.map(r => `<tr><td style="white-space:nowrap">${esc(r.date)}</td><td><span class="pill">${esc(r.type)}-${esc(r.no)}</span></td><td>${esc(r.particulars)}<div class="muted small">${esc(r.other)}</div></td>
-  <td class="n">${r.dr ? fmt(r.dr) : ''}</td><td class="n">${r.cr ? fmt(r.cr) : ''}</td><td class="n">${fmtDC(r.balance)}</td></tr>`).join('')}
-  <tr class="tot"><td colspan="3">Totals and closing balance</td><td class="n">${fmt(d.totalDr)}</td><td class="n">${fmt(d.totalCr)}</td><td class="n">${fmtDC(d.closing)}</td></tr></table></div></div>`;
+  <tr class="sub"><td colspan="5">Opening balance</td><td class="n">${fmtDC(ob)}</td></tr>
+  ${rows.map(r => `<tr><td style="white-space:nowrap">${esc(r.v.date)}</td><td><span class="pill">${esc(r.v.type)}-${esc(r.v.no)}</span></td><td>${esc(r.l.memo || r.v.narration)}<div class="muted small">${esc(r.other)}</div></td>
+  <td class="n">${r.l.dr ? fmt(r.l.dr) : ''}</td><td class="n">${r.l.cr ? fmt(r.l.cr) : ''}</td><td class="n">${fmtDC(r.bal)}</td></tr>`).join('')}
+  <tr class="tot"><td colspan="3">Totals and closing balance</td><td class="n">${fmt(td)}</td><td class="n">${fmt(tc)}</td><td class="n">${fmtDC(bal)}</td></tr></table></div></div>`;
       }
       function exportLedger() {
-        const L = lastLedger; if (!L || L.__err) return; const rows = [['Account', L.account.code + ' – ' + L.account.name], ['Location', L.account.location], [], ['Date', 'Voucher', 'Particulars', 'Contra accounts', 'Debit', 'Credit', 'Balance']];
-        rows.push(['', '', 'Opening balance', '', '', '', fmtDC(L.opening)]); L.rows.forEach(r => rows.push([r.date, r.type + '-' + r.no, r.particulars, r.other, r.dr || '', r.cr || '', fmtDC(r.balance)]));
-        rows.push(['', '', 'Totals', '', r2(L.totalDr), r2(L.totalCr), fmtDC(L.closing)]); offerFile(`${C().name} - Ledger ${L.account.code}.csv`, csvText(rows));
+        const L = lastLedger, rows = [['Account', lg.acc + ' – ' + accName(lg.acc)], ['Location', accLoc(lg.acc)], [], ['Date', 'Voucher', 'Particulars', 'Contra accounts', 'Debit', 'Credit', 'Balance']];
+        rows.push(['', '', 'Opening balance', '', '', '', fmtDC(L.ob)]); L.rows.forEach(r => rows.push([r.v.date, r.v.type + '-' + r.v.no, r.l.memo || r.v.narration, r.other, r.l.dr || '', r.l.cr || '', fmtDC(r.bal)]));
+        rows.push(['', '', 'Totals', '', r2(L.td), r2(L.tc), fmtDC(L.bal)]); offerFile(`${C().name} - Ledger ${lg.acc}.csv`, csvText(rows));
       }
 
       /* ---------- Trial balance ---------- */
       let tbDate = '', lastTB = null;
-      function tb() {
-        if (!tbDate) tbDate = fyRange()[1]; const hasLoc = (C().locations || []).length > 0;
-        const head = `<div class="card"><div class="row"><div><label for="tbD">As at</label><input type="date" id="tbD" value="${esc(tbDate)}" onchange="tbDate=this.value;render()"></div>
-  ${locFilter()}${tools('exportTB', 'Trial Balance ' + tbDate + fileTag())}</div></div>`;
-        const d = need(`${BP()}/reports/trial-balance?asAt=${enc(tbDate)}${locQ()}`); if (!d) return head + loadingCard(); if (d.__err) return head + errCard(d.__err); lastTB = d;
-        return head + `<div class="card report">${reportHead('Trial Balance', 'As at ' + d.asAt)}${locNote()}<div class="scroll"><table><tr><th>Code</th><th>Account</th>${hasLoc ? '<th>Location</th>' : ''}<th class="n">Debit</th><th class="n">Credit</th></tr>
-  ${d.groups.map(g => `<tr class="grp"><td colspan="${hasLoc ? 5 : 4}">${esc(g.type)}</td></tr>` + g.rows.map(r => `<tr><td>${esc(r.code)}</td><td>${esc(r.name)}</td>${hasLoc ? `<td>${esc(r.location)}</td>` : ''}<td class="n">${r.debit ? fmt(r.debit) : ''}</td><td class="n">${r.credit ? fmt(r.credit) : ''}</td></tr>`).join('')).join('')}
-  <tr class="tot"><td colspan="${hasLoc ? 3 : 2}">Total ${Math.abs(d.difference) < 0.01 ? '<span class="ok">✓ agreed</span>' : '<span class="bad">difference ' + fmt(d.difference) + '</span>'}</td><td class="n">${fmt(d.totalDr)}</td><td class="n">${fmt(d.totalCr)}</td></tr></table></div></div>`;
+      function tbDetail() {
+        if (!tbDate) tbDate = fyRange()[1]; const b = balances(null, tbDate); let td = 0, tc = 0; const rows = [];
+        TYPES.forEach(t => {
+          const accs = sortedAccounts().filter(a => a.type === t && accIn(a) && Math.abs(b[a.code] || 0) >= 0.005); if (!accs.length) return; rows.push({ grp: t });
+          accs.forEach(a => { const v = b[a.code]; if (v > 0) td += v; else tc -= v; rows.push({ a, v }); });
+        });
+        if (!locSel) Object.keys(b).filter(k => !C().accounts.some(a => a.code === k) && Math.abs(b[k]) >= 0.005).forEach(k => { const v = b[k]; if (v > 0) td += v; else tc -= v; rows.push({ a: { code: k, name: accName(k), type: '?', location: '' }, v }); });
+        lastTB = { rows, td, tc }; const hasLoc = (C().locations || []).length > 0;
+        return `<div class="card"><div class="row"><div><label for="tbD">As at</label><input type="date" id="tbD" value="${esc(tbDate)}" onchange="tbDate=this.value;render()"></div>
+  ${locFilter()}${tbLevelSel()}${tools('exportTB', 'Trial Balance ' + tbDate + fileTag())}</div></div>
+  <div class="card report">${reportHead('Trial Balance', 'As at ' + tbDate)}${locNote()}<div class="scroll"><table><tr><th>Code</th><th>Account</th>${hasLoc ? '<th>Location</th>' : ''}<th class="n">Debit</th><th class="n">Credit</th></tr>
+  ${rows.map(r => r.grp ? `<tr class="grp"><td colspan="${hasLoc ? 5 : 4}">${r.grp}</td></tr>` : `<tr><td>${esc(r.a.code)}</td><td>${esc(r.a.name)}</td>${hasLoc ? `<td>${esc(r.a.location)}</td>` : ''}<td class="n">${r.v > 0 ? fmt(r.v) : ''}</td><td class="n">${r.v < 0 ? fmt(-r.v) : ''}</td></tr>`).join('')}
+  <tr class="tot"><td colspan="${hasLoc ? 3 : 2}">Total ${Math.abs(td - tc) < 0.01 ? '<span class="ok">✓ agreed</span>' : '<span class="bad">difference ' + fmt(td - tc) + '</span>'}</td><td class="n">${fmt(td)}</td><td class="n">${fmt(tc)}</td></tr></table></div></div>`;
       }
       function exportTB() {
-        const d = lastTB; if (!d || d.__err) return; const rows = [['Code', 'Account', 'Type', 'Location', 'Debit', 'Credit']]; d.groups.forEach(g => g.rows.forEach(r => rows.push([r.code, r.name, r.type, r.location || '', r.debit || '', r.credit || ''])));
-        rows.push(['', 'Total', '', '', d.totalDr, d.totalCr]); offerFile(`${C().name} - Trial Balance ${d.asAt}${fileTag()}.csv`, csvText(rows));
+        const rows = [['Code', 'Account', 'Type', 'Location', 'Debit', 'Credit']]; lastTB.rows.forEach(r => { if (!r.grp) rows.push([r.a.code, r.a.name, r.a.type, r.a.location || '', r.v > 0 ? r2(r.v) : '', r.v < 0 ? r2(-r.v) : '']); });
+        rows.push(['', 'Total', '', '', r2(lastTB.td), r2(lastTB.tc)]); offerFile(`${C().name} - Trial Balance ${tbDate}${fileTag()}.csv`, csvText(rows));
       }
 
       /* ---------- Profit & loss ---------- */
-      let plR = { from: '', to: '', cid: '' }, lastPL = null;
+      let plR = { from: '', to: '', cid: '' };
+      function plData() {
+        const b = balances(plR.from, plR.to), pick = (t, s) => sortedAccounts().filter(a => a.type === t && accIn(a) && Math.abs(b[a.code] || 0) >= 0.005).map(a => ({ a, v: s * b[a.code] }));
+        const inc = pick('Income', -1), exp = pick('Expense', 1), ti = inc.reduce((s, x) => s + x.v, 0), te = exp.reduce((s, x) => s + x.v, 0); return { inc, exp, ti, te, np: ti - te };
+      }
       function pl() {
-        if (plR.cid !== S.activeId) { const [f, t] = fyRange(); Object.assign(plR, { from: f, to: t, cid: S.activeId }); }
-        const head = `<div class="card"><div class="row"><div><label for="plF">From</label><input type="date" id="plF" value="${esc(plR.from)}" onchange="plR.from=this.value;render()"></div>
-  <div><label for="plT">To</label><input type="date" id="plT" value="${esc(plR.to)}" onchange="plR.to=this.value;render()"></div>${locFilter()}${tools('exportPL', 'Profit and Loss' + fileTag())}</div></div>`;
-        const d = need(`${BP()}/reports/profit-loss?from=${enc(plR.from)}&to=${enc(plR.to)}${locQ()}`); if (!d) return head + loadingCard(); if (d.__err) return head + errCard(d.__err); lastPL = d;
-        const sec = (title, list, tot) => `<tr class="grp"><td colspan="2">${title}</td></tr>${list.map(x => `<tr><td>${esc(x.name)}${x.location && !locSel ? ` <span class="muted small">· ${esc(x.location)}</span>` : ''}</td><td class="n">${fmtAcc(x.amount)}</td></tr>`).join('') || '<tr><td class="muted" colspan="2">None</td></tr>'}<tr class="sub"><td>Total ${title.toLowerCase()}</td><td class="n">${fmtAcc(tot)}</td></tr>`;
-        return head + `<div class="card report">${reportHead('Profit & Loss Account', 'For the period ' + d.from + ' to ' + d.to)}<div class="scroll"><table><tr><th>Particulars</th><th class="n">Rupees</th></tr>
-  ${sec('Income', d.income, d.totalIncome)}${sec('Expenses', d.expenses, d.totalExpenses)}<tr class="tot"><td>Net ${d.net >= 0 ? 'profit' : 'loss'}</td><td class="n ${d.net >= 0 ? 'ok' : 'bad'}">${fmtAcc(d.net)}</td></tr></table></div></div>`;
+        if (plR.cid !== S.activeId) { const [f, t] = fyRange(); Object.assign(plR, { from: f, to: t, cid: S.activeId }); } const d = plData();
+        const sec = (title, list, tot) => `<tr class="grp"><td colspan="2">${title}</td></tr>${grouped(list) || '<tr><td class="muted" colspan="2">None</td></tr>'}<tr class="sub"><td>Total ${title.toLowerCase()}</td><td class="n">${fmtAcc(tot)}</td></tr>`;
+        return `<div class="card"><div class="row"><div><label for="plF">From</label><input type="date" id="plF" value="${esc(plR.from)}" onchange="plR.from=this.value;render()"></div>
+  <div><label for="plT">To</label><input type="date" id="plT" value="${esc(plR.to)}" onchange="plR.to=this.value;render()"></div>${locFilter()}${tools('exportPL', 'Profit and Loss' + fileTag())}</div></div>
+  <div class="card report">${reportHead('Profit & Loss Account', 'For the period ' + plR.from + ' to ' + plR.to)}<div class="scroll"><table><tr><th>Particulars</th><th class="n">Rupees</th></tr>
+  ${sec('Income', d.inc, d.ti)}${sec('Expenses', d.exp, d.te)}<tr class="tot"><td>Net ${d.np >= 0 ? 'profit' : 'loss'}</td><td class="n ${d.np >= 0 ? 'ok' : 'bad'}">${fmtAcc(d.np)}</td></tr></table></div></div>`;
       }
       function exportPL() {
-        const d = lastPL; if (!d || d.__err) return; const rows = [['Section', 'Account', 'Location', 'Amount']]; d.income.forEach(x => rows.push(['Income', x.name, x.location, x.amount])); rows.push(['Income', 'Total income', '', d.totalIncome]);
-        d.expenses.forEach(x => rows.push(['Expenses', x.name, x.location, x.amount])); rows.push(['Expenses', 'Total expenses', '', d.totalExpenses]); rows.push(['', 'Net profit / (loss)', '', d.net]);
+        const d = plData(), rows = [['Section', 'Account', 'Location', 'Amount']]; d.inc.forEach(x => rows.push(['Income', x.a.name, x.a.location, r2(x.v)])); rows.push(['Income', 'Total income', '', r2(d.ti)]);
+        d.exp.forEach(x => rows.push(['Expenses', x.a.name, x.a.location, r2(x.v)])); rows.push(['Expenses', 'Total expenses', '', r2(d.te)]); rows.push(['', 'Net profit / (loss)', '', r2(d.np)]);
         offerFile(`${C().name} - Profit and Loss${fileTag()}.csv`, csvText(rows));
       }
 
       /* ---------- Balance sheet ---------- */
-      let bsDate = '', lastBS = null;
+      let bsDate = '';
+      function bsData() {
+        const b = balances(null, bsDate), pick = (t, s) => sortedAccounts().filter(a => a.type === t && accIn(a) && Math.abs(b[a.code] || 0) >= 0.005).map(a => ({ a, v: s * b[a.code] }));
+        const as = pick('Asset', 1), li = pick('Liability', -1), eq = pick('Equity', -1);
+        const profit = C().accounts.filter(a => (a.type === 'Income' || a.type === 'Expense') && accIn(a)).reduce((s, a) => s - (b[a.code] || 0), 0);
+        const ta = as.reduce((s, x) => s + x.v, 0), tl = li.reduce((s, x) => s + x.v, 0), te = eq.reduce((s, x) => s + x.v, 0) + profit; return { as, li, eq, profit, ta, tl, te };
+      }
       function bs() {
-        if (!bsDate) bsDate = fyRange()[1];
-        const head = `<div class="card"><div class="row"><div><label for="bsD">As at</label><input type="date" id="bsD" value="${esc(bsDate)}" onchange="bsDate=this.value;render()"></div>${locFilter()}${tools('exportBS', 'Balance Sheet ' + bsDate + fileTag())}</div></div>`;
-        const d = need(`${BP()}/reports/balance-sheet?asAt=${enc(bsDate)}${locQ()}`); if (!d) return head + loadingCard(); if (d.__err) return head + errCard(d.__err); lastBS = d;
-        const sec = (title, list) => `<tr class="grp"><td colspan="2">${title}</td></tr>${list.map(x => `<tr><td>${esc(x.name)}${x.location && !locSel ? ` <span class="muted small">· ${esc(x.location)}</span>` : ''}</td><td class="n">${fmtAcc(x.amount)}</td></tr>`).join('')}`;
-        return head + `<div class="card report">${reportHead('Balance Sheet', 'As at ' + d.asAt)}${locNote()}<div class="scroll"><table><tr><th>Particulars</th><th class="n">Rupees</th></tr>
-  ${sec('Assets', d.assets)}<tr class="tot"><td>Total assets</td><td class="n">${fmtAcc(d.totalAssets)}</td></tr>
-  ${sec('Liabilities', d.liabilities)}<tr class="sub"><td>Total liabilities</td><td class="n">${fmtAcc(d.totalLiabilities)}</td></tr>
-  ${sec('Equity', d.equity)}<tr><td>Profit / (loss) not yet transferred to capital</td><td class="n">${fmtAcc(d.profit)}</td></tr><tr class="sub"><td>Total equity</td><td class="n">${fmtAcc(d.totalEquity)}</td></tr>
-  <tr class="tot"><td>Total liabilities &amp; equity ${Math.abs(d.difference) < 0.01 ? '<span class="ok">✓</span>' : '<span class="bad">difference ' + fmt(d.difference) + '</span>'}</td><td class="n">${fmtAcc(d.totalLiabilities + d.totalEquity)}</td></tr></table></div></div>`;
+        if (!bsDate) bsDate = fyRange()[1]; const d = bsData(), diff = d.ta - d.tl - d.te;
+        const sec = (title, list) => `<tr class="grp"><td colspan="2">${title}</td></tr>${grouped(list)}`;
+        return `<div class="card"><div class="row"><div><label for="bsD">As at</label><input type="date" id="bsD" value="${esc(bsDate)}" onchange="bsDate=this.value;render()"></div>${locFilter()}${tools('exportBS', 'Balance Sheet ' + bsDate + fileTag())}</div></div>
+  <div class="card report">${reportHead('Balance Sheet', 'As at ' + bsDate)}${locNote()}<div class="scroll"><table><tr><th>Particulars</th><th class="n">Rupees</th></tr>
+  ${sec('Assets', d.as)}<tr class="tot"><td>Total assets</td><td class="n">${fmtAcc(d.ta)}</td></tr>
+  ${sec('Liabilities', d.li)}<tr class="sub"><td>Total liabilities</td><td class="n">${fmtAcc(d.tl)}</td></tr>
+  ${sec('Equity', d.eq)}<tr><td>Profit / (loss) not yet transferred to capital</td><td class="n">${fmtAcc(d.profit)}</td></tr><tr class="sub"><td>Total equity</td><td class="n">${fmtAcc(d.te)}</td></tr>
+  <tr class="tot"><td>Total liabilities &amp; equity ${Math.abs(diff) < 0.01 ? '<span class="ok">✓</span>' : '<span class="bad">difference ' + fmt(diff) + '</span>'}</td><td class="n">${fmtAcc(d.tl + d.te)}</td></tr></table></div></div>`;
       }
       function exportBS() {
-        const d = lastBS; if (!d || d.__err) return; const rows = [['Section', 'Account', 'Location', 'Amount']]; d.assets.forEach(x => rows.push(['Assets', x.name, x.location, x.amount])); rows.push(['', 'Total assets', '', d.totalAssets]);
-        d.liabilities.forEach(x => rows.push(['Liabilities', x.name, x.location, x.amount])); d.equity.forEach(x => rows.push(['Equity', x.name, x.location, x.amount])); rows.push(['Equity', 'Profit / (loss) for period', '', d.profit]);
-        rows.push(['', 'Total liabilities & equity', '', r2(d.totalLiabilities + d.totalEquity)]); offerFile(`${C().name} - Balance Sheet ${d.asAt}${fileTag()}.csv`, csvText(rows));
+        const d = bsData(), rows = [['Section', 'Account', 'Location', 'Amount']]; d.as.forEach(x => rows.push(['Assets', x.a.name, x.a.location, r2(x.v)])); rows.push(['', 'Total assets', '', r2(d.ta)]);
+        d.li.forEach(x => rows.push(['Liabilities', x.a.name, x.a.location, r2(x.v)])); d.eq.forEach(x => rows.push(['Equity', x.a.name, x.a.location, r2(x.v)])); rows.push(['Equity', 'Profit / (loss) for period', '', r2(d.profit)]);
+        rows.push(['', 'Total liabilities & equity', '', r2(d.tl + d.te)]); offerFile(`${C().name} - Balance Sheet ${bsDate}${fileTag()}.csv`, csvText(rows));
       }
 
-      /* ---------- Chart of accounts ---------- */
+      /* ---------- 4-level chart of accounts: main head > group > sub-group > account ---------- */
+      const L1 = { Asset: '1', Liability: '2', Equity: '3', Income: '4', Expense: '5' };
+
+      const COMMON_ACCOUNTS = [
+        ['1001', 'Cash in Hand', 'Asset'],
+        ['1002', 'Cash at Bank', 'Asset'],
+        ['1101', 'Accounts Receivable (Debtors)', 'Asset'],
+        ['1102', 'Advances & Prepayments', 'Asset'],
+        ['1103', 'Advance Income Tax', 'Asset'],
+        ['1104', 'Sales Tax Refundable / Input Tax', 'Asset'],
+        ['1201', 'Stock in Trade', 'Asset'],
+        ['1501', 'Furniture & Fixtures', 'Asset'],
+        ['1502', 'Office Equipment', 'Asset'],
+        ['1503', 'Vehicles', 'Asset'],
+        ['1504', 'Plant & Machinery', 'Asset'],
+        ['1599', 'Accumulated Depreciation', 'Asset'],
+        ['2001', 'Accounts Payable (Creditors)', 'Liability'],
+        ['2002', 'Accrued Expenses', 'Liability'],
+        ['2003', 'Sales Tax Payable', 'Liability'],
+        ['2004', 'Withholding Tax Payable', 'Liability'],
+        ['2005', 'Income Tax Payable', 'Liability'],
+        ['2101', 'Long Term Loan', 'Liability'],
+        ['3001', 'Capital', 'Equity'],
+        ['3002', 'Drawings', 'Equity'],
+        ['3003', 'Retained Earnings / Accumulated Profit', 'Equity'],
+        ['4001', 'Sales', 'Income'],
+        ['4002', 'Service Revenue', 'Income'],
+        ['4101', 'Other Income', 'Income'],
+        ['5001', 'Purchases / Cost of Sales', 'Expense'],
+        ['5101', 'Salaries & Wages', 'Expense'],
+        ['5102', 'Rent', 'Expense'],
+        ['5103', 'Electricity, Gas & Water', 'Expense'],
+        ['5104', 'Telephone & Internet', 'Expense'],
+        ['5105', 'Fuel & Vehicle Running', 'Expense'],
+        ['5106', 'Repair & Maintenance', 'Expense'],
+        ['5107', 'Printing & Stationery', 'Expense'],
+        ['5108', 'Legal & Professional Fees', 'Expense'],
+        ['5109', 'Depreciation', 'Expense'],
+        ['5110', 'Bank Charges', 'Expense'],
+        ['5111', 'Travelling & Conveyance', 'Expense'],
+        ['5112', 'Entertainment', 'Expense'],
+        ['5113', 'Taxes & Duties', 'Expense'],
+        ['5199', 'Miscellaneous Expenses', 'Expense']
+      ];
+
+      const L1NAME = { Asset: 'Assets', Liability: 'Liabilities', Equity: 'Equity', Income: 'Income', Expense: 'Expenses' };
+      const LVLNAME = { 0: 'Tree (tap ▸ to open)', 1: 'Main heads', 2: 'Groups', 3: 'Sub-groups', 4: 'Accounts' };
+      const HEADS0 = [['1-01', 'Non-Current Assets', '1'], ['1-01-01', 'Property, Plant & Equipment', '1-01'], ['1-02', 'Current Assets', '1'], ['1-02-01', 'Cash & Bank', '1-02'], ['1-02-02', 'Accounts Receivable (Debtors)', '1-02'], ['1-02-03', 'Advances, Deposits & Prepayments', '1-02'], ['1-02-04', 'Tax Refunds Due from Government', '1-02'], ['1-02-05', 'Stock in Trade', '1-02'],
+      ['2-01', 'Non-Current Liabilities', '2'], ['2-01-01', 'Long Term Financing', '2-01'], ['2-02', 'Current Liabilities', '2'], ['2-02-01', 'Accounts Payable (Creditors)', '2-02'], ['2-02-02', 'Taxes Payable', '2-02'], ['2-02-03', 'Accrued Liabilities', '2-02'],
+      ['3-01', "Owner's Equity", '3'], ['3-01-01', 'Capital & Reserves', '3-01'],
+      ['4-01', 'Revenue', '4'], ['4-01-01', 'Sales & Services', '4-01'], ['4-02', 'Other Income', '4'], ['4-02-01', 'Other Income', '4-02'],
+      ['5-01', 'Cost of Sales', '5'], ['5-01-01', 'Purchases & Direct Costs', '5-01'], ['5-02', 'Operating Expenses', '5'], ['5-02-01', 'Administrative Expenses', '5-02'], ['5-02-02', 'Depreciation', '5-02'], ['5-03', 'Financial & Other Charges', '5'], ['5-03-01', 'Finance Costs', '5-03'], ['5-03-02', 'Taxes & Duties', '5-03']];
+      const MAP0 = {
+        '1501': '1-01-01', '1502': '1-01-01', '1503': '1-01-01', '1504': '1-01-01', '1599': '1-01-01', '1001': '1-02-01', '1002': '1-02-01', '1101': '1-02-02', '1102': '1-02-03', '1103': '1-02-04', '1104': '1-02-04', '1201': '1-02-05',
+        '2101': '2-01-01', '2001': '2-02-01', '2002': '2-02-03', '2003': '2-02-02', '2004': '2-02-02', '2005': '2-02-02', '3001': '3-01-01', '3002': '3-01-01', '3003': '3-01-01',
+        '4001': '4-01-01', '4002': '4-01-01', '4101': '4-02-01', '5001': '5-01-01', '5109': '5-02-02', '5110': '5-03-01', '5113': '5-03-02'
+      };
+      const byNum = (a, b) => String(a).localeCompare(String(b), undefined, { numeric: true });
+      const hLevel = h => /^[1-5]$/.test(h.parent) ? 2 : 3;
+      const typeOfRoot = r => Object.keys(L1).find(k => L1[k] === r);
+      function headRoot(c, h) { if (!h) return ''; if (hLevel(h) === 2) return h.parent; const p = c.heads.find(x => x.code === h.parent); return p ? p.parent : ''; }
+      function unclassified(c, type) {
+        const r = L1[type] || '5', g = r + '-99', s = r + '-99-99';
+        if (!c.heads.some(h => h.code === g)) c.heads.push({ code: g, name: 'Unclassified', parent: r });
+        if (!c.heads.some(h => h.code === s)) c.heads.push({ code: s, name: 'Unclassified accounts', parent: g }); return s;
+      }
+
+      function accountNamePicker(id, selectedName = '', selectedCode = '') {
+        const options = COMMON_ACCOUNTS.map(([code, name, type]) =>
+          `<option value="${esc(name)}"
+      data-code="${esc(code)}"
+      data-type="${esc(type)}"
+      ${name === selectedName ? 'selected' : ''}>
+      ${esc(code)} - ${esc(name)} (${esc(type)})
+    </option>`
+        ).join('');
+
+        const isCustom = selectedName && !COMMON_ACCOUNTS.some(
+          x => x[1] === selectedName
+        );
+
+        return `
+    <div class="account-picker" style="min-width:220px">
+      <input
+        type="text"
+        id="${id}Search"
+        placeholder="Search account name..."
+        value="${isCustom ? esc(selectedName) : ''}"
+        oninput="filterAccountOptions('${id}')"
+        style="width:100%;margin-bottom:5px"
+      >
+
+      <select
+        id="${id}"
+        onchange="chooseCommonAccount('${id}')"
+        style="width:100%"
+      >
+        <option value="">Select an account...</option>
+        ${options}
+        <option value="__custom" ${isCustom ? 'selected' : ''}>
+          Other / Custom account
+        </option>
+      </select>
+
+      <input
+        type="text"
+        id="${id}Custom"
+        placeholder="Enter custom account name"
+        value="${isCustom ? esc(selectedName) : ''}"
+        style="width:100%;margin-top:5px;display:${isCustom ? 'block' : 'none'}"
+      >
+    </div>
+  `;
+      }
+
+      function filterAccountOptions(id) {
+        const search = $('#' + id + 'Search').value.toLowerCase();
+        const select = $('#' + id);
+
+        [...select.options].forEach(option => {
+          if (!option.value || option.value === '__custom') return;
+          option.hidden = !option.text.toLowerCase().includes(search);
+        });
+
+        select.selectedIndex = 0;
+      }
+
+      function chooseCommonAccount(id) {
+        const select = $('#' + id);
+        const option = select.selectedOptions[0];
+        const custom = $('#' + id + 'Custom');
+        const search = $('#' + id + 'Search');
+
+        if (select.value === '__custom') {
+          custom.style.display = 'block';
+          custom.focus();
+          search.value = '';
+          return;
+        }
+
+        custom.style.display = 'none';
+
+        if (!select.value) return;
+
+        search.value = option.text;
+
+        const codeField = $('#nCode');
+        if (codeField && option.dataset.code) {
+          codeField.value = option.dataset.code;
+        }
+      }
+
+      function getAccountPickerValue(id) {
+        const select = $('#' + id);
+        if (select.value === '__custom') {
+          return $('#' + id + 'Custom').value.trim();
+        }
+        return select.value.trim();
+      }
+
+      const kids = (c, code) => c.heads.filter(h => h.parent === code).sort((a, b) => byNum(a.code, b.code));
+      const accsUnder = (c, code) => c.accounts.filter(a => a.parent === code).sort((a, b) => byNum(a.code, b.code));
+      const codeTaken = (c, code) => /^[1-5]$/.test(code) || c.heads.some(h => h.code === code) || c.accounts.some(a => a.code === code);
+      function nextCode(c, parent, level) { if (!parent) return ''; const w = level === 4 ? 4 : 2; let n = 1; const mk = i => parent + '-' + String(i).padStart(w, '0'); while (codeTaken(c, mk(n))) n++; return mk(n); }
+      function pathOf(c, a) { const l3 = c.heads.find(h => h.code === a.parent), l2 = l3 && c.heads.find(h => h.code === l3.parent); return [L1[a.type], l2 && l2.code, l3 && l3.code].filter(Boolean); }
+      function rollup(c, b, onlyLoc) { const agg = {}; c.accounts.forEach(a => { if (onlyLoc && !accIn(a)) return; const v = b[a.code] || 0; if (!v) return; pathOf(c, a).forEach(k => { agg[k] = r2((agg[k] || 0) + v); }); }); return agg; }
+      const l3Label = (c, h) => `${h.code} – ${h.name} (${L1NAME[typeOfRoot(headRoot(c, h))] || ''})`;
+      let coaPar = '', coaEdit = false; const openC = new Set(['1', '2', '3', '4', '5']), openT = new Set(['1', '2', '3', '4', '5']);
+      const tw = (code, o, set) => `<button class="tw" aria-expanded="${o}" aria-label="${o ? 'Close' : 'Open'} ${esc(code)}" onclick="toggleNode('${set}','${jsq(code)}')">${o ? '▾' : '▸'}</button>`;
+      function toggleNode(set, code) { const s = set === 'tb' ? openT : openC; s.has(code) ? s.delete(code) : s.add(code); render(); }
+      function openAll(set, on) { const s = set === 'tb' ? openT : openC, c = C(); s.clear(); TYPES.forEach(t => s.add(L1[t])); if (on) c.heads.forEach(h => s.add(h.code)); render(); }
+      function openPath(code) { const c = C(); let h = c.heads.find(x => x.code === code); openC.add(code); while (h) { openC.add(h.parent); h = c.heads.find(x => x.code === h.parent); } }
+      function setCoaEdit(on) { coaEdit = on; render(); }
+      function pickAcc(sel, l3) { const v = sel.value; sel.value = ''; if (!v) return; if (v === '__add') return addChild(l3, 4); lg.acc = v; go('ledger'); }
+      function saveAccountName(code, pickerId) {
+  if (!canPost()) return;
+
+  const name = getAccountPickerValue(pickerId);
+  if (!name) return toast('Enter an account name.', true);
+
+  renAcc(code, name);
+  render();
+}
+      function coa() {
+        const c = C(), w = canPost(), b = balances(), agg = rollup(c, b, false), used = new Set(), L = c.locations || []; V().forEach(v => v.lines.forEach(l => used.add(l.acc)));
+        const ed = w && coaEdit;
+        const l3s = c.heads.filter(h => hLevel(h) === 3).sort((a, b) => byNum(a.code, b.code));
+        const P = n => `style="padding-left:${4 + n * 20}px;white-space:nowrap"`;
+        const cnt = code => c.heads.filter(h => h.parent === code).length + c.accounts.filter(a => a.parent === code).length;
+        const dd = h => { const list = accsUnder(c, h.code); return `<select class="accdd" aria-label="Accounts under ${esc(h.name)}" onchange="pickAcc(this,'${jsq(h.code)}')"><option value="">${list.length} ${list.length === 1 ? 'account' : 'accounts'} ▾</option>${list.map(a => `<option value="${esc(a.code)}">${esc(a.code)} – ${esc(a.name)}  ·  ${fmtDC(b[a.code] || 0)}</option>`).join('')}${w ? '<option value="__add">+ Add new account…</option>' : ''}</select>`; };
+        const headRow = (h, lv) => {
+          const n = cnt(h.code), o = openC.has(h.code);
+          if (lv === 3 && !ed) return `<tr><td ${P(2)}><span class="tw"></span> ${esc(h.code)}</td><td><b>${esc(h.name)}</b><br>${dd(h)}</td><td></td><td class="n">${fmtDC(agg[h.code] || 0)}</td>${w ? `<td style="white-space:nowrap"><button class="btn sec sm" onclick="addChild('${jsq(h.code)}',4)">+ Account</button></td>` : ''}</tr>`;
+          return `<tr class="${lv === 2 ? 'sub' : ''}"><td ${P(lv - 1)}>${tw(h.code, o, 'c')} ${esc(h.code)}</td><td ${ed ? '' : `onclick="toggleNode('c','${jsq(h.code)}')" style="cursor:pointer"`}>${ed ? `<input aria-label="Head name" value="${esc(h.name)}" onchange="renHead('${jsq(h.code)}',this.value)" style="width:100%;min-width:170px;font-weight:600">` : `<b>${esc(h.name)}</b>`} <span class="muted small">${n} ${lv === 2 ? (n === 1 ? 'sub-group' : 'sub-groups') : (n === 1 ? 'account' : 'accounts')}</span></td><td></td><td class="n">${fmtDC(agg[h.code] || 0)}</td>${w ? `<td style="white-space:nowrap"><button class="btn sec sm" onclick="addChild('${jsq(h.code)}',${lv + 1})">+ ${lv === 2 ? 'Sub-group' : 'Account'}</button>${n || !ed ? '' : ` <button class="btn del sm" onclick="delHead('${jsq(h.code)}')">Delete</button>`}</td>` : ''}</tr>`;
+        };
+        const accRow = a => {
+          const same = l3s.filter(h => typeOfRoot(headRoot(c, h)) === a.type);
+          return `<tr><td ${P(3)}>${esc(a.code)}</td><td>${ed ? `
+            ${accountNamePicker('editAcc' + a.code, a.name, a.code)}
+<button class="btn sec sm"
+onclick="saveAccountName('${jsq(a.code)}','editAcc${jsq(a.code)}')">
+Save
+</button>
+            ` : esc(a.name)}</td>
+    <td>${ed ? `<select aria-label="Location" onchange="setAccLoc('${jsq(a.code)}',this.value)" style="min-width:120px">${locOpts(a.location)}</select>` : (a.location ? `<span class="muted small">${esc(a.location)}</span>` : '')}</td>
+    <td class="n">${fmtDC(b[a.code] || 0)}</td>${w ? `<td style="white-space:nowrap">${ed ? `<select aria-label="Move to sub-group" onchange="setAccParent('${jsq(a.code)}',this.value)" style="max-width:170px">${same.map(h => `<option value="${esc(h.code)}"${h.code === a.parent ? ' selected' : ''}>Under ${esc(h.code)} ${esc(h.name)}</option>`).join('')}</select> ` : ''}<button class="btn sec sm" onclick="makeSubhead('${jsq(a.code)}')">+ Sub-accounts</button>${used.has(a.code) || !ed ? '' : ` <button class="btn del sm" onclick="delAcc('${jsq(a.code)}')">Delete</button>`}</td>` : ''}</tr>`;
+        };
+        const rows = []; TYPES.forEach(t => {
+          const r = L1[t], o = openC.has(r);
+          rows.push(`<tr class="grp"><td ${P(0)}>${tw(r, o, 'c')} ${r}</td><td onclick="toggleNode('c','${r}')" style="cursor:pointer"><b>${L1NAME[t]}</b> <span class="muted small">${cnt(r)} ${cnt(r) === 1 ? 'group' : 'groups'}</span></td><td></td><td class="n">${fmtDC(agg[r] || 0)}</td>${w ? `<td><button class="btn sec sm" onclick="addChild('${r}',2)">+ Group</button></td>` : ''}</tr>`);
+          if (!o) return; kids(c, r).forEach(h2 => {
+            rows.push(headRow(h2, 2)); if (!openC.has(h2.code)) return;
+            kids(c, h2.code).forEach(h3 => { rows.push(headRow(h3, 3)); if (!ed || !openC.has(h3.code)) return; accsUnder(c, h3.code).forEach(a => rows.push(accRow(a))); });
+          });
+        });
+        const cntL = l => c.accounts.filter(a => a.location === l).length;
+        const locCard = `<div class="card"><h2>Locations</h2><p class="muted small">Locations are the branches, sites or cities this client works from. Give each account a location to see reports for one location at a time.</p>
+  ${L.length ? `<div class="scroll"><table><tr><th>Location</th><th class="n">Accounts</th>${w ? '<th></th>' : ''}</tr>${L.map((l, i) => `<tr><td>${esc(l)}</td><td class="n">${cntL(l)}</td>${w ? `<td style="white-space:nowrap"><button class="btn sec sm" onclick="renLoc(${i})">Rename</button> <button class="btn del sm" onclick="delLoc(${i})">Remove</button></td>` : ''}</tr>`).join('')}</table></div>` : '<p class="muted">No locations yet.</p>'}
+  ${w ? `<div class="row" style="margin-top:10px"><div style="flex:1;min-width:200px"><label for="nLoc">New location</label><input id="nLoc" placeholder="e.g. Okara head office"></div><button class="btn" onclick="addLoc()">Add location</button></div>` : ''}</div>`;
+        return `<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0">Chart of accounts <span class="muted small">${c.accounts.length} accounts</span></h2>
+  <div class="row"><button class="btn sec sm" onclick="openAll('c',true)">Open all</button><button class="btn sec sm" onclick="openAll('c',false)">Close all</button>${w ? `<button class="btn ${coaEdit ? '' : 'sec '}sm" onclick="setCoaEdit(${!coaEdit})">${coaEdit ? 'Done editing' : 'Edit names'}</button>` : ''}</div></div>
+  <p class="muted small">${coaEdit ? 'Change names, locations or the sub-group an account sits under, or delete unused heads and accounts. Press Done editing when finished.' : 'Tap a head to open what is under it. Each sub-group has a dropdown with its accounts: pick one to open its ledger, or pick + Add new account.'}</p>
+  <div class="scroll"><table><tr><th>Code</th><th>Name</th><th>${ed ? 'Location' : ''}</th><th class="n">Balance</th>${w ? '<th></th>' : ''}</tr>${rows.join('')}</table></div></div>` + locCard;
+      }
+      function updHeadForm() {
+        const c = C(), lv = $('#hLev').value; const opts = lv === '2' ? TYPES.map(t => [L1[t], L1[t] + ' – ' + L1NAME[t]]) : c.heads.filter(h => hLevel(h) === 2).sort((a, b) => byNum(a.code, b.code)).map(h => [h.code, h.code + ' – ' + h.name]);
+        $('#hPar').innerHTML = opts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join(''); updHeadCode();
+      }
+      function updHeadCode() { $('#hCode').value = nextCode(C(), $('#hPar').value, +$('#hLev').value); }
+      function setCoaPar(v) { coaPar = v; $('#nCode').value = nextCode(C(), v, 4); }
+      function addHead() {
+        if (!canPost()) return; const c = C(), lv = +$('#hLev').value, parent = $('#hPar').value, code = $('#hCode').value.trim(), name = $('#hName').value.trim();
+        if (!parent) return toast('Choose where it goes.', true); if (!code || !name) return toast('Enter a code and a name.', true);
+        if (!okKey(code) || codeTaken(c, code)) return toast('That code is already used or not valid.', true);
+        c.heads.push({ code, name, parent }); putClient(c); toast((lv === 2 ? 'Group' : 'Sub-group') + ' added'); render();
+      }
+      function addAcc4() {
+        if (!canPost()) return; const c = C(), parent = $('#nPar').value, code = $('#nCode').value.trim(), name = getAccountPickerValue('nName'), location = $('#nAccLoc').value;
+        if (!parent) return toast('Add a sub-group first.', true); if (!code || !name) return toast('Enter a code and a name.', true);
+        if (codeTaken(c, code)) return toast('That code is already used.', true);
+        const type = typeOfRoot(headRoot(c, c.heads.find(h => h.code === parent))); if (!type) return toast('That sub-group is not under a main head.', true);
+        coaPar = parent; c.accounts.push({ code, name, type, location, parent }); putClient(c); toast('Account added'); render();
+      }
+      function renHead(code, name) { if (!canPost()) return; const h = C().heads.find(x => x.code === code); if (h && name.trim() && h.name !== name.trim()) { h.name = name.trim(); putClient(C()); toast('Name saved'); } }
+      async function delHead(code) {
+        if (!canPost()) return; const c = C(); if (c.heads.some(h => h.parent === code) || c.accounts.some(a => a.parent === code)) return toast('Move or delete what is under it first.', true);
+        if (!await ask('Delete ' + esc(code) + '?', 'Delete', true)) return; c.heads = c.heads.filter(h => h.code !== code); putClient(c); render();
+      }
+      function setAccParent(code, p) { if (!canPost()) return; const a = accOf(code); if (a && a.parent !== p) { a.parent = p; putClient(C()); toast('Account moved'); render(); } }
+      function addChild(parent, level) {
+        if (!canPost()) return; const c = C(), ph = c.heads.find(h => h.code === parent), pname = ph ? ph.name : L1NAME[typeOfRoot(parent)];
+        const what = level === 2 ? 'group' : level === 3 ? 'sub-group' : 'account';
+        dialog(`<h3 style="margin-top:0">New ${what} under ${esc(pname)}</h3><div class="row"><div><label for="dCode">Code</label><input id="dCode" style="width:170px" value="${esc(nextCode(c, parent, level))}"></div>
+  <div style="flex:1;min-width:200px"><label for="dName">Name</label><input id="dName" placeholder="${level === 4 ? 'e.g. customer or supplier name' : ''}"></div>
+  ${level === 4 ? `<div><label for="dLoc">Location</label><select id="dLoc">${locOpts('')}</select></div>` : ''}</div>
+  <p id="dMsg"></p><div class="row" style="margin-top:12px"><button class="btn" id="dOk">Add</button>${level === 4 ? '<button class="btn sec" id="dMore">Add and next</button>' : ''}<button class="btn sec" id="dNo">Close</button></div>`);
+        const save = keep => {
+          const code = $('#dCode').value.trim(), name = $('#dName').value.trim();
+          if (!code || !name) { $('#dMsg').innerHTML = '<span class="bad">Enter a code and a name.</span>'; return; }
+          if (!okKey(code) || codeTaken(c, code)) { $('#dMsg').innerHTML = '<span class="bad">That code is already used.</span>'; return; }
+          if (level === 4) { const type = typeOfRoot(headRoot(c, ph)); if (!type) return; c.accounts.push({ code, name, type, location: $('#dLoc').value, parent }); } else c.heads.push({ code, name, parent });
+          openPath(parent); putClient(c); toast(name + ' added');
+          if (keep) { $('#dName').value = ''; $('#dCode').value = nextCode(c, parent, level); $('#dMsg').textContent = ''; $('#dName').focus(); } else { closeDlg(); render(); }
+        };
+        $('#dOk').onclick = () => save(false); if ($('#dMore')) $('#dMore').onclick = () => save(true); $('#dNo').onclick = () => { closeDlg(); render(); };
+        $('#dName').addEventListener('keydown', e => { if (e.key === 'Enter') save(level === 4); }); $('#dName').focus();
+      }
+      async function makeSubhead(code) {
+        if (!canPost()) return; const c = C(), a = accOf(code); if (!a) return; const l3 = c.heads.find(h => h.code === a.parent); if (!l3) return;
+        const used = V().some(v => v.lines.some(l => l.acc === code));
+        if (!await ask(`Make <b>${esc(a.name)}</b> a sub-head, so you can add separate accounts under it (for example each customer or supplier)?${used ? ` Its existing entries stay in an account called <b>${esc(a.name)} – General</b> under it.` : ''}`, 'Yes')) return;
+        const alone = c.accounts.filter(x => x.parent === l3.code).length === 1;
+        const hc = alone ? l3.code : nextCode(c, l3.parent, 3); if (!alone) c.heads.push({ code: hc, name: a.name, parent: l3.parent });
+        if (used) { a.parent = hc; a.name = a.name + ' – General'; } else c.accounts = c.accounts.filter(x => x.code !== code);
+        putClient(c); render(); addChild(hc, 4);
+      }
+      /* trial balance by level */
+      let tbLevel = 0;
+      const tbLevelSel = () => `<div><label for="tbL">Show level</label><select id="tbL" onchange="setTbLevel(this.value)">${[0, 1, 2, 3, 4].map(l => `<option value="${l}"${l === tbLevel ? ' selected' : ''}>${l ? l + ' – ' : ''}${LVLNAME[l]}</option>`).join('')}</select></div>`;
+      function setTbLevel(v) { tbLevel = +v || 0; render(); }
+      function tb() { return tbLevel === 4 ? tbDetail() : tbLevel === 0 ? tbTree() : tbSummary(); }
+      function tbTree() {
+        if (!tbDate) tbDate = fyRange()[1]; const c = C(), b = balances(null, tbDate), agg = rollup(c, b, true); let td = 0, tc = 0; const rows = [], ex = [];
+        const nz = v => Math.abs(v) >= 0.005, dc = v => `<td class="n">${v > 0.004 ? fmt(v) : ''}</td><td class="n">${v < -0.004 ? fmt(-v) : ''}</td>`, P = n => `style="padding-left:${4 + n * 20}px;white-space:nowrap"`;
+        c.accounts.forEach(a => { if (!accIn(a)) return; const v = b[a.code] || 0; if (v > 0) td += v; else tc -= v; });
+        TYPES.forEach(t => {
+          const r = L1[t], v = agg[r] || 0; if (!nz(v)) return; const o = openT.has(r);
+          rows.push(`<tr class="grp"><td ${P(0)}>${tw(r, o, 'tb')} ${r}</td><td>${L1NAME[t]}</td>${dc(v)}</tr>`); ex.push({ a: { code: r, name: L1NAME[t], type: 'Level 1', location: '' }, v }); if (!o) return;
+          kids(c, r).forEach(h2 => {
+            const v2 = agg[h2.code] || 0; if (!nz(v2)) return; const o2 = openT.has(h2.code);
+            rows.push(`<tr class="sub"><td ${P(1)}>${tw(h2.code, o2, 'tb')} ${esc(h2.code)}</td><td>${esc(h2.name)}</td>${dc(v2)}</tr>`); ex.push({ a: { code: h2.code, name: h2.name, type: 'Level 2', location: '' }, v: v2 }); if (!o2) return;
+            kids(c, h2.code).forEach(h3 => {
+              const v3 = agg[h3.code] || 0; if (!nz(v3)) return; const o3 = openT.has(h3.code);
+              rows.push(`<tr><td ${P(2)}>${tw(h3.code, o3, 'tb')} ${esc(h3.code)}</td><td><b>${esc(h3.name)}</b></td>${dc(v3)}</tr>`); ex.push({ a: { code: h3.code, name: h3.name, type: 'Level 3', location: '' }, v: v3 }); if (!o3) return;
+              accsUnder(c, h3.code).forEach(a => {
+                if (!accIn(a)) return; const va = b[a.code] || 0; if (!nz(va)) return;
+                rows.push(`<tr><td ${P(3)}>${esc(a.code)}</td><td>${esc(a.name)}</td>${dc(va)}</tr>`); ex.push({ a, v: va });
+              });
+            });
+          });
+        });
+        lastTB = { rows: ex, td, tc };
+        return `<div class="card"><div class="row"><div><label for="tbD">As at</label><input type="date" id="tbD" value="${esc(tbDate)}" onchange="tbDate=this.value;render()"></div>${locFilter()}${tbLevelSel()}
+  <button class="btn sec sm" onclick="openAll('tb',true)">Open all</button><button class="btn sec sm" onclick="openAll('tb',false)">Close all</button>${tools('exportTB', 'Trial Balance ' + tbDate + fileTag())}</div></div>
+  <div class="card report">${reportHead('Trial Balance', 'As at ' + tbDate)}${locNote()}<div class="scroll"><table><tr><th>Code</th><th>Head / account</th><th class="n">Debit</th><th class="n">Credit</th></tr>
+  ${rows.join('')}<tr class="tot"><td colspan="2">Total ${Math.abs(td - tc) < 0.01 ? '<span class="ok">✓ agreed</span>' : '<span class="bad">difference ' + fmt(td - tc) + '</span>'}</td><td class="n">${fmt(td)}</td><td class="n">${fmt(tc)}</td></tr></table></div></div>`;
+      }
+
+      function tbSummary() {
+        if (!tbDate) tbDate = fyRange()[1]; const c = C(), agg = rollup(c, balances(null, tbDate), true); let td = 0, tc = 0; const rows = [];
+        const nodes = tbLevel === 1 ? TYPES.map(t => ({ code: L1[t], name: L1NAME[t] })) : c.heads.filter(h => hLevel(h) === tbLevel).sort((a, b) => byNum(a.code, b.code));
+        nodes.forEach(n => { const v = r2(agg[n.code] || 0); if (Math.abs(v) < 0.005) return; if (v > 0) td += v; else tc -= v; rows.push({ a: { code: n.code, name: n.name, type: 'Level ' + tbLevel, location: '' }, v }); });
+        lastTB = { rows, td, tc };
+        return `<div class="card"><div class="row"><div><label for="tbD">As at</label><input type="date" id="tbD" value="${esc(tbDate)}" onchange="tbDate=this.value;render()"></div>${locFilter()}${tbLevelSel()}${tools('exportTB', 'Trial Balance ' + tbDate + fileTag())}</div></div>
+  <div class="card report">${reportHead('Trial Balance – ' + LVLNAME[tbLevel], 'As at ' + tbDate)}${locNote()}<div class="scroll"><table><tr><th>Code</th><th>Head</th><th class="n">Debit</th><th class="n">Credit</th></tr>
+  ${rows.map(r => `<tr><td>${esc(r.a.code)}</td><td>${esc(r.a.name)}</td><td class="n">${r.v > 0 ? fmt(r.v) : ''}</td><td class="n">${r.v < 0 ? fmt(-r.v) : ''}</td></tr>`).join('')}
+  <tr class="tot"><td colspan="2">Total ${Math.abs(td - tc) < 0.01 ? '<span class="ok">✓ agreed</span>' : '<span class="bad">difference ' + fmt(td - tc) + '</span>'}</td><td class="n">${fmt(td)}</td><td class="n">${fmt(tc)}</td></tr></table></div></div>`;
+      }
+      /* P&L and balance sheet rows grouped by group and sub-group */
+      function grouped(list) {
+        const c = C(), by = {};
+        list.forEach(x => {
+          const l3 = c.heads.find(h => h.code === x.a.parent), l2 = l3 && c.heads.find(h => h.code === l3.parent), k2 = l2 ? l2.code : '~', k3 = l3 ? l3.code : '~';
+          const g = by[k2] = by[k2] || { name: l2 ? l2.name : 'Other', l3: {} }; (g.l3[k3] = g.l3[k3] || { name: l3 ? l3.name : 'Other', items: [] }).items.push(x);
+        });
+        return Object.keys(by).sort(byNum).map(k2 => {
+          const g = by[k2]; let t2 = 0;
+          const inner = Object.keys(g.l3).sort(byNum).map(k3 => {
+            const s = g.l3[k3]; t2 += s.items.reduce((q, x) => q + x.v, 0);
+            return `<tr><td style="padding-left:20px"><i>${esc(s.name)}</i></td><td></td></tr>` + s.items.map(x => `<tr><td style="padding-left:36px">${esc(x.a.name)}${x.a.location && !locSel ? ` <span class="muted small">· ${esc(x.a.location)}</span>` : ''}</td><td class="n">${fmtAcc(x.v)}</td></tr>`).join('');
+          }).join('');
+          return `<tr class="sub"><td>${esc(g.name)}</td><td></td></tr>${inner}<tr class="sub"><td style="padding-left:20px">Total ${esc(g.name)}</td><td class="n">${fmtAcc(t2)}</td></tr>`;
+        }).join('');
+      }
+
+      /* ---------- Chart of accounts (old flat view, kept for reference) ---------- */
       let coaLoc = '';
       const locOpts = (sel, blank = 'No location') => `<option value="">${blank}</option>` + (C().locations || []).map(l => `<option value="${esc(l)}"${l === sel ? ' selected' : ''}>${esc(l)}</option>`).join('');
-      async function bookCall(method, sub, body, okMsg) { const b = await act(() => api(method, BP() + sub, body), okMsg); if (b && b.id) { putBook(b); render(); } return b; }
-      function coa() {
-        const sm = need(`${BP()}/reports/summary`) || { balances: {}, used: [] }; const used = new Set(sm.used || []), b = sm.balances || {}, w = canPost(), L = C().locations || [];
+      function coaFlat() {
+        const used = new Set(); V().forEach(v => v.lines.forEach(l => used.add(l.acc))); const b = balances(), w = canPost(), L = C().locations || [];
         if (coaLoc && coaLoc !== '__none' && !L.includes(coaLoc)) coaLoc = '';
         const list = sortedAccounts().filter(a => !coaLoc || (coaLoc === '__none' ? !a.location : a.location === coaLoc));
         const cnt = l => C().accounts.filter(a => a.location === l).length;
@@ -1054,7 +1666,7 @@ function printVoucher(id) {
   ${L.length ? `<div class="scroll"><table><tr><th>Location</th><th class="n">Accounts</th>${w ? '<th></th>' : ''}</tr>${L.map((l, i) => `<tr><td>${esc(l)}</td><td class="n">${cnt(l)}</td>${w ? `<td style="white-space:nowrap"><button class="btn sec sm" onclick="renLoc(${i})">Rename</button> <button class="btn del sm" onclick="delLoc(${i})">Remove</button></td>` : ''}</tr>`).join('')}</table></div>` : '<p class="muted">No locations yet.</p>'}
   ${w ? `<div class="row" style="margin-top:10px"><div style="flex:1;min-width:200px"><label for="nLoc">New location</label><input id="nLoc" placeholder="e.g. Okara head office"></div><button class="btn" onclick="addLoc()">Add location</button></div>` : ''}</div>`;
         const addCard = w ? `<div class="card"><h2>Add account</h2><div class="row"><div><label for="nCode">Code</label><input id="nCode" style="width:110px" placeholder="5114"></div>
-  <div style="flex:1;min-width:200px"><label for="nName">Account name</label><input id="nName"></div>
+  <div style="flex:1;min-width:200px"><label for="nName">Account name</label>${accountNamePicker('nName')}
   <div><label for="nType">Type</label><select id="nType">${TYPES.map(t => `<option>${t}</option>`).join('')}</select></div>
   <div><label for="nAccLoc">Location</label><select id="nAccLoc">${locOpts('')}</select></div><button class="btn" onclick="addAcc()">Add</button></div><p id="aMsg"></p></div>` : '';
         return addCard + `<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Chart of accounts (${C().accounts.length})</h2>
@@ -1068,19 +1680,26 @@ function printVoucher(id) {
         if (!canPost()) return; const code = $('#nCode').value.trim(), name = $('#nName').value.trim(), type = $('#nType').value, location = $('#nAccLoc').value;
         if (!code || !name) { $('#aMsg').innerHTML = '<span class="bad">Enter a code and a name.</span>'; return; }
         if (C().accounts.some(a => a.code === code)) { $('#aMsg').innerHTML = '<span class="bad">That code already exists.</span>'; return; }
-        bookCall('POST', '/accounts', { code, name, type, location }, 'Account added');
+        C().accounts.push({ code, name, type, location }); putClient(C()); render();
       }
-      function renAcc(code, name) { if (!canPost() || !name.trim()) return; bookCall('PATCH', '/accounts/' + enc(code), { name: name.trim() }, 'Account renamed'); }
-      function setAccLoc(code, loc) { if (!canPost()) return; bookCall('PATCH', '/accounts/' + enc(code), { location: loc }, loc ? 'Location set to ' + loc : 'Location removed'); }
-      async function delAcc(code) { if (!canPost() || !await ask('Delete account ' + esc(code) + '?', 'Delete', true)) return; bookCall('DELETE', '/accounts/' + enc(code), undefined, 'Account deleted'); }
-      function addLoc() { if (!canPost()) return; const n = $('#nLoc').value.trim().replace(/\s+/g, ' '); if (!n) return toast('Enter the location name.', true); bookCall('POST', '/locations', { name: n }, 'Location added'); }
+      function renAcc(code, name) { if (!canPost()) return; const a = C().accounts.find(a => a.code === code); if (name.trim() && a.name !== name.trim()) { a.name = name.trim(); putClient(C()); toast('Account renamed'); } }
+      function setAccLoc(code, loc) { if (!canPost()) return; const a = C().accounts.find(a => a.code === code); if (a && a.location !== loc) { a.location = loc; putClient(C()); toast(loc ? 'Location set to ' + loc : 'Location removed'); } }
+      async function delAcc(code) { if (!canPost() || !await ask('Delete account ' + esc(code) + '?', 'Delete', true)) return; C().accounts = C().accounts.filter(a => a.code !== code); putClient(C()); render(); }
+      function addLoc() {
+        if (!canPost()) return; const n = $('#nLoc').value.trim().replace(/\s+/g, ' '); if (!n) return toast('Enter the location name.', true);
+        const c = C(); if (c.locations.some(l => l.toLowerCase() === n.toLowerCase())) return toast('That location already exists.', true);
+        c.locations.push(n); c.locations.sort((a, b) => a.localeCompare(b)); putClient(c); toast('Location added'); render();
+      }
       async function renLoc(i) {
-        if (!canPost()) return; const old = C().locations[i]; const n = ((await askInput('New name for ' + esc(old), old)) || '').replace(/\s+/g, ' ');
-        if (!n || n === old) return; if (locSel === old) locSel = n; if (coaLoc === old) coaLoc = n; bookCall('PATCH', '/locations', { from: old, to: n }, 'Location renamed');
+        if (!canPost()) return; const c = C(), old = c.locations[i]; const n = ((await askInput('New name for ' + esc(old), old)) || '').replace(/\s+/g, ' ');
+        if (!n || n === old) return; if (c.locations.some(l => l !== old && l.toLowerCase() === n.toLowerCase())) return toast('That location already exists.', true);
+        c.locations[i] = n; c.locations.sort((a, b) => a.localeCompare(b)); c.accounts.forEach(a => { if (a.location === old) a.location = n; });
+        if (locSel === old) locSel = n; if (coaLoc === old) coaLoc = n; putClient(c); toast('Location renamed'); render();
       }
       async function delLoc(i) {
         if (!canPost()) return; const c = C(), l = c.locations[i], n = c.accounts.filter(a => a.location === l).length;
-        if (!await ask(`Remove the location ${esc(l)}?${n ? ` ${n} account${n > 1 ? 's' : ''} will be left with no location.` : ''}`, 'Remove', true)) return; bookCall('POST', '/locations/remove', { name: l }, 'Location removed');
+        if (!await ask(`Remove the location ${esc(l)}?${n ? ` ${n} account${n > 1 ? 's' : ''} will be left with no location.` : ''}`, 'Remove', true)) return;
+        c.locations = c.locations.filter(x => x !== l); c.accounts.forEach(a => { if (a.location === l) a.location = ''; }); putClient(c); render();
       }
 
       /* ---------- Clients & backup ---------- */
@@ -1095,75 +1714,114 @@ function printVoucher(id) {
   <div><label for="eNtn">NTN</label><input id="eNtn" value="${esc(c.ntn)}"></div><div style="flex:1;min-width:200px"><label for="eAddr">Address</label><input id="eAddr" value="${esc(c.address)}"></div>
   <div><label for="eFy">Financial year starts</label><select id="eFy">${MONTHS.map((mn, i) => `<option value="${i + 1}"${i + 1 === c.fyStart ? ' selected' : ''}>${mn}</option>`).join('')}</select></div>
   <button class="btn" onclick="updClient()">Save</button>${m ? '<button class="btn del" onclick="delClient()">Delete client</button>' : ''}</div>
-  <p class="muted small">${c.voucherCount} vouchers · ${c.accounts.length} accounts · ${(c.locations || []).length} locations</p></div>` : ''}
-  <div class="card"><h2>Backup${m ? ' &amp; restore' : ''}</h2><p class="muted">Download a backup of ${m ? 'every client' : 'the clients you work on'} regularly and keep it safe. The file also works with the old single-page ledger.${m ? ' Restoring a backup (old or new) replaces each client in the file with the copy in the file, including its vouchers. Clients not in the file are not touched.' : ''}</p>
+  <p class="muted small">${V().length} vouchers · ${c.accounts.length} accounts · ${(c.locations || []).length} locations${mode === 'db' ? ' · ' + (c.key === OFFICE ? 'no client login linked' : 'linked to the login of ' + esc(who(c.key))) : ''}</p></div>` : ''}
+  <div class="card"><h2>Backup${m ? ' &amp; restore' : ''}</h2><p class="muted">Download a backup of ${m ? 'every client' : 'the clients you work on'} regularly and keep it safe.${m ? ' Restoring adds the backup\'s clients and vouchers back in, replacing any with the same identity.' : ''}</p>
   <div class="row"><button class="btn" onclick="backup()">Download backup</button>
-  ${m ? `<label class="btn sec" style="display:inline-flex;align-items:center;color:var(--ink);font-size:15px">Restore from backup<input type="file" accept=".json,application/json" style="display:none" onchange="restore(this.files[0]);this.value=''"></label>` : ''}</div></div>`;
+  ${m ? `<label class="btn sec" style="display:inline-flex;align-items:center;color:var(--ink);font-size:15px">Restore from backup<input type="file" accept=".json,application/json" style="display:none" onchange="restore(this.files[0])"></label>` : ''}</div></div>` + firmCard();
       }
-      async function addClient() {
+      function addClient() {
         if (!canManage()) return; const n = $('#cName').value.trim(); if (!n) return toast('Enter the client name.', true);
-        const b = await act(() => api('POST', '/books', { name: n, ntn: $('#cNtn').value.trim(), address: $('#cAddr').value.trim(), fyStart: +$('#cFy').value || 7 }), 'Client added');
-        if (b && b.id) { putBook(b); S.activeId = b.id; rememberActive(); tab = 'dash'; render(); }
+        const c = norm({ id: uid(), key: mode === 'db' ? OFFICE : 'local', name: n, ntn: $('#cNtn').value.trim(), address: $('#cAddr').value.trim(), fyStart: +$('#cFy').value || 7, accounts: defaultCOA(), locations: [] });
+        S.clients.push(c); if (mode !== 'db') S.allClients = S.clients; VB[c.id] = []; S.activeId = c.id; rememberActive(); putClient(c); subscribeVouchers(); vLoaded = true; tab = 'dash'; toast('Client added'); render();
       }
-      function updClient() { if (!canPost()) return; bookCall('PATCH', '', { name: $('#eName').value.trim(), ntn: $('#eNtn').value.trim(), address: $('#eAddr').value.trim(), fyStart: +$('#eFy').value }, 'Client saved'); }
+      function updClient() { if (!canPost()) return; const c = C(); c.name = $('#eName').value.trim() || c.name; c.ntn = $('#eNtn').value.trim(); c.address = $('#eAddr').value.trim(); c.fyStart = +$('#eFy').value; putClient(c); toast('Client saved'); render(); }
       async function delClient() {
-        if (!canManage()) return; const c = C(); if (!await askText(`Type <b>${esc(c.name)}</b> to delete this client and all ${c.voucherCount} vouchers permanently.`, c.name)) return;
-        if (await act(() => api('DELETE', BP()), 'Client deleted')) { S.clients = S.clients.filter(x => x.id !== c.id); S.activeId = (S.clients[0] || {}).id || null; rememberActive(); render(); }
+        if (!canManage()) return; const c = C(); if (!await askText(`Type <b>${esc(c.name)}</b> to delete this client and all ${V().length} vouchers permanently.`, c.name)) return;
+        S.clients = S.clients.filter(x => x.id !== c.id); if (mode !== 'db') S.allClients = S.clients; delete VB[c.id]; S.activeId = (S.clients[0] || {}).id || null; rememberActive(); subFor = null; subscribeVouchers(); render();
+        try { await dropClient(c); toast('Client deleted'); } catch (e) { toast('Could not finish deleting – try again.', true); }
       }
-      async function backup() { try { toast('Preparing backup…'); const d = await api('GET', '/backup'); offerFile('GL backup ' + today() + '.json', JSON.stringify(d, null, 1)); } catch (e) { toast(e.message, true); } }
+      async function backup() {
+        let out = [];
+        if (mode === 'db') { toast('Preparing backup…'); for (const c of S.clients) { const s = await db.collection(fpath(c) + '/vouchers').get(); const { key, ...rest } = clone(c); out.push({ ...rest, vouchers: s.docs.map(d => ({ id: d.id, ...clone(d.data()) })) }); } }
+        else out = S.clients.map(c => { const { key, ...rest } = clone(c); return { ...rest, vouchers: VB[c.id] || [] }; });
+        offerFile('GL backup ' + today() + '.json', JSON.stringify({ app: 'ftac-gl', version: 2, saved: today(), clients: out }, null, 1));
+      }
       function restore(file) {
         if (!file || !canManage()) return; const r = new FileReader(); r.onload = async () => {
           let d; try { d = JSON.parse(r.result); if (!Array.isArray(d.clients)) throw 0; } catch (e) { return toast('That file is not a valid ledger backup.', true); }
-          const nv = d.clients.reduce((s, c) => s + ((c && c.vouchers) || []).length, 0);
-          if (!await ask(`Restore ${d.clients.length} clients and ${nv} vouchers from this backup? Clients with the same identity here are replaced by the copy in the file.`, 'Restore')) return;
-          toast('Restoring…'); const rep = await act(() => api('POST', '/restore', d)); if (!rep) return; await loadBooks(); if (!C()) S.activeId = (S.clients[0] || {}).id || null; tab = 'dash'; render();
-          const notes = [...rep.skipped.map(s => 'Skipped: ' + s), ...rep.renumbered.map(s => 'Renumbered: ' + s)];
-          dialog(`<h3 style="margin-top:0">Backup restored</h3><p>${rep.clients} clients and ${rep.vouchers} vouchers restored.</p>${notes.length ? `<ul class="small">${notes.slice(0, 50).map(n => `<li>${esc(n)}</li>`).join('')}</ul>${notes.length > 50 ? `<p class="muted small">…and ${notes.length - 50} more.</p>` : ''}` : ''}<div class="row"><button class="btn" id="dNo">Close</button></div>`); $('#dNo').onclick = closeDlg;
+          const nv = d.clients.reduce((s, c) => s + (c.vouchers || []).length, 0);
+          if (!await ask(`Restore ${d.clients.length} clients and ${nv} vouchers from this backup?`, 'Restore')) return;
+          let done = 0; for (const raw of d.clients) {
+            const { vouchers = [], key: _k, ...c0 } = raw; if (!c0.id || !c0.name || !okKey(String(c0.id))) continue;
+            const ex = S.allClients.find(x => x.id === c0.id); const c = norm({ ...c0, key: ex ? ex.key : (mode === 'db' ? OFFICE : 'local') });
+            const i = S.clients.findIndex(x => x.id === c.id); if (i >= 0) S.clients[i] = c; else S.clients.push(c); VB[c.id] = vouchers;
+            if (mode === 'db') { await putClient(c); for (const v of vouchers) { if (v.id && okKey(String(v.id))) { await putVoucher(c, v); done++; if (done % 25 === 0) toast(`Restoring… ${done} of ${nv}`); } } }
+          }
+          if (mode !== 'db') { S.allClients = S.clients; saveLocal(); } if (!C()) S.activeId = (S.clients[0] || {}).id || null; rememberActive(); subFor = null; subscribeVouchers(); tab = 'dash'; toast('Backup restored'); render();
         }; r.readAsText(file);
       }
 
-      /* ---------- Users & access (admin only) ---------- */
-      function usersTab() {
-        const list = need('/users'); if (!list) return loadingCard(); if (list.__err) return errCard(list.__err);
-        const all = [...S.clients].sort((a, b) => a.name.localeCompare(b.name)), nm = id => (all.find(c => c.id === id) || {}).name;
-        return `<div class="card"><h2>Who can sign in</h2>
-  <p>Each person has their own username and password. <b>Accountants</b> and <b>Clients</b> can post vouchers and edit the chart of accounts and locations, but only in the client books you tick for them, never in anyone else's. <b>Admins</b> see and change everything and manage users.</p>
-  <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Client books</th><th></th></tr></thead>${list.map(u => `<tr><td data-l="Name">${esc(u.name)}${u.active ? '' : ' <span class="pill">switched off</span>'}${u.mustChangePassword ? ' <span class="muted small">· has not set own password yet</span>' : ''}</td>
-    <td data-l="Username">${esc(u.username)}</td><td data-l="Role">${esc(ROLE_LABEL[u.role])}</td><td data-l="Client books">${u.role === 'admin' ? '<span class="muted">All</span>' : u.bookIds.length ? u.bookIds.map(id => esc(nm(id) || '?')).join(', ') : '<span class="muted">None yet</span>'}</td>
-    <td style="white-space:nowrap"><button class="btn sec sm" onclick="editUser(${u.id})">Change</button>${u.id === me.id ? '' : ` <button class="btn del sm" onclick="removeUser(${u.id})">Remove</button>`}</td></tr>`).join('')}</table></div></div>
-  <div class="card"><h2>Add a person</h2><button class="btn" onclick="editUser(0)">Add a person</button><p class="muted small">You give them a first password. They must choose their own the first time they sign in.</p></div>`;
+      /* ---------- Team & access (owner only, Claude version) ---------- */
+      function teamTab() {
+        const mem = Object.entries(team.members || {}); const all = [...S.allClients].sort((a, b) => a.name.localeCompare(b.name));
+        const firmsOf = (id, m) => m.role === 'client' ? all.filter(c => c.key === id) : all.filter(c => (m.firms || []).includes(c.id));
+        return `<div class="card"><h2>Who can open these books</h2>
+  <p>Each person signs in with their own Claude account. <b>Accountants</b> post vouchers for the clients you assign them. <b>Clients</b> can only view and download their own books.</p>
+  ${mem.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Person</th><th>Role</th><th>Client books</th><th></th></tr></thead>${mem.map(([id, m]) => {
+          const f = firmsOf(id, m);
+          return `<tr><td data-l="Person">${esc(who(id))}</td><td data-l="Role">${m.role === 'client' ? 'Client' : 'Accountant'}</td><td data-l="Client books">${f.length ? f.map(c => esc(c.name)).join(', ') : '<span class="muted">None yet</span>'}</td>
+    <td style="white-space:nowrap"><button class="btn sec sm" onclick="editPerson('${jsq(id)}')">Change</button> <button class="btn del sm" onclick="removePerson('${jsq(id)}')">Remove</button></td></tr>`;
+        }).join('')}</table></div>` : '<p class="muted">Nobody added yet. Only you can see these books.</p>'}</div>
+  <div class="card"><h2>Add a person</h2><p class="muted small">First share this page with them from the Share menu (accountants as Editor, clients as Viewer). Then find them here by name, or paste the access code their page shows them.</p>
+  <div class="row"><div style="flex:1;min-width:220px"><label for="pSearch">Find by name</label><input id="pSearch" autocomplete="off" placeholder="Start typing a name"></div>
+  <div style="flex:1;min-width:220px"><label for="pCode">Or paste their access code</label><input id="pCode" autocomplete="off"></div><button class="btn sec" id="pCodeBtn">Use code</button></div>
+  <div id="pHits" class="hits"></div></div>`;
       }
-      function editUser(id) {
-        const list = cache['/users'] || []; const u = list.find(x => x.id === id) || { id: 0, name: '', username: '', role: 'accountant', active: true, bookIds: [] };
-        const all = [...S.clients].sort((a, b) => a.name.localeCompare(b.name));
-        dialog(`<h3 style="margin-top:0">${id ? 'Change ' + esc(u.name) : 'Add a person'}</h3><div style="display:grid;gap:10px">
-  <div><label for="uName">Name</label><input id="uName" style="width:100%" value="${esc(u.name)}"></div>
-  <div><label for="uUser">Username (small letters, no spaces)</label><input id="uUser" style="width:100%" autocapitalize="none" value="${esc(u.username)}" ${id ? 'disabled' : ''}></div>
-  <div><label for="uRole">Role</label><select id="uRole" style="width:100%">${['accountant', 'client', 'admin'].map(r => `<option value="${r}"${u.role === r ? ' selected' : ''}>${ROLE_LABEL[r]}</option>`).join('')}</select></div>
-  <div><label for="uPw">${id ? 'New password (leave empty to keep the current one)' : 'First password (at least 8 characters)'}</label><input id="uPw" type="text" autocomplete="off" style="width:100%"></div>
-  ${id && id !== me.id ? `<label class="chk"><input type="checkbox" id="uAct"${u.active ? ' checked' : ''}> Allowed to sign in</label>` : ''}
-  <div id="uBooksBox"><label>Client books this person can open</label><div class="chks">${all.length ? all.map(c => `<label class="chk"><input type="checkbox" class="uBook" value="${esc(c.id)}"${u.bookIds.includes(c.id) ? ' checked' : ''}> ${esc(c.name)}</label>`).join('') : '<span class="muted small">No clients yet.</span>'}</div></div>
-  <p id="uMsg" class="bad" style="margin:0"></p><div class="row"><button class="btn" id="dOk">Save</button><button class="btn sec" id="dNo">Cancel</button></div></div>`);
-        const sync = () => { $('#uBooksBox').style.display = $('#uRole').value === 'admin' ? 'none' : ''; }; $('#uRole').onchange = sync; sync();
-        $('#dNo').onclick = closeDlg;
-        $('#dOk').onclick = async () => {
-          const body = { name: $('#uName').value.trim(), role: $('#uRole').value, bookIds: [...document.querySelectorAll('.uBook:checked')].map(x => x.value) };
-          const pw = $('#uPw').value; if (pw) body.password = pw; if ($('#uAct')) body.active = $('#uAct').checked; if (!id) body.username = $('#uUser').value.trim().toLowerCase();
-          try {
-            await api(id ? 'PATCH' : 'POST', id ? '/users/' + id : '/users', body); invalidate(); closeDlg(); toast(id ? 'Saved' : 'Person added. Give them their username and first password.');
-            if (id === me.id) me = await api('GET', '/auth/me'); render();
-          } catch (e) { $('#uMsg').textContent = e.message; }
+      function bindTeam() {
+        const s = $('#pSearch'); if (!s || !user) return;
+        const show = hits => {
+          const box = $('#pHits'); if (!box) return; box.innerHTML = ''; hits.filter(h => h && okKey(h.id) && h.id !== me).forEach(h => {
+            const b = document.createElement('button'); b.className = 'btn sec';
+            b.textContent = (h.name || 'Someone') + (team.members[h.id] ? ' · already added' : ''); b.onclick = () => editPerson(h.id); box.appendChild(b);
+          });
+          if (!box.children.length && s.value.trim()) box.innerHTML = '<p class="muted small">Nobody found. Check they were added in the Share menu, or use their access code.</p>';
         };
+        s.onfocus = () => user.search('').then(show); s.oninput = () => user.search(s.value.trim()).then(show);
+        $('#pCodeBtn').onclick = () => { const v = $('#pCode').value.trim(); if (!okKey(v)) return toast('That access code doesn\'t look right. Ask them to copy it again.', true); if (v === me) return toast('That is your own code.', true); editPerson(v); };
       }
-      async function removeUser(id) {
-        const u = (cache['/users'] || []).find(x => x.id === id); if (!u) return;
-        if (!await ask(`Remove ${esc(u.name)}? They will no longer be able to sign in. Their vouchers stay in the books.`, 'Remove', true)) return;
-        if (await act(() => api('DELETE', '/users/' + id), 'Removed')) render();
+      async function editPerson(id) {
+        if (role !== 'owner') return; await refreshNames([id]); const m = (team.members || {})[id] || { role: 'accountant', firms: [] };
+        const all = [...S.allClients].sort((a, b) => a.name.localeCompare(b.name));
+        const row = (c, r) => {
+          const other = r === 'client' && c.key !== OFFICE && c.key !== id; const on = r === 'client' ? c.key === id : (m.firms || []).includes(c.id);
+          return `<label class="chk"><input type="checkbox" value="${esc(c.id)}"${on ? ' checked' : ''}${other ? ' disabled' : ''}> ${esc(c.name)}${other ? ` <span class="muted small">(linked to ${esc(who(c.key))})</span>` : ''}</label>`;
+        };
+        const draw = r => `<h3 style="margin-top:0">${esc(who(id))}</h3><div class="row"><div><label for="pRole">Role</label><select id="pRole"><option value="accountant"${r === 'accountant' ? ' selected' : ''}>Accountant – posts vouchers</option><option value="client"${r === 'client' ? ' selected' : ''}>Client – views own books</option></select></div></div>
+    <p class="muted small" style="margin-bottom:6px">${r === 'client' ? 'Tick the business books that belong to this client. They will move to this client\'s login.' : 'Tick the clients this accountant works on.'}</p>
+    <div class="chks">${all.length ? all.map(c => row(c, r)).join('') : '<p class="muted">Add a client first.</p>'}</div>
+    <p id="pMsg"></p><div class="row" style="margin-top:12px"><button class="btn" id="pSave">Save</button><button class="btn sec" id="dNo">Cancel</button></div>`;
+        const bind = () => {
+          $('#pRole').onchange = e => { dialog(draw(e.target.value)); bind(); }; $('#dNo').onclick = closeDlg;
+          $('#pSave').onclick = async () => {
+            const r = $('#pRole').value, ticked = [...document.querySelectorAll('#dlgBox .chks input:checked:not(:disabled)')].map(i => i.value);
+            $('#pSave').disabled = true; $('#pMsg').innerHTML = '<span class="muted">Saving…</span>';
+            try { await savePerson(id, r, ticked); closeDlg(); toast('Access saved'); render(); } catch (e) { $('#pMsg').innerHTML = '<span class="bad">Could not finish saving. Check your connection and try again.</span>'; $('#pSave').disabled = false; }
+          };
+        };
+        dialog(draw(m.role === 'client' ? 'client' : 'accountant')); bind();
+      }
+      async function savePerson(id, r, ticked) {
+        const all = S.allClients;
+        if (r === 'client') {
+          team.members = { ...team.members, [id]: { role: 'client' } }; await db.doc('team/members').set({ members: team.members });
+          for (const c of all) { if (ticked.includes(c.id) && c.key === OFFICE) await moveFirm(c, id); else if (!ticked.includes(c.id) && c.key === id) await moveFirm(c, OFFICE); }
+        }
+        else {
+          for (const c of all) if (c.key === id) await moveFirm(c, OFFICE);
+          team.members = { ...team.members, [id]: { role: 'accountant', firms: ticked } }; await db.doc('team/members').set({ members: team.members });
+        }
+      }
+      async function removePerson(id) {
+        if (role !== 'owner') return; const m = team.members[id]; if (!m) return;
+        const own = S.allClients.filter(c => c.key === id);
+        if (!await ask(`Remove ${esc(who(id))}?${own.length ? ` Their ${own.length} linked book${own.length > 1 ? 's' : ''} will move back to your office books.` : ''} They will no longer see any books here.`, 'Remove', true)) return;
+        try { for (const c of own) await moveFirm(c, OFFICE); const nm = { ...team.members }; delete nm[id]; team.members = nm; await db.doc('team/members').set({ members: nm }); toast('Removed'); render(); }
+        catch (e) { toast('Could not finish removing – try again.', true); }
       }
 
       Object.assign(window, {
         go, editV, delV, exportVouchers, exportLedger, exportTB, exportPL, exportBS, printable, addAcc, renAcc, delAcc, setAccLoc, addLoc, renLoc, delLoc, setLocSel,
-        addClient, updClient, delClient, backup, restore, editUser, removeUser, signOut, retry, lg,
+        addClient, updClient, delClient, backup, restore, editPerson, removePerson, copyCode, lg, pickLogo, clearLogo, saveLetterhead, printVoucher, addHead, addAcc4, renHead, delHead, setAccParent, updHeadForm, updHeadCode, setCoaPar, setTbLevel, addChild, makeSubhead, toggleNode, openAll, setCoaEdit, pickAcc, previewVoucher, previewReport, closePreview,
         get vFilter() { return vFilter }, get plR() { return plR }
       });
       Object.defineProperty(window, 'tbDate', { get: () => tbDate, set: v => { tbDate = v; } });
@@ -1175,12 +1833,38 @@ function printVoucher(id) {
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#dlg').classList.contains('on')) { const n = $('#dNo'); n ? n.click() : closeDlg(); } });
 
       /* ================= Start ================= */
-      async function start() {
-        try { if (TOKEN && !me) me = await api('GET', '/auth/me'); if (me && !me.mustChangePassword) await loadBooks(); }
-        catch (e) { if (TOKEN && me) { $('#main').innerHTML = errCard(e.message); booted = true; return; } }
-        booted = true; render();
-      }
-      render(); start();
+      render();
+      const hot = window.claude?.hot;
+      hot?.snapshot?.(() => ({ tab, editing, draft: dirty ? readDraft() : null }));
+      hot?.ready?.(d => { if (d && d.tab) { tab = d.tab; editing = d.editing || null; if (d.draft) { draft = d.draft; dirty = true; } if (mode !== 'loading') render(); } });
+      (async () => {
+        let t = setTimeout(() => {
+          if (mode === 'loading') {
+            $('#main').innerHTML = '<div class="card"><p>Still connecting to your saved books…</p><button class="btn sec" id="useLocal">Work in this browser instead</button></div>';
+            $('#useLocal').onclick = () => { mode = 'local'; role = 'local'; loadLocal(); loadFirmLocal(); defaultLogo(); try { S.activeId = localStorage.getItem(AKEY); } catch (e) { } if (!C()) S.activeId = (S.clients[0] || {}).id || null; render(); };
+          }
+        }, 10000);
+        try { db = window.claude?.use ? await window.claude.use('db') : null; } catch (e) { db = null; }
+        try { user = window.claude?.use ? await window.claude.use('user') : null; } catch (e) { user = null; }
+        if (mode !== 'loading') { clearTimeout(t); return; }
+        try { savedActive = localStorage.getItem(AKEY) || null; } catch (e) { }
+        if (db) {
+          mode = 'db';
+          if (user) { const [o, ed, mm] = await Promise.all([user.isOwner(), user.canEdit(), user.me()]); me = mm && mm.id || null; myName = mm && mm.name || ''; role = o ? 'owner' : ed ? 'accountant' : 'client'; }
+          else role = 'owner';
+          clearTimeout(t);
+          db.doc('settings/firm').onSnapshot(s => { applyFirm(s.exists ? clone(s.data()) : null); softRender(); }, () => { });
+          if (role === 'client') { teamLoaded = true; if (!me) { clientsLoaded = true; } syncKeySubs(); }
+          else db.doc('team/members').onSnapshot(s => {
+            const d = s.exists ? clone(s.data()) : {}; team = { members: d.members && typeof d.members === 'object' ? d.members : {} };
+            if (!s.metadata.fromCache || s.exists) teamLoaded = true; syncKeySubs();
+          },
+            () => { teamLoaded = true; syncKeySubs(); });
+          render();
+        }
+        else { clearTimeout(t); mode = 'local'; role = 'local'; loadLocal(); loadFirmLocal(); defaultLogo(); S.activeId = savedActive; if (!C()) S.activeId = (S.clients[0] || {}).id || null; render(); }
+        try { dl = window.claude?.use ? await window.claude.use('downloads') : null; } catch (e) { dl = null; }
+      })();
     }
   </script>
 </body>
