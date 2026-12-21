@@ -14,7 +14,7 @@ import { BooksController } from './books/books.controller';
 import { BooksService } from './books/books.service';
 import { ReportsService } from './books/reports.service';
 import { VouchersService } from './books/vouchers.service';
-import { DATABASE_URL, jwtSecret, ROOT, saveSqlite, SQLITE_FILE, TOKEN_HOURS } from './config';
+import { DATABASE_URL, databaseSsl, jwtSecret, ROOT, saveSqlite, SQLITE_FILE, TOKEN_HOURS } from './config';
 import { ENTITIES, User } from './entities';
 import { HealthController } from './health.controller';
 import { UsersController } from './users/users.controller';
@@ -24,7 +24,7 @@ const database = DATABASE_URL
   ? {
       type: 'postgres' as const,
       url: DATABASE_URL,
-      ssl: process.env.DATABASE_SSL === 'false' ? false : { rejectUnauthorized: false },
+      ssl: databaseSsl(),
     }
   : {
       type: 'sqljs' as const,

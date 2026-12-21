@@ -37,6 +37,7 @@ exports.TOKEN_HOURS = exports.SQLITE_FILE = exports.DATABASE_URL = exports.DATA_
 exports.jwtSecret = jwtSecret;
 exports.saveSqlite = saveSqlite;
 exports.dailyCopy = dailyCopy;
+exports.databaseSsl = databaseSsl;
 const fs = __importStar(require("fs"));
 const path = __importStar(require("path"));
 const crypto = __importStar(require("crypto"));
@@ -86,4 +87,19 @@ function dailyCopy() {
     const old = fs.readdirSync(dir).filter((f) => /^ledger-\d{4}-\d{2}-\d{2}\.sqlite$/.test(f)).sort();
     while (old.length > 14)
         fs.unlinkSync(path.join(dir, old.shift()));
+}
+function databaseSsl() {
+    const f = (process.env.DATABASE_SSL || '').trim().toLowerCase();
+    if (f === 'false')
+        return false;
+    if (f === 'true')
+        return { rejectUnauthorized: false };
+    let host = '';
+    try {
+        host = new URL(exports.DATABASE_URL).hostname;
+    }
+    catch { }
+    if (!host || host === 'localhost' || host === '127.0.0.1' || !host.includes('.'))
+        return false;
+    return { rejectUnauthorized: false };
 }

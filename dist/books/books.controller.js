@@ -215,7 +215,7 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], BooksController.prototype, "one", null);
 __decorate([
-    (0, auth_decorators_1.Roles)('admin', 'accountant'),
+    (0, auth_decorators_1.Roles)('admin', 'accountant', 'client'),
     (0, common_1.Patch)(':id'),
     __param(0, (0, auth_decorators_1.CurrentUser)()),
     __param(1, (0, common_1.Param)('id')),
@@ -233,7 +233,7 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], BooksController.prototype, "remove", null);
 __decorate([
-    (0, auth_decorators_1.Roles)('admin', 'accountant'),
+    (0, auth_decorators_1.Roles)('admin', 'accountant', 'client'),
     (0, common_1.Post)(':id/accounts'),
     __param(0, (0, auth_decorators_1.CurrentUser)()),
     __param(1, (0, common_1.Param)('id')),
@@ -243,7 +243,7 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], BooksController.prototype, "addAccount", null);
 __decorate([
-    (0, auth_decorators_1.Roles)('admin', 'accountant'),
+    (0, auth_decorators_1.Roles)('admin', 'accountant', 'client'),
     (0, common_1.Patch)(':id/accounts/:code'),
     __param(0, (0, auth_decorators_1.CurrentUser)()),
     __param(1, (0, common_1.Param)('id')),
@@ -254,7 +254,7 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], BooksController.prototype, "updAccount", null);
 __decorate([
-    (0, auth_decorators_1.Roles)('admin', 'accountant'),
+    (0, auth_decorators_1.Roles)('admin', 'accountant', 'client'),
     (0, common_1.Delete)(':id/accounts/:code'),
     __param(0, (0, auth_decorators_1.CurrentUser)()),
     __param(1, (0, common_1.Param)('id')),
@@ -264,7 +264,7 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], BooksController.prototype, "delAccount", null);
 __decorate([
-    (0, auth_decorators_1.Roles)('admin', 'accountant'),
+    (0, auth_decorators_1.Roles)('admin', 'accountant', 'client'),
     (0, common_1.Post)(':id/locations'),
     __param(0, (0, auth_decorators_1.CurrentUser)()),
     __param(1, (0, common_1.Param)('id')),
@@ -274,7 +274,7 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], BooksController.prototype, "addLoc", null);
 __decorate([
-    (0, auth_decorators_1.Roles)('admin', 'accountant'),
+    (0, auth_decorators_1.Roles)('admin', 'accountant', 'client'),
     (0, common_1.Patch)(':id/locations'),
     __param(0, (0, auth_decorators_1.CurrentUser)()),
     __param(1, (0, common_1.Param)('id')),
@@ -284,7 +284,7 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], BooksController.prototype, "renLoc", null);
 __decorate([
-    (0, auth_decorators_1.Roles)('admin', 'accountant'),
+    (0, auth_decorators_1.Roles)('admin', 'accountant', 'client'),
     (0, common_1.Post)(':id/locations/remove'),
     __param(0, (0, auth_decorators_1.CurrentUser)()),
     __param(1, (0, common_1.Param)('id')),
@@ -303,7 +303,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], BooksController.prototype, "listV", null);
 __decorate([
-    (0, auth_decorators_1.Roles)('admin', 'accountant'),
+    (0, auth_decorators_1.Roles)('admin', 'accountant', 'client'),
     (0, common_1.Post)(':id/vouchers'),
     __param(0, (0, auth_decorators_1.CurrentUser)()),
     __param(1, (0, common_1.Param)('id')),
@@ -313,7 +313,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], BooksController.prototype, "addV", null);
 __decorate([
-    (0, auth_decorators_1.Roles)('admin', 'accountant'),
+    (0, auth_decorators_1.Roles)('admin', 'accountant', 'client'),
     (0, common_1.Put)(':id/vouchers/:vid'),
     __param(0, (0, auth_decorators_1.CurrentUser)()),
     __param(1, (0, common_1.Param)('id')),
@@ -324,7 +324,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], BooksController.prototype, "updV", null);
 __decorate([
-    (0, auth_decorators_1.Roles)('admin', 'accountant'),
+    (0, auth_decorators_1.Roles)('admin', 'accountant', 'client'),
     (0, common_1.Delete)(':id/vouchers/:vid'),
     __param(0, (0, auth_decorators_1.CurrentUser)()),
     __param(1, (0, common_1.Param)('id')),

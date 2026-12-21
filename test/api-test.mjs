@@ -46,7 +46,8 @@ await call(at, 'POST', B + '/locations', { name: 'Lahore' });
 ok((await call(at, 'POST', B + '/accounts', { code: '4003', name: 'Sales Lahore', type: 'Income', location: 'Lahore' })).s === 201, 'account with a location added');
 await call(at, 'PATCH', B + '/accounts/4001', { location: 'Okara' });
 ok((await call(at, 'POST', B + '/accounts', { code: '4003', name: 'dup', type: 'Income' })).s === 409, 'duplicate code refused');
-ok((await call(ct, 'POST', B + '/locations', { name: 'X' })).s === 403, 'client cannot change the chart');
+ok((await call(ct, 'POST', B + '/locations', { name: 'Client branch' })).s === 201, 'client can add a location to their own books');
+ok((await call(ct, 'POST', `/books/${b2.id}/locations`, { name: 'X' })).s === 404, 'client cannot change another client\'s chart');
 
 console.log('Vouchers');
 const post = (t, v) => call(t, 'POST', B + '/vouchers', v);
@@ -62,7 +63,14 @@ ok((await post(at, { type: 'JV', date: '2026-09-01', lines: [{ acc: '1001', dr: 
 ok((await post(at, { type: 'JV', date: '2026-09-01', lines: [{ acc: '9999', dr: 10 }, { acc: '3001', cr: 10 }] })).s === 400, 'unknown account refused');
 ok((await post(at, { type: 'JV', date: '2026-02-30', lines: [{ acc: '1001', dr: 10 }, { acc: '3001', cr: 10 }] })).s === 400, 'impossible date refused');
 ok((await post(at, { type: 'JV', date: '2026-09-01', lines: [{ acc: '1001', dr: 10, cr: 10 }, { acc: '3001', cr: 10 }] })).s === 400, 'debit and credit on one line refused');
-ok((await post(ct, { type: 'JV', date: '2026-09-01', lines: [{ acc: '1001', dr: 10 }, { acc: '3001', cr: 10 }] })).s === 403, 'client cannot post');
+r = await post(ct, { type: 'JV', date: '2026-12-01', narration: 'Client own entry', lines: [{ acc: '1001', dr: 10 }, { acc: '3001', cr: 10 }] });
+ok(r.s === 201 && r.d.byName === 'Test Client', 'client can post in their own books');
+ok((await call(ct, 'PUT', `${B}/vouchers/${r.d.id}`, { date: '2026-12-01', lines: [{ acc: '1001', dr: 20 }, { acc: '3001', cr: 20 }] })).s === 200, 'client can edit their own voucher');
+ok((await call(ct, 'DELETE', `${B}/vouchers/${r.d.id}`)).s === 200, 'client can delete their own voucher');
+ok((await call(ct, 'POST', `/books/${b2.id}/vouchers`, { type: 'JV', date: '2026-09-01', lines: [{ acc: '1001', dr: 10 }, { acc: '3001', cr: 10 }] })).s === 404, 'client cannot post in another client\'s books');
+ok((await call(ct, 'GET', `/books/${b2.id}/vouchers`)).s === 404, 'client cannot see another client\'s vouchers');
+ok((await call(ct, 'GET', '/books')).d.length === 1, 'client sees only their own client in the list');
+ok((await call(ct, 'POST', '/books', { name: 'x' })).s === 403 && (await call(ct, 'GET', '/users')).s === 403, 'client cannot add clients or manage users');
 r = await call(at, 'PUT', `${B}/vouchers/${rentId}`, { date: '2026-09-02', narration: 'Rent Sept', lines: [{ acc: '5102', dr: 16000 }, { acc: '1001', cr: 16000 }] });
 ok(r.s === 200 && r.d.no === 1 && r.d.lines[0].dr === 16000, 'voucher edited, number kept');
 ok((await call(at, 'DELETE', B + '/accounts/5102')).s === 400, 'account in use cannot be deleted');

@@ -28,8 +28,6 @@ let BooksService = class BooksService {
             const has = await this.ds.getRepository(entities_1.BookAccess).existsBy({ userId: user.id, bookId: String(bookId) });
             if (!has)
                 throw new common_1.NotFoundException('This client was not found, or your login has no access to it.');
-            if (write && user.role !== 'accountant')
-                throw new common_1.ForbiddenException('Your login can only view these books.');
         }
         const book = await this.ds.getRepository(entities_1.Book).findOneBy({ id: String(bookId) });
         if (!book)

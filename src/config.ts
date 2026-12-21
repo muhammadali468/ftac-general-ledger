@@ -54,3 +54,18 @@ export function dailyCopy() {
   const old = fs.readdirSync(dir).filter((f) => /^ledger-\d{4}-\d{2}-\d{2}\.sqlite$/.test(f)).sort();
   while (old.length > 14) fs.unlinkSync(path.join(dir, old.shift()!));
 }
+
+/**
+ * SSL for PostgreSQL. DATABASE_SSL=true/false forces it. Otherwise: a database on the same
+ * private network (a host name with no dots, like Render's internal address) or this computer
+ * gets no SSL; anything else uses SSL.
+ */
+export function databaseSsl(): false | { rejectUnauthorized: boolean } {
+  const f = (process.env.DATABASE_SSL || '').trim().toLowerCase();
+  if (f === 'false') return false;
+  if (f === 'true') return { rejectUnauthorized: false };
+  let host = '';
+  try { host = new URL(DATABASE_URL).hostname; } catch { /* bad address: pg will say so */ }
+  if (!host || host === 'localhost' || host === '127.0.0.1' || !host.includes('.')) return false;
+  return { rejectUnauthorized: false };
+}

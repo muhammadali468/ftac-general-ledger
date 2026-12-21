@@ -2,7 +2,7 @@
 
 This is your General Ledger rebuilt as a proper server program. It has the same screens as before, plus:
 
-- **A login for every person.** Admins see everything. Accountants post vouchers and edit the chart of accounts only for the clients you tick for them. Clients only view their own books.
+- **A login for every person.** Admins see and change everything. Accountants and clients can post, edit and delete vouchers and manage the chart of accounts and locations, but only in the client books ticked for their login, never in anyone else's.
 - **Shared books.** Everyone works on the same books in one database, from any computer, instead of each browser keeping its own copy.
 - **Reports worked out on the server** (trial balance, profit and loss, balance sheet, ledger, with the location filter).
 - **Safety checks on the server.** Debits must equal credits, voucher numbers are given by the server, and a login can't open a client it isn't allowed to.
@@ -44,20 +44,17 @@ The books are kept in `data\ledger.sqlite`. Back up that folder too.
 
 ## Putting it online
 
-**Netlify alone can't run this.** Netlify only hosts plain pages. This program needs a host that keeps a server running. Hosts that can: **Render**, **Railway**, or your own **VPS** (a rented server, for example from DigitalOcean or Hostinger). Check each one's current prices before you sign up.
+Follow **GO-LIVE-GUIDE.md**, step by step. In short: upload this folder to a private GitHub repository, then in Render choose **New > Blueprint**. The included `render.yaml` makes the web server and a PostgreSQL database in one go, and asks you only for the admin username and password.
 
-Online, use a **PostgreSQL** database instead of the file on disk, because many hosts wipe their disk when the program restarts. Render and Railway can create one for you.
+**Netlify alone can't run this.** Netlify only hosts plain pages; this program needs a host that keeps a server running (Render, Railway or a VPS). Free plans have limits, so check the host's current prices.
 
-Settings to enter on the host:
+Settings, if you use another host:
 
-- Build command: `npm install && npm run build`
+- Build command: `npm install --include=dev && npm run build`
 - Start command: `npm start`
-- Environment variables:
-  - `DATABASE_URL` = the PostgreSQL address the host gives you
-  - `JWT_SECRET` = any long random text (32+ characters)
-  - `ADMIN_USERNAME` and `ADMIN_PASSWORD` for the first admin (you can remove the password after the first start)
+- Environment variables: `DATABASE_URL` (PostgreSQL address), `JWT_SECRET` (32+ random characters), `ADMIN_USERNAME`, `ADMIN_PASSWORD`
 
-The host gives you an `https://` web address. Always use the `https` address so passwords travel encrypted.
+Always use the `https://` address so passwords travel encrypted.
 
 ## For a developer
 
@@ -65,5 +62,5 @@ The host gives you an `https://` web address. Always use the `https` address so 
 - Passwords hashed with bcrypt; JWT sign-in; login attempts limited to 10 a minute per address.
 - Amounts stored in paisa (whole numbers), so totals never drift.
 - `src/books` holds clients, accounts, vouchers and reports; `src/users` and `src/auth` the logins; `public/index.html` is the screen.
-- `npm test` runs 38 checks against a running server (it adds test data, so use a test copy).
+- Tested on SQLite and PostgreSQL 16. `npm test` runs 38 checks against a running server (it adds test data, so use a test copy).
 - Tables are created automatically on start (`synchronize`). For a large production setup, switch to migrations.

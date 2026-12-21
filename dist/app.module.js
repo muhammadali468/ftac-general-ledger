@@ -65,7 +65,7 @@ const database = config_1.DATABASE_URL
     ? {
         type: 'postgres',
         url: config_1.DATABASE_URL,
-        ssl: process.env.DATABASE_SSL === 'false' ? false : { rejectUnauthorized: false },
+        ssl: (0, config_1.databaseSsl)(),
     }
     : {
         type: 'sqljs',

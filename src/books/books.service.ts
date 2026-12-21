@@ -1,4 +1,4 @@
-import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectDataSource } from '@nestjs/typeorm';
 import { DataSource, In } from 'typeorm';
 import { Account, ACCOUNT_TYPES, Book, BookAccess, User, Voucher, VoucherLine } from '../entities';
@@ -16,7 +16,7 @@ export class BooksService {
     if (user.role !== 'admin') {
       const has = await this.ds.getRepository(BookAccess).existsBy({ userId: user.id, bookId: String(bookId) });
       if (!has) throw new NotFoundException('This client was not found, or your login has no access to it.');
-      if (write && user.role !== 'accountant') throw new ForbiddenException('Your login can only view these books.');
+      // Accountants and clients may change only the books ticked for their login.
     }
     const book = await this.ds.getRepository(Book).findOneBy({ id: String(bookId) });
     if (!book) throw new NotFoundException('This client was not found, or your login has no access to it.');

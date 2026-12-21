@@ -6,7 +6,7 @@ import { BackupService } from './backup.service';
 @Controller('api')
 export class BackupController {
   constructor(private readonly backup: BackupService) {}
-  @Roles('admin', 'accountant') @Get('backup') export(@CurrentUser() u: User) { return this.backup.export(u); }
+  @Roles('admin', 'accountant', 'client') @Get('backup') export(@CurrentUser() u: User) { return this.backup.export(u); }
   /** Body is the backup file itself, so it is checked by hand in the service. */
   @Roles('admin') @Post('restore') @HttpCode(200) restore(@Body() b: any) { return this.backup.restore(b); }
 }

@@ -27,7 +27,7 @@ let BackupController = class BackupController {
 };
 exports.BackupController = BackupController;
 __decorate([
-    (0, auth_decorators_1.Roles)('admin', 'accountant'),
+    (0, auth_decorators_1.Roles)('admin', 'accountant', 'client'),
     (0, common_1.Get)('backup'),
     __param(0, (0, auth_decorators_1.CurrentUser)()),
     __metadata("design:type", Function),

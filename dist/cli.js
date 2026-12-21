@@ -16,7 +16,7 @@ async function main() {
         process.exit(1);
     }
     const ds = new typeorm_1.DataSource(config_1.DATABASE_URL
-        ? { type: 'postgres', url: config_1.DATABASE_URL, ssl: process.env.DATABASE_SSL === 'false' ? false : { rejectUnauthorized: false }, entities: entities_1.ENTITIES }
+        ? { type: 'postgres', url: config_1.DATABASE_URL, ssl: (0, config_1.databaseSsl)(), entities: entities_1.ENTITIES }
         : { type: 'sqljs', location: config_1.SQLITE_FILE, autoSave: true, autoSaveCallback: config_1.saveSqlite, entities: entities_1.ENTITIES });
     await ds.initialize();
     const repo = ds.getRepository(entities_1.User);

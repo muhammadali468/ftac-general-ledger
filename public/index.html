@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" type="image/png" href="favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Client General Ledger</title>
+<title>FTA Consultancy – General Ledger</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -21,12 +22,13 @@ header{padding:18px 16px 10px;max-width:1240px;margin:0 auto;display:flex;flex-w
 header h1{font-weight:300;font-size:clamp(28px,5vw,42px);line-height:1.05;margin:0}
 header p{margin:4px 0 0;color:var(--muted);font-size:14px}
 #clientSel{min-width:220px;max-width:100%}
+.brand{display:flex;align-items:center;gap:14px}.logo{width:64px;height:auto;background:#fff;border-radius:10px;padding:4px;flex:none}
 nav{display:flex;overflow-x:auto;gap:4px;padding:0 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
 nav button{background:none;border:0;padding:12px 12px;min-height:44px;font:500 15px Inter,sans-serif;color:var(--muted);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
 nav button.on{color:var(--ink);border-bottom-color:var(--rose)}
 </style>
 <header>
-  <div><h1>General Ledger</h1><p id="status">Connecting…</p></div>
+  <div class="brand"><img src="logo.png" alt="FTA Consultancy logo" class="logo"><div><h1>General Ledger</h1><p id="status">Connecting…</p></div></div>
   <div class="row" id="topRight" style="display:none"><div><label for="clientSel">Client</label><br><select id="clientSel"></select></div>
   <button class="btn sec sm" id="pwBtn" type="button">Change password</button><button class="btn sec sm" id="outBtn" type="button">Sign out</button></div>
 </header>
@@ -114,7 +116,7 @@ const today=()=>iso(new Date());
 const TYPES=['Asset','Liability','Equity','Income','Expense'];
 const VTYPES={JV:'Journal Voucher',CPV:'Cash Payment',CRV:'Cash Receipt',BPV:'Bank Payment',BRV:'Bank Receipt'};
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const ROLE_LABEL={admin:'Admin',accountant:'Accountant',client:'Client (view only)'};
+const ROLE_LABEL={admin:'Admin',accountant:'Accountant',client:'Client'};
 
 async function api(method,path,body){
   let r;try{r=await fetch('/api'+path,{method,headers:{...(body!==undefined?{'Content-Type':'application/json'}:{}),...(TOKEN?{Authorization:'Bearer '+TOKEN}:{})},body:body!==undefined?JSON.stringify(body):undefined});}
@@ -137,7 +139,7 @@ function retry(){invalidate();render();}
 async function act(fn,okMsg){try{const r=await fn();invalidate();if(okMsg)toast(okMsg);return r||true;}catch(e){toast(e.message,true);return null;}}
 
 /* ---- who may do what (the server checks this again on every request) ---- */
-const canPost=()=>me&&(me.role==='admin'||me.role==='accountant');
+const canPost=()=>!!me;  // admin: every client; accountant and client: only the books ticked for their login
 const canManage=()=>me&&me.role==='admin';
 
 const C=()=>S.clients.find(c=>c.id===S.activeId);
@@ -190,7 +192,7 @@ const tools=(csvFn,title)=>`<button class="btn sec" onclick="${csvFn}()">Export 
 const fileTag=()=>locSel?' - '+(locSel==='__none'?'No location':locSel):'';
 
 /* ================= Sign in ================= */
-function signOut(msg){TOKEN='';me=null;try{localStorage.removeItem(TKEY);}catch(e){}S={clients:[],activeId:null};invalidate();loginMsg=msg||'';render();}
+function signOut(msg){TOKEN='';me=null;try{localStorage.removeItem(TKEY);}catch(e){}S={clients:[],activeId:null};invalidate();tab='dash';editing=null;dirty=false;draft=null;picked=false;loginMsg=msg||'';render();}
 let loginMsg='';
 function loginView(){return `<div class="card" style="max-width:420px;margin:24px auto"><h2>Sign in</h2>
   <form id="loginF"><div style="display:grid;gap:12px"><div><label for="lu">Username</label><input id="lu" autocomplete="username" style="width:100%" autocapitalize="none"></div>
@@ -226,7 +228,7 @@ function go(t){picked=true;if(dirty&&tab==='vouchers'&&t!=='vouchers'){ask('Disc
 function softRender(){const a=document.activeElement;if(dirty||$('#dlg').classList.contains('on')||(a&&$('#main').contains(a)&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))){pending=true;return;}render();}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!dirty){pending=false;softRender();}},50));
 function noBooks(){
-  if(me.role==='client')return `<div class="card"><h2>No books linked to your login yet</h2><p>Ask your accountant to give your login access to your business books.</p></div>`;
+  if(me.role==='client')return `<div class="card"><h2>No books linked to your login yet</h2><p>Ask the firm's admin to give your login access to your business books.</p></div>`;
   return `<div class="card"><h2>No client books assigned to you yet</h2><p>The firm's admin chooses which clients you work on, in <b>Users &amp; access</b>.</p></div>`;}
 function render(){pending=false;setStatus();
   if(!booted){$('#main').innerHTML=loadingCard('Connecting…');return;}
@@ -238,7 +240,7 @@ function render(){pending=false;setStatus();
   if(!S.clients.length&&canManage()&&!picked&&tab==='dash'){tab='clients';renderTabs();}
   if(!C()&&tab!=='clients'&&tab!=='users'){const lbl=(ALLTABS.find(([k])=>k===tab)||[,''])[1];
     $('#main').innerHTML=canManage()?`<div class="card"><h2>Add a client first</h2><p>${esc(lbl)} opens once you have at least one client. Add your first client in Clients &amp; backup.</p><button class="btn" onclick="go('clients')">Go to Clients &amp; backup</button></div>`:noBooks();return;}
-  const warn=me.role==='client'?'<div class="banner">You can view these books and download reports. Only your accountant can post or change entries.</div>':'';
+  const warn='';
   $('#main').innerHTML=warn+({dash,vouchers,ledger,tb,pl,bs,coa,clients,users:usersTab}[tab])();
   if(tab==='vouchers'&&canPost())bindVoucherForm();}
 $('#clientSel').onchange=e=>{if(!e.target.value)return;S.activeId=e.target.value;rememberActive();editing=null;dirty=false;render();};
@@ -257,7 +259,7 @@ function dash(){const [f,t]=fyRange(),d=need(`${BP()}/reports/dashboard?from=${f
 let vList=[];
 function voucherTable(list,withButtons=true){const w=withButtons&&canPost();return `<div class="scroll"><table><tr><th>Date</th><th>Voucher</th><th>Narration</th><th class="n">Amount</th>${w?'<th></th>':''}</tr>
  ${list.map(v=>`<tr><td style="white-space:nowrap">${esc(v.date)}</td><td><span class="pill">${esc(v.type)}-${esc(v.no)}</span></td>
- <td>${esc(v.narration)}<div class="muted small">${v.lines.map(l=>esc(accName(l.acc))).join(' · ')}</div>${v.byName&&me.role!=='client'?`<div class="muted small">Posted by ${esc(v.byName)}</div>`:''}</td><td class="n">${fmt(v.lines.reduce((s,l)=>s+(+l.dr||0),0))}</td>
+ <td>${esc(v.narration)}<div class="muted small">${v.lines.map(l=>esc(accName(l.acc))).join(' · ')}</div>${v.byName?`<div class="muted small">Posted by ${esc(v.byName)}</div>`:''}</td><td class="n">${fmt(v.lines.reduce((s,l)=>s+(+l.dr||0),0))}</td>
  ${w?`<td style="white-space:nowrap"><button class="btn sec sm" onclick="editV('${jsq(v.id)}')">Edit</button> <button class="btn del sm" onclick="delV('${jsq(v.id)}')">Delete</button></td>`:''}</tr>`).join('')}</table></div>`;}
 let vFilter={from:'',to:'',q:''};
 function vouchers(){const d=need(`${BP()}/vouchers?from=${enc(vFilter.from)}&to=${enc(vFilter.to)}&q=${enc(vFilter.q)}&limit=300`);
@@ -446,7 +448,7 @@ function restore(file){if(!file||!canManage())return;const r=new FileReader();r.
 function usersTab(){const list=need('/users');if(!list)return loadingCard();if(list.__err)return errCard(list.__err);
   const all=[...S.clients].sort((a,b)=>a.name.localeCompare(b.name)),nm=id=>(all.find(c=>c.id===id)||{}).name;
   return `<div class="card"><h2>Who can sign in</h2>
-  <p>Each person has their own username and password. <b>Accountants</b> post vouchers and edit the chart of accounts for the clients you tick for them. <b>Clients</b> can only view and download the books you tick for them. <b>Admins</b> see everything and manage users.</p>
+  <p>Each person has their own username and password. <b>Accountants</b> and <b>Clients</b> can post vouchers and edit the chart of accounts and locations, but only in the client books you tick for them, never in anyone else's. <b>Admins</b> see and change everything and manage users.</p>
   <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Client books</th><th></th></tr></thead>${list.map(u=>`<tr><td data-l="Name">${esc(u.name)}${u.active?'':' <span class="pill">switched off</span>'}${u.mustChangePassword?' <span class="muted small">· has not set own password yet</span>':''}</td>
     <td data-l="Username">${esc(u.username)}</td><td data-l="Role">${esc(ROLE_LABEL[u.role])}</td><td data-l="Client books">${u.role==='admin'?'<span class="muted">All</span>':u.bookIds.length?u.bookIds.map(id=>esc(nm(id)||'?')).join(', '):'<span class="muted">None yet</span>'}</td>
     <td style="white-space:nowrap"><button class="btn sec sm" onclick="editUser(${u.id})">Change</button>${u.id===me.id?'':` <button class="btn del sm" onclick="removeUser(${u.id})">Remove</button>`}</td></tr>`).join('')}</table></div></div>

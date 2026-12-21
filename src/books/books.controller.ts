@@ -45,22 +45,22 @@ export class BooksController {
   @Get() list(@CurrentUser() u: User) { return this.books.list(u); }
   @Roles('admin') @Post() create(@Body() b: BookDto) { return this.books.create(b); }
   @Get(':id') one(@CurrentUser() u: User, @Param('id') id: string) { return this.books.one(u, id); }
-  @Roles('admin', 'accountant') @Patch(':id') update(@CurrentUser() u: User, @Param('id') id: string, @Body() b: BookDto) { return this.books.update(u, id, b); }
+  @Roles('admin', 'accountant', 'client') @Patch(':id') update(@CurrentUser() u: User, @Param('id') id: string, @Body() b: BookDto) { return this.books.update(u, id, b); }
   @Roles('admin') @Delete(':id') remove(@Param('id') id: string) { return this.books.remove(id); }
 
   /* chart of accounts and locations */
-  @Roles('admin', 'accountant') @Post(':id/accounts') addAccount(@CurrentUser() u: User, @Param('id') id: string, @Body() b: AccountDto) { return this.books.addAccount(u, id, b); }
-  @Roles('admin', 'accountant') @Patch(':id/accounts/:code') updAccount(@CurrentUser() u: User, @Param('id') id: string, @Param('code') code: string, @Body() b: AccountDto) { return this.books.updateAccount(u, id, code, b); }
-  @Roles('admin', 'accountant') @Delete(':id/accounts/:code') delAccount(@CurrentUser() u: User, @Param('id') id: string, @Param('code') code: string) { return this.books.removeAccount(u, id, code); }
-  @Roles('admin', 'accountant') @Post(':id/locations') addLoc(@CurrentUser() u: User, @Param('id') id: string, @Body() b: LocationDto) { return this.books.addLocation(u, id, b.name); }
-  @Roles('admin', 'accountant') @Patch(':id/locations') renLoc(@CurrentUser() u: User, @Param('id') id: string, @Body() b: LocationDto) { return this.books.renameLocation(u, id, b.from, b.to); }
-  @Roles('admin', 'accountant') @Post(':id/locations/remove') delLoc(@CurrentUser() u: User, @Param('id') id: string, @Body() b: LocationDto) { return this.books.removeLocation(u, id, b.name); }
+  @Roles('admin', 'accountant', 'client') @Post(':id/accounts') addAccount(@CurrentUser() u: User, @Param('id') id: string, @Body() b: AccountDto) { return this.books.addAccount(u, id, b); }
+  @Roles('admin', 'accountant', 'client') @Patch(':id/accounts/:code') updAccount(@CurrentUser() u: User, @Param('id') id: string, @Param('code') code: string, @Body() b: AccountDto) { return this.books.updateAccount(u, id, code, b); }
+  @Roles('admin', 'accountant', 'client') @Delete(':id/accounts/:code') delAccount(@CurrentUser() u: User, @Param('id') id: string, @Param('code') code: string) { return this.books.removeAccount(u, id, code); }
+  @Roles('admin', 'accountant', 'client') @Post(':id/locations') addLoc(@CurrentUser() u: User, @Param('id') id: string, @Body() b: LocationDto) { return this.books.addLocation(u, id, b.name); }
+  @Roles('admin', 'accountant', 'client') @Patch(':id/locations') renLoc(@CurrentUser() u: User, @Param('id') id: string, @Body() b: LocationDto) { return this.books.renameLocation(u, id, b.from, b.to); }
+  @Roles('admin', 'accountant', 'client') @Post(':id/locations/remove') delLoc(@CurrentUser() u: User, @Param('id') id: string, @Body() b: LocationDto) { return this.books.removeLocation(u, id, b.name); }
 
   /* vouchers */
   @Get(':id/vouchers') async listV(@CurrentUser() u: User, @Param('id') id: string, @Query() q: any) { return this.vouchers.list(await this.books.bookFor(u, id), q); }
-  @Roles('admin', 'accountant') @Post(':id/vouchers') async addV(@CurrentUser() u: User, @Param('id') id: string, @Body() b: VoucherDto) { return this.vouchers.create(await this.books.bookFor(u, id, true), u, b); }
-  @Roles('admin', 'accountant') @Put(':id/vouchers/:vid') async updV(@CurrentUser() u: User, @Param('id') id: string, @Param('vid') vid: string, @Body() b: VoucherDto) { return this.vouchers.update(await this.books.bookFor(u, id, true), u, vid, b); }
-  @Roles('admin', 'accountant') @Delete(':id/vouchers/:vid') async delV(@CurrentUser() u: User, @Param('id') id: string, @Param('vid') vid: string) { return this.vouchers.remove(await this.books.bookFor(u, id, true), vid); }
+  @Roles('admin', 'accountant', 'client') @Post(':id/vouchers') async addV(@CurrentUser() u: User, @Param('id') id: string, @Body() b: VoucherDto) { return this.vouchers.create(await this.books.bookFor(u, id, true), u, b); }
+  @Roles('admin', 'accountant', 'client') @Put(':id/vouchers/:vid') async updV(@CurrentUser() u: User, @Param('id') id: string, @Param('vid') vid: string, @Body() b: VoucherDto) { return this.vouchers.update(await this.books.bookFor(u, id, true), u, vid, b); }
+  @Roles('admin', 'accountant', 'client') @Delete(':id/vouchers/:vid') async delV(@CurrentUser() u: User, @Param('id') id: string, @Param('vid') vid: string) { return this.vouchers.remove(await this.books.bookFor(u, id, true), vid); }
 
   /* reports (worked out on the server) */
   @Get(':id/reports/dashboard') async dash(@CurrentUser() u: User, @Param('id') id: string, @Query('from') f: string, @Query('to') t: string) { return this.reports.dashboard(await this.books.bookFor(u, id), f, t); }

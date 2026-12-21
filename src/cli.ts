@@ -5,7 +5,7 @@
 import 'reflect-metadata';
 import { DataSource } from 'typeorm';
 import { hashPassword } from './auth/auth.service';
-import { DATABASE_URL, saveSqlite, SQLITE_FILE } from './config';
+import { DATABASE_URL, databaseSsl, saveSqlite, SQLITE_FILE } from './config';
 import { ENTITIES, User } from './entities';
 
 async function main() {
@@ -16,7 +16,7 @@ async function main() {
   }
   if (password.length < 8) { console.log('The password needs at least 8 characters.'); process.exit(1); }
   const ds = new DataSource(DATABASE_URL
-    ? { type: 'postgres', url: DATABASE_URL, ssl: process.env.DATABASE_SSL === 'false' ? false : { rejectUnauthorized: false }, entities: ENTITIES }
+    ? { type: 'postgres', url: DATABASE_URL, ssl: databaseSsl(), entities: ENTITIES }
     : { type: 'sqljs', location: SQLITE_FILE, autoSave: true, autoSaveCallback: saveSqlite, entities: ENTITIES });
   await ds.initialize();
   const repo = ds.getRepository(User);
