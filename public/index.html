@@ -1,495 +1,1188 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<link rel="icon" type="image/png" href="favicon.png">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FTA Consultancy – General Ledger</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#1a0f1f;--card:#241629;--card2:#2d1d33;--ink:#fff;--muted:#bfb0cc;--line:#3f2b47;--rose:#ff8fa3;--dusk:#8f7aa8;--good:#7ee0b5;--bad:#ff8fa3}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.big{font-family:"Inter Tight",Inter,sans-serif}
-.scroll{overflow-x:auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FTA Consultancy – General Ledger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #1a0f1f;
+      --card: #241629;
+      --card2: #2d1d33;
+      --ink: #fff;
+      --muted: #bfb0cc;
+      --line: #3f2b47;
+      --rose: #ff8fa3;
+      --dusk: #8f7aa8;
+      --good: #7ee0b5;
+      --bad: #ff8fa3
+    }
+
+    * {
+      box-sizing: border-box;
+      min-width: 0
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.5 Inter, system-ui, sans-serif;
+      overflow-x: clip
+    }
+
+    h1,
+    h2,
+    h3,
+    .big {
+      font-family: "Inter Tight", Inter, sans-serif
+    }
+
+    .scroll {
+      overflow-x: auto
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
 </head>
+
 <body>
-<style>
-header{padding:18px 16px 10px;max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
-header h1{font-weight:300;font-size:clamp(28px,5vw,42px);line-height:1.05;margin:0}
-header p{margin:4px 0 0;color:var(--muted);font-size:14px}
-#clientSel{min-width:220px;max-width:100%}
-.brand{display:flex;align-items:center;gap:14px}.logo{width:64px;height:auto;background:#fff;border-radius:10px;padding:4px;flex:none}
-nav{display:flex;overflow-x:auto;gap:4px;padding:0 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
-nav button{background:none;border:0;padding:12px 12px;min-height:44px;font:500 15px Inter,sans-serif;color:var(--muted);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
-nav button.on{color:var(--ink);border-bottom-color:var(--rose)}
-</style>
-<header>
-  <div class="brand"><img src="logo.png" alt="FTA Consultancy logo" class="logo"><div><h1>General Ledger</h1><p id="status">Connecting…</p></div></div>
-  <div class="row" id="topRight" style="display:none"><div><label for="clientSel">Client</label><br><select id="clientSel"></select></div>
-  <button class="btn sec sm" id="pwBtn" type="button">Change password</button><button class="btn sec sm" id="outBtn" type="button">Sign out</button></div>
-</header>
-<nav id="tabs"></nav>
+  <style>
+    header {
+      padding: 18px 16px 10px;
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+      justify-content: space-between
+    }
 
-<style>
-main{max-width:1240px;margin:0 auto;padding:16px}
-.card{background:var(--card);border-radius:12px;padding:18px;margin-bottom:16px}
-.card h2{font-size:20px;font-weight:500;margin:0 0 14px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
-.row>div{display:flex;flex-direction:column;gap:4px}
-label{font-size:13px;color:var(--muted)}
-input,select,textarea{padding:10px;min-height:44px;border:1px solid var(--line);border-radius:8px;font:16px Inter,sans-serif;background:var(--card2);color:var(--ink)}
-input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--rose);outline-offset:1px}
-input[type=number]{text-align:right}
-.btn{background:var(--rose);color:#1a0f1f;border:0;border-radius:8px;padding:10px 16px;min-height:44px;font:600 15px Inter,sans-serif;cursor:pointer}
-.btn.sec{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
-.btn.del{background:transparent;color:var(--rose);border:1px solid var(--rose)}
-.btn.sm{padding:6px 10px;min-height:36px;font-size:13px}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-size:13px;color:var(--muted);font-weight:500}
-.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-tr.tot td{font-weight:600;border-top:2px solid var(--ink);border-bottom:0}
-tr.sub td{font-weight:600}
-tr.grp td{font-weight:600;color:var(--rose);padding-top:16px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
-.kpi{background:var(--card2);border-radius:10px;padding:14px}
-.kpi b{display:block;font:300 26px "Inter Tight",sans-serif;margin-top:2px;font-variant-numeric:tabular-nums}
-.kpi span{font-size:13px;color:var(--muted)}
-.hero{background:var(--dusk);color:#1a0f1f}.hero span{color:#1a0f1f}
-.ok{color:var(--good)}.bad{color:var(--bad);font-weight:600}
-.muted{color:var(--muted)}
-.banner{background:#3a1f2a;border:1px solid var(--rose);padding:12px 14px;border-radius:10px;margin-bottom:14px}
-.lines td{padding:4px}
-.lines input,.lines select{width:100%}
-.pill{display:inline-block;padding:2px 8px;border-radius:10px;background:var(--card2);color:var(--rose);font-size:12px;font-weight:600;white-space:nowrap}
-.rpt-head{text-align:center;margin-bottom:12px}
-.rpt-head h3{margin:0;font-size:20px;font-weight:500}.rpt-head div{color:var(--muted);font-size:14px}
-.small{font-size:13px}
-</style>
-<main id="main"><div class="card"><p class="muted">Loading…</p></div></main>
+    header h1 {
+      font-weight: 300;
+      font-size: clamp(28px, 5vw, 42px);
+      line-height: 1.05;
+      margin: 0
+    }
 
-<style>
-#dlg{position:fixed;inset:0;background:rgba(10,5,12,.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
-#dlg.on{display:flex}
-#dlg .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;max-width:560px;width:100%}
-#dlg textarea{width:100%;height:220px;font:13px ui-monospace,monospace}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#1a0f1f;padding:10px 16px;border-radius:8px;font-weight:500;display:none;z-index:30;max-width:90vw}
-#toast.bad{background:var(--rose)}
-</style>
-<div id="dlg" role="dialog" aria-modal="true"><div class="box" id="dlgBox"></div></div>
-<div id="toast" role="status"></div>
+    header p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px
+    }
 
-<style>
-.chks{display:grid;gap:6px;max-height:300px;overflow:auto;padding:4px 0}
-.chk{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);min-height:40px}
-.chk input{min-height:0;width:20px;height:20px}
-.hits{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-ul.small li{margin-bottom:6px}
-select:disabled{opacity:.6}
-@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--muted);font-size:13px}.stack td:empty{display:none}}
-</style>
+    #clientSel {
+      min-width: 220px;
+      max-width: 100%
+    }
 
-<script>
-{
-/* ================= Server connection ================= */
-const TKEY='ftac_gl_token', AKEY='ftac_gl_active';
-let TOKEN='';try{TOKEN=localStorage.getItem(TKEY)||'';}catch(e){}
-let me=null;                       // signed-in user {id,username,name,role,mustChangePassword}
-let S={clients:[],activeId:null};  // clients' books the user may open (with accounts and locations)
-let booted=false;
-const cache={},inflight={};        // server replies by address, cleared after every change
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px
+    }
 
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const jsq=s=>esc(String(s??'').replace(/\\/g,'\\\\').replace(/'/g,"\\'"));
-const enc=encodeURIComponent;
-const r2=n=>Math.round((+n||0)*100)/100;
-const fmt=n=>r2(n).toLocaleString('en-PK',{minimumFractionDigits:2,maximumFractionDigits:2});
-const fmtDC=n=>Math.abs(r2(n))<0.005?'0.00':fmt(Math.abs(n))+(n>=0?' Dr':' Cr');
-const fmtAcc=n=>Math.abs(r2(n))<0.005?'–':(n<0?'('+fmt(-n)+')':fmt(n));
-const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const today=()=>iso(new Date());
-const TYPES=['Asset','Liability','Equity','Income','Expense'];
-const VTYPES={JV:'Journal Voucher',CPV:'Cash Payment',CRV:'Cash Receipt',BPV:'Bank Payment',BRV:'Bank Receipt'};
-const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const ROLE_LABEL={admin:'Admin',accountant:'Accountant',client:'Client'};
+    .logo {
+      width: 64px;
+      height: auto;
+      background: #fff;
+      border-radius: 10px;
+      padding: 4px;
+      flex: none
+    }
 
-async function api(method,path,body){
-  let r;try{r=await fetch('/api'+path,{method,headers:{...(body!==undefined?{'Content-Type':'application/json'}:{}),...(TOKEN?{Authorization:'Bearer '+TOKEN}:{})},body:body!==undefined?JSON.stringify(body):undefined});}
-  catch(e){throw new Error('Could not reach the server. Check your connection and that the ledger server is running.');}
-  let d=null;try{d=await r.json();}catch(e){}
-  const msg=d&&d.message?(Array.isArray(d.message)?d.message.join('. '):d.message):'Something went wrong ('+r.status+').';
-  if(r.status===401&&path!=='/auth/login'&&path!=='/auth/change-password'){signOut(msg);throw new Error(msg);}
-  if(r.status===403&&/set a new password/.test(msg)&&me){me.mustChangePassword=true;render();}
-  if(r.status===429)throw new Error('Too many tries. Please wait a minute and try again.');
-  if(!r.ok)throw new Error(msg);
-  return d;}
-function invalidate(){for(const k of Object.keys(cache))delete cache[k];}
-/* Returns the server's reply for a GET address if we have it; otherwise starts fetching it and returns null. */
-function need(path){if(path in cache)return cache[path];
-  if(!inflight[path]){inflight[path]=api('GET',path).then(d=>{cache[path]=d;},e=>{cache[path]={__err:e.message};}).finally(()=>{delete inflight[path];softRender();});}
-  return null;}
-const loadingCard=(t='Loading…')=>`<div class="card"><p class="muted">${esc(t)}</p></div>`;
-const errCard=m=>`<div class="card"><p class="bad">${esc(m)}</p><button class="btn sec" onclick="retry()">Try again</button></div>`;
-function retry(){invalidate();render();}
-async function act(fn,okMsg){try{const r=await fn();invalidate();if(okMsg)toast(okMsg);return r||true;}catch(e){toast(e.message,true);return null;}}
+    nav {
+      display: flex;
+      overflow-x: auto;
+      gap: 4px;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 5
+    }
 
-/* ---- who may do what (the server checks this again on every request) ---- */
-const canPost=()=>!!me;  // admin: every client; accountant and client: only the books ticked for their login
-const canManage=()=>me&&me.role==='admin';
+    nav button {
+      background: none;
+      border: 0;
+      padding: 12px 12px;
+      min-height: 44px;
+      font: 500 15px Inter, sans-serif;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent
+    }
 
-const C=()=>S.clients.find(c=>c.id===S.activeId);
-const BP=()=>'/books/'+enc(S.activeId);
-const accOf=code=>C().accounts.find(a=>a.code===code);
-const accName=code=>{const a=accOf(code);return a?a.name:'(deleted '+code+')';};
-const accLoc=code=>{const a=accOf(code);return a&&a.location||'';};
-const sortedAccounts=()=>[...C().accounts].sort((a,b)=>a.code.localeCompare(b.code));
-function fyRange(c=C()){const d=new Date(),m=d.getMonth()+1;let y=d.getFullYear();if(m<c.fyStart)y--;
-  return [iso(new Date(y,c.fyStart-1,1)),iso(new Date(y+1,c.fyStart-1,0))];}
-const accLabel=a=>`${a.code} – ${a.name}${a.location?' · '+a.location:''}`;
-const accOptions=sel=>sortedAccounts().map(a=>`<option value="${esc(a.code)}"${a.code===sel?' selected':''}>${esc(accLabel(a))}</option>`).join('');
+    nav button.on {
+      color: var(--ink);
+      border-bottom-color: var(--rose)
+    }
+  </style>
+  <header>
+    <div class="brand"><img src="logo.png" alt="FTA Consultancy logo" class="logo">
+      <div>
+        <h1>General Ledger</h1>
+        <p id="status">Connecting…</p>
+      </div>
+    </div>
+    <div class="row" id="topRight" style="display:none">
+      <div><label for="clientSel">Client</label><br><select id="clientSel"></select></div>
+      <button class="btn sec sm" id="pwBtn" type="button">Change password</button><button class="btn sec sm" id="outBtn"
+        type="button">Sign out</button>
+    </div>
+  </header>
+  <nav id="tabs"></nav>
 
-async function loadBooks(){S.clients=await api('GET','/books');
-  if(!C()){let saved=null;try{saved=localStorage.getItem(AKEY);}catch(e){}S.activeId=(S.clients.find(c=>c.id===saved)||S.clients[0]||{}).id||null;}}
-function putBook(b){if(!b||!b.id)return;const i=S.clients.findIndex(c=>c.id===b.id);if(i>=0)S.clients[i]=b;else S.clients.push(b);}
-function rememberActive(){try{localStorage.setItem(AKEY,S.activeId||'');}catch(e){}}
+  <style>
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px
+    }
 
-/* ---- location filter shared by the reports ---- */
-let locSel='',locFor='';
-function syncLoc(){if(locFor!==S.activeId){locFor=S.activeId;locSel='';}if(locSel&&locSel!=='__none'&&!(C().locations||[]).includes(locSel))locSel='';}
-const locText=()=>locSel==='__none'?'Accounts with no location':locSel?'Location: '+locSel:'';
-function locFilter(){const L=C().locations||[];if(!L.length)return '';
-  return `<div><label for="locF">Location</label><select id="locF" onchange="setLocSel(this.value)"><option value="">All locations</option>
-  ${L.map(l=>`<option value="${esc(l)}"${l===locSel?' selected':''}>${esc(l)}</option>`).join('')}<option value="__none"${locSel==='__none'?' selected':''}>No location</option></select></div>`;}
-function setLocSel(v){locSel=v;render();}
-const locNote=()=>locSel?`<p class="muted small">Showing only ${locSel==='__none'?'accounts with no location':'accounts at '+esc(locSel)}, so these totals need not balance.</p>`:'';
-const locQ=()=>'&location='+enc(locSel);
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px
+    }
 
-/* ================= UI helpers ================= */
-let toastT;
-function toast(msg,bad){const t=$('#toast');t.textContent=msg;t.className=bad?'bad':'';t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',4500);}
-function dialog(html){$('#dlgBox').innerHTML=html;$('#dlg').classList.add('on');}
-function closeDlg(){$('#dlg').classList.remove('on');setTimeout(()=>{if(pending&&!dirty)softRender();},0);}
-function ask(msg,okLabel='Yes',danger){return new Promise(res=>{dialog(`<p>${msg}</p><div class="row"><button class="btn ${danger?'del':''}" id="dOk">${okLabel}</button><button class="btn sec" id="dNo">Cancel</button></div>`);
-  $('#dOk').onclick=()=>{closeDlg();res(true);};$('#dNo').onclick=()=>{closeDlg();res(false);};});}
-function askText(msg,expect){return new Promise(res=>{dialog(`<p>${msg}</p><input id="dIn" style="width:100%"><div class="row" style="margin-top:12px"><button class="btn del" id="dOk">Delete</button><button class="btn sec" id="dNo">Cancel</button></div>`);
-  $('#dOk').onclick=()=>{const ok=$('#dIn').value.trim()===expect;closeDlg();res(ok);};$('#dNo').onclick=()=>{closeDlg();res(false);};});}
-function askInput(msg,val){return new Promise(res=>{dialog(`<p>${msg}</p><input id="dIn" style="width:100%" value="${esc(val)}"><div class="row" style="margin-top:12px"><button class="btn" id="dOk">Save</button><button class="btn sec" id="dNo">Cancel</button></div>`);
-  $('#dIn').focus();$('#dOk').onclick=()=>{const v=$('#dIn').value.trim();closeDlg();res(v);};$('#dNo').onclick=()=>{closeDlg();res(null);};});}
-function offerFile(name,text){const type=/\.csv$/i.test(name)?'text/csv;charset=utf-8':/\.json$/i.test(name)?'application/json':'text/html;charset=utf-8';
-  const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=u;a.download=name.replace(/[\\/:*?"<>|]/g,'-');a.style.display='none';
-  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Downloaded '+name);}
-const csvText=rows=>'\ufeff'+rows.map(r=>r.map(x=>{x=String(x??'');return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x;}).join(',')).join('\r\n');
-function printable(title){const body=document.querySelector('.report');if(!body)return;
-  const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font:13px Arial,sans-serif;color:#000;margin:24px}table{width:100%;border-collapse:collapse}th,td{padding:5px 6px;border-bottom:1px solid #ccc;text-align:left}th{background:#f2f2f2}.n{text-align:right;white-space:nowrap}tr.tot td{font-weight:bold;border-top:2px solid #000}tr.sub td{font-weight:bold}tr.grp td{font-weight:bold;background:#f7f7f7}.rpt-head{text-align:center;margin-bottom:12px}.rpt-head h3{margin:0}.pill{font-weight:bold}.muted{color:#555}.ok,.bad{font-weight:bold}.foot{margin-top:40px;display:flex;justify-content:space-between;font-size:12px}</style></head><body onload="window.print()">${body.innerHTML}<div class="foot"><span>Prepared by: ____________</span><span>Checked by: ____________</span><span>Printed ${today()}</span></div></body></html>`;
-  const w=window.open('','_blank');if(w){w.document.open();w.document.write(html);w.document.close();}else offerFile(title+'.html',html);}
-const reportHead=(title,sub,withLoc=true)=>{const c=C();return `<div class="rpt-head"><h3>${esc(c.name)}</h3>${c.ntn?`<div>NTN: ${esc(c.ntn)}</div>`:''}${c.address?`<div>${esc(c.address)}</div>`:''}<div><b>${esc(title)}</b></div><div>${esc(sub)}</div>${withLoc&&locSel?`<div>${esc(locText())}</div>`:''}</div>`;};
-const tools=(csvFn,title)=>`<button class="btn sec" onclick="${csvFn}()">Export CSV</button><button class="btn sec" onclick="printable('${jsq(title)}')">Printable copy</button>`;
-const fileTag=()=>locSel?' - '+(locSel==='__none'?'No location':locSel):'';
+    .card h2 {
+      font-size: 20px;
+      font-weight: 500;
+      margin: 0 0 14px
+    }
 
-/* ================= Sign in ================= */
-function signOut(msg){TOKEN='';me=null;try{localStorage.removeItem(TKEY);}catch(e){}S={clients:[],activeId:null};invalidate();tab='dash';editing=null;dirty=false;draft=null;picked=false;loginMsg=msg||'';render();}
-let loginMsg='';
-function loginView(){return `<div class="card" style="max-width:420px;margin:24px auto"><h2>Sign in</h2>
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end
+    }
+
+    .row>div {
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    label {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    input,
+    select,
+    textarea {
+      padding: 10px;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font: 16px Inter, sans-serif;
+      background: var(--card2);
+      color: var(--ink)
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus,
+    button:focus-visible {
+      outline: 2px solid var(--rose);
+      outline-offset: 1px
+    }
+
+    input[type=number] {
+      text-align: right
+    }
+
+    .btn {
+      background: var(--rose);
+      color: #1a0f1f;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 16px;
+      min-height: 44px;
+      font: 600 15px Inter, sans-serif;
+      cursor: pointer
+    }
+
+    .btn.sec {
+      background: var(--card2);
+      color: var(--ink);
+      border: 1px solid var(--line)
+    }
+
+    .btn.del {
+      background: transparent;
+      color: var(--rose);
+      border: 1px solid var(--rose)
+    }
+
+    .btn.sm {
+      padding: 6px 10px;
+      min-height: 36px;
+      font-size: 13px
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px
+    }
+
+    th,
+    td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top
+    }
+
+    th {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500
+    }
+
+    .n {
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums
+    }
+
+    tr.tot td {
+      font-weight: 600;
+      border-top: 2px solid var(--ink);
+      border-bottom: 0
+    }
+
+    tr.sub td {
+      font-weight: 600
+    }
+
+    tr.grp td {
+      font-weight: 600;
+      color: var(--rose);
+      padding-top: 16px
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+      gap: 12px
+    }
+
+    .kpi {
+      background: var(--card2);
+      border-radius: 10px;
+      padding: 14px
+    }
+
+    .kpi b {
+      display: block;
+      font: 300 26px "Inter Tight", sans-serif;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums
+    }
+
+    .kpi span {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .hero {
+      background: var(--dusk);
+      color: #1a0f1f
+    }
+
+    .hero span {
+      color: #1a0f1f
+    }
+
+    .ok {
+      color: var(--good)
+    }
+
+    .bad {
+      color: var(--bad);
+      font-weight: 600
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    .banner {
+      background: #3a1f2a;
+      border: 1px solid var(--rose);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px
+    }
+
+    .lines td {
+      padding: 4px
+    }
+
+    .lines input,
+    .lines select {
+      width: 100%
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      background: var(--card2);
+      color: var(--rose);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap
+    }
+
+    .rpt-head {
+      text-align: center;
+      margin-bottom: 12px
+    }
+
+    .rpt-head h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 500
+    }
+
+    .rpt-head div {
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .small {
+      font-size: 13px
+    }
+  </style>
+  <main id="main">
+    <div class="card">
+      <p class="muted">Loading…</p>
+    </div>
+  </main>
+
+  <style>
+    #dlg {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 5, 12, .7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 20
+    }
+
+    #dlg.on {
+      display: flex
+    }
+
+    #dlg .box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      max-width: 560px;
+      width: 100%
+    }
+
+    #dlg textarea {
+      width: 100%;
+      height: 220px;
+      font: 13px ui-monospace, monospace
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #1a0f1f;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 500;
+      display: none;
+      z-index: 30;
+      max-width: 90vw
+    }
+
+    #toast.bad {
+      background: var(--rose)
+    }
+  </style>
+  <div id="dlg" role="dialog" aria-modal="true">
+    <div class="box" id="dlgBox"></div>
+  </div>
+  <div id="toast" role="status"></div>
+
+  <style>
+    .chks {
+      display: grid;
+      gap: 6px;
+      max-height: 300px;
+      overflow: auto;
+      padding: 4px 0
+    }
+
+    .chk {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--ink);
+      min-height: 40px
+    }
+
+    .chk input {
+      min-height: 0;
+      width: 20px;
+      height: 20px
+    }
+
+    .hits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px
+    }
+
+    ul.small li {
+      margin-bottom: 6px
+    }
+
+    select:disabled {
+      opacity: .6
+    }
+
+    @media(max-width:600px) {
+      .stack thead {
+        display: none
+      }
+
+      .stack tr {
+        display: grid;
+        padding-block: 10px
+      }
+
+      .stack td {
+        display: flow-root;
+        border: 0;
+        padding: 3px 0;
+        padding-inline-start: 8em;
+        text-align: start
+      }
+
+      .stack td::before {
+        content: attr(data-l);
+        float: inline-start;
+        width: 7.5em;
+        margin-inline-start: -8em;
+        color: var(--muted);
+        font-size: 13px
+      }
+
+      .stack td:empty {
+        display: none
+      }
+    }
+  </style>
+
+  <script>
+    {
+      /* ================= Server connection ================= */
+      const TKEY = 'ftac_gl_token', AKEY = 'ftac_gl_active';
+      let TOKEN = ''; try { TOKEN = localStorage.getItem(TKEY) || ''; } catch (e) { }
+      let me = null;                       // signed-in user {id,username,name,role,mustChangePassword}
+      let S = { clients: [], activeId: null };  // clients' books the user may open (with accounts and locations)
+      let booted = false;
+      const cache = {}, inflight = {};        // server replies by address, cleared after every change
+
+      const $ = s => document.querySelector(s);
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const jsq = s => esc(String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+      const enc = encodeURIComponent;
+      const r2 = n => Math.round((+n || 0) * 100) / 100;
+      const fmt = n => r2(n).toLocaleString('en-PK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const fmtDC = n => Math.abs(r2(n)) < 0.005 ? '0.00' : fmt(Math.abs(n)) + (n >= 0 ? ' Dr' : ' Cr');
+      const fmtAcc = n => Math.abs(r2(n)) < 0.005 ? '–' : (n < 0 ? '(' + fmt(-n) + ')' : fmt(n));
+      const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      const today = () => iso(new Date());
+      const TYPES = ['Asset', 'Liability', 'Equity', 'Income', 'Expense'];
+      const VTYPES = { JV: 'Journal Voucher', CPV: 'Cash Payment', CRV: 'Cash Receipt', BPV: 'Bank Payment', BRV: 'Bank Receipt' };
+      const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const ROLE_LABEL = { admin: 'Admin', accountant: 'Accountant', client: 'Client' };
+
+      async function api(method, path, body) {
+        let r; try { r = await fetch('/api' + path, { method, headers: { ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}), ...(TOKEN ? { Authorization: 'Bearer ' + TOKEN } : {}) }, body: body !== undefined ? JSON.stringify(body) : undefined }); }
+        catch (e) { throw new Error('Could not reach the server. Check your connection and that the ledger server is running.'); }
+        let d = null; try { d = await r.json(); } catch (e) { }
+        const msg = d && d.message ? (Array.isArray(d.message) ? d.message.join('. ') : d.message) : 'Something went wrong (' + r.status + ').';
+        if (r.status === 401 && path !== '/auth/login' && path !== '/auth/change-password') { signOut(msg); throw new Error(msg); }
+        if (r.status === 403 && /set a new password/.test(msg) && me) { me.mustChangePassword = true; render(); }
+        if (r.status === 429) throw new Error('Too many tries. Please wait a minute and try again.');
+        if (!r.ok) throw new Error(msg);
+        return d;
+      }
+      function invalidate() { for (const k of Object.keys(cache)) delete cache[k]; }
+      /* Returns the server's reply for a GET address if we have it; otherwise starts fetching it and returns null. */
+      function need(path) {
+        if (path in cache) return cache[path];
+        if (!inflight[path]) { inflight[path] = api('GET', path).then(d => { cache[path] = d; }, e => { cache[path] = { __err: e.message }; }).finally(() => { delete inflight[path]; softRender(); }); }
+        return null;
+      }
+      const loadingCard = (t = 'Loading…') => `<div class="card"><p class="muted">${esc(t)}</p></div>`;
+      const errCard = m => `<div class="card"><p class="bad">${esc(m)}</p><button class="btn sec" onclick="retry()">Try again</button></div>`;
+      function retry() { invalidate(); render(); }
+      async function act(fn, okMsg) { try { const r = await fn(); invalidate(); if (okMsg) toast(okMsg); return r || true; } catch (e) { toast(e.message, true); return null; } }
+
+      /* ---- who may do what (the server checks this again on every request) ---- */
+      const canPost = () => !!me;  // admin: every client; accountant and client: only the books ticked for their login
+      const canManage = () => me && me.role === 'admin';
+
+      const C = () => S.clients.find(c => c.id === S.activeId);
+      const BP = () => '/books/' + enc(S.activeId);
+      const accOf = code => C().accounts.find(a => a.code === code);
+      const accName = code => { const a = accOf(code); return a ? a.name : '(deleted ' + code + ')'; };
+      const accLoc = code => { const a = accOf(code); return a && a.location || ''; };
+      const sortedAccounts = () => [...C().accounts].sort((a, b) => a.code.localeCompare(b.code));
+      function fyRange(c = C()) {
+        const d = new Date(), m = d.getMonth() + 1; let y = d.getFullYear(); if (m < c.fyStart) y--;
+        return [iso(new Date(y, c.fyStart - 1, 1)), iso(new Date(y + 1, c.fyStart - 1, 0))];
+      }
+      const accLabel = a => `${a.code} – ${a.name}${a.location ? ' · ' + a.location : ''}`;
+      const accOptions = sel => sortedAccounts().map(a => `<option value="${esc(a.code)}"${a.code === sel ? ' selected' : ''}>${esc(accLabel(a))}</option>`).join('');
+
+      async function loadBooks() {
+        S.clients = await api('GET', '/books');
+        if (!C()) { let saved = null; try { saved = localStorage.getItem(AKEY); } catch (e) { } S.activeId = (S.clients.find(c => c.id === saved) || S.clients[0] || {}).id || null; }
+      }
+      function putBook(b) { if (!b || !b.id) return; const i = S.clients.findIndex(c => c.id === b.id); if (i >= 0) S.clients[i] = b; else S.clients.push(b); }
+      function rememberActive() { try { localStorage.setItem(AKEY, S.activeId || ''); } catch (e) { } }
+
+      /* ---- location filter shared by the reports ---- */
+      let locSel = '', locFor = '';
+      function syncLoc() { if (locFor !== S.activeId) { locFor = S.activeId; locSel = ''; } if (locSel && locSel !== '__none' && !(C().locations || []).includes(locSel)) locSel = ''; }
+      const locText = () => locSel === '__none' ? 'Accounts with no location' : locSel ? 'Location: ' + locSel : '';
+      function locFilter() {
+        const L = C().locations || []; if (!L.length) return '';
+        return `<div><label for="locF">Location</label><select id="locF" onchange="setLocSel(this.value)"><option value="">All locations</option>
+  ${L.map(l => `<option value="${esc(l)}"${l === locSel ? ' selected' : ''}>${esc(l)}</option>`).join('')}<option value="__none"${locSel === '__none' ? ' selected' : ''}>No location</option></select></div>`;
+      }
+      function setLocSel(v) { locSel = v; render(); }
+      const locNote = () => locSel ? `<p class="muted small">Showing only ${locSel === '__none' ? 'accounts with no location' : 'accounts at ' + esc(locSel)}, so these totals need not balance.</p>` : '';
+      const locQ = () => '&location=' + enc(locSel);
+
+      /* ================= UI helpers ================= */
+      let toastT;
+      function toast(msg, bad) { const t = $('#toast'); t.textContent = msg; t.className = bad ? 'bad' : ''; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => t.style.display = 'none', 4500); }
+      function dialog(html) { $('#dlgBox').innerHTML = html; $('#dlg').classList.add('on'); }
+      function closeDlg() { $('#dlg').classList.remove('on'); setTimeout(() => { if (pending && !dirty) softRender(); }, 0); }
+      function ask(msg, okLabel = 'Yes', danger) {
+        return new Promise(res => {
+          dialog(`<p>${msg}</p><div class="row"><button class="btn ${danger ? 'del' : ''}" id="dOk">${okLabel}</button><button class="btn sec" id="dNo">Cancel</button></div>`);
+          $('#dOk').onclick = () => { closeDlg(); res(true); }; $('#dNo').onclick = () => { closeDlg(); res(false); };
+        });
+      }
+      function askText(msg, expect) {
+        return new Promise(res => {
+          dialog(`<p>${msg}</p><input id="dIn" style="width:100%"><div class="row" style="margin-top:12px"><button class="btn del" id="dOk">Delete</button><button class="btn sec" id="dNo">Cancel</button></div>`);
+          $('#dOk').onclick = () => { const ok = $('#dIn').value.trim() === expect; closeDlg(); res(ok); }; $('#dNo').onclick = () => { closeDlg(); res(false); };
+        });
+      }
+      function askInput(msg, val) {
+        return new Promise(res => {
+          dialog(`<p>${msg}</p><input id="dIn" style="width:100%" value="${esc(val)}"><div class="row" style="margin-top:12px"><button class="btn" id="dOk">Save</button><button class="btn sec" id="dNo">Cancel</button></div>`);
+          $('#dIn').focus(); $('#dOk').onclick = () => { const v = $('#dIn').value.trim(); closeDlg(); res(v); }; $('#dNo').onclick = () => { closeDlg(); res(null); };
+        });
+      }
+      function offerFile(name, text) {
+        const type = /\.csv$/i.test(name) ? 'text/csv;charset=utf-8' : /\.json$/i.test(name) ? 'application/json' : 'text/html;charset=utf-8';
+        const u = URL.createObjectURL(new Blob([text], { type })); const a = document.createElement('a'); a.href = u; a.download = name.replace(/[\\/:*?"<>|]/g, '-'); a.style.display = 'none';
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); toast('Downloaded ' + name);
+      }
+      const csvText = rows => '\ufeff' + rows.map(r => r.map(x => { x = String(x ?? ''); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }).join(',')).join('\r\n');
+      function printable(title) {
+        const body = document.querySelector('.report'); if (!body) return;
+        const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font:13px Arial,sans-serif;color:#000;margin:24px}table{width:100%;border-collapse:collapse}th,td{padding:5px 6px;border-bottom:1px solid #ccc;text-align:left}th{background:#f2f2f2}.n{text-align:right;white-space:nowrap}tr.tot td{font-weight:bold;border-top:2px solid #000}tr.sub td{font-weight:bold}tr.grp td{font-weight:bold;background:#f7f7f7}.rpt-head{text-align:center;margin-bottom:12px}.rpt-head h3{margin:0}.pill{font-weight:bold}.muted{color:#555}.ok,.bad{font-weight:bold}.foot{margin-top:40px;display:flex;justify-content:space-between;font-size:12px}</style></head><body onload="window.print()">${body.innerHTML}<div class="foot"><span>Prepared by: ____________</span><span>Checked by: ____________</span><span>Printed ${today()}</span></div></body></html>`;
+        const w = window.open('', '_blank'); if (w) { w.document.open(); w.document.write(html); w.document.close(); } else offerFile(title + '.html', html);
+      }
+      const reportHead = (title, sub, withLoc = true) => { const c = C(); return `<div class="rpt-head"><h3>${esc(c.name)}</h3>${c.ntn ? `<div>NTN: ${esc(c.ntn)}</div>` : ''}${c.address ? `<div>${esc(c.address)}</div>` : ''}<div><b>${esc(title)}</b></div><div>${esc(sub)}</div>${withLoc && locSel ? `<div>${esc(locText())}</div>` : ''}</div>`; };
+      const tools = (csvFn, title) => `<button class="btn sec" onclick="${csvFn}()">Export CSV</button><button class="btn sec" onclick="printable('${jsq(title)}')">Printable copy</button>`;
+      const fileTag = () => locSel ? ' - ' + (locSel === '__none' ? 'No location' : locSel) : '';
+
+      /* ================= Sign in ================= */
+      function signOut(msg) { TOKEN = ''; me = null; try { localStorage.removeItem(TKEY); } catch (e) { } S = { clients: [], activeId: null }; invalidate(); tab = 'dash'; editing = null; dirty = false; draft = null; picked = false; loginMsg = msg || ''; render(); }
+      let loginMsg = '';
+      function loginView() {
+        return `<div class="card" style="max-width:420px;margin:24px auto"><h2>Sign in</h2>
   <form id="loginF"><div style="display:grid;gap:12px"><div><label for="lu">Username</label><input id="lu" autocomplete="username" style="width:100%" autocapitalize="none"></div>
   <div><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" style="width:100%"></div>
   <p id="lMsg" class="bad" style="margin:0">${esc(loginMsg)}</p><button class="btn" type="submit">Sign in</button></div></form>
-  <p class="muted small">Ask the firm's admin for your username and first password.</p></div>`;}
-function bindLogin(){const f=$('#loginF');if(!f)return;$('#lu').focus();
-  f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;$('#lMsg').textContent='';
-    try{const r=await api('POST','/auth/login',{username:$('#lu').value.trim(),password:$('#lp').value});TOKEN=r.token;me=r.user;try{localStorage.setItem(TKEY,TOKEN);}catch(e){}loginMsg='';await start();}
-    catch(err){$('#lMsg').textContent=err.message;b.disabled=false;}};}
-function pwForm(first){return `<div class="card" style="max-width:460px;${first?'margin:24px auto':''}"><h2>${first?'Choose your own password':'Change password'}</h2>
-  ${first?'<p class="muted small">You signed in with a password the admin gave you. Choose your own before you continue.</p>':''}
+  <p class="muted small">Ask the firm's admin for your username and first password.</p></div>`;
+      }
+      function bindLogin() {
+        const f = $('#loginF'); if (!f) return; $('#lu').focus();
+        f.onsubmit = async e => {
+          e.preventDefault(); const b = f.querySelector('button'); b.disabled = true; $('#lMsg').textContent = '';
+          try { const r = await api('POST', '/auth/login', { username: $('#lu').value.trim(), password: $('#lp').value }); TOKEN = r.token; me = r.user; try { localStorage.setItem(TKEY, TOKEN); } catch (e) { } loginMsg = ''; await start(); }
+          catch (err) { $('#lMsg').textContent = err.message; b.disabled = false; }
+        };
+      }
+      function pwForm(first) {
+        return `<div class="card" style="max-width:460px;${first ? 'margin:24px auto' : ''}"><h2>${first ? 'Choose your own password' : 'Change password'}</h2>
+  ${first ? '<p class="muted small">You signed in with a password the admin gave you. Choose your own before you continue.</p>' : ''}
   <form id="pwF"><div style="display:grid;gap:12px"><div><label for="pc">Current password</label><input id="pc" type="password" autocomplete="current-password" style="width:100%"></div>
   <div><label for="pn">New password (at least 8 characters)</label><input id="pn" type="password" autocomplete="new-password" style="width:100%"></div>
   <div><label for="pn2">New password again</label><input id="pn2" type="password" autocomplete="new-password" style="width:100%"></div>
-  <p id="pMsg" class="bad" style="margin:0"></p><div class="row"><button class="btn" type="submit">Save password</button>${first?'<button class="btn sec" type="button" onclick="signOut()">Sign out</button>':'<button class="btn sec" type="button" id="dNo">Cancel</button>'}</div></div></form></div>`;}
-function bindPw(){const f=$('#pwF');if(!f)return;if($('#dNo'))$('#dNo').onclick=closeDlg;
-  f.onsubmit=async e=>{e.preventDefault();const m=$('#pMsg');if($('#pn').value!==$('#pn2').value)return m.textContent='The two new passwords are not the same.';
-    try{const r=await api('POST','/auth/change-password',{current:$('#pc').value,next:$('#pn').value});TOKEN=r.token;me=r.user;try{localStorage.setItem(TKEY,TOKEN);}catch(e){}
-      closeDlg();toast('Password changed');await start();}catch(err){m.textContent=err.message;}};}
-$('#pwBtn').onclick=()=>{dialog(pwForm(false));bindPw();};
-$('#outBtn').onclick=()=>signOut();
+  <p id="pMsg" class="bad" style="margin:0"></p><div class="row"><button class="btn" type="submit">Save password</button>${first ? '<button class="btn sec" type="button" onclick="signOut()">Sign out</button>' : '<button class="btn sec" type="button" id="dNo">Cancel</button>'}</div></div></form></div>`;
+      }
+      function bindPw() {
+        const f = $('#pwF'); if (!f) return; if ($('#dNo')) $('#dNo').onclick = closeDlg;
+        f.onsubmit = async e => {
+          e.preventDefault(); const m = $('#pMsg'); if ($('#pn').value !== $('#pn2').value) return m.textContent = 'The two new passwords are not the same.';
+          try {
+            const r = await api('POST', '/auth/change-password', { current: $('#pc').value, next: $('#pn').value }); TOKEN = r.token; me = r.user; try { localStorage.setItem(TKEY, TOKEN); } catch (e) { }
+            closeDlg(); toast('Password changed'); await start();
+          } catch (err) { m.textContent = err.message; }
+        };
+      }
+      $('#pwBtn').onclick = () => { dialog(pwForm(false)); bindPw(); };
+      $('#outBtn').onclick = () => signOut();
 
-/* ================= Rendering ================= */
-const ALLTABS=[['dash','Dashboard'],['vouchers','Vouchers'],['ledger','Ledger'],['tb','Trial balance'],['pl','Profit & loss'],['bs','Balance sheet'],['coa','Chart of accounts'],['clients','Clients & backup'],['users','Users & access']];
-const tabsFor=()=>ALLTABS.filter(([k])=>k==='clients'?canPost():k==='users'?canManage():true);
-let tab='dash',editing=null,dirty=false,pending=false,picked=false;
-function renderTabs(){$('#tabs').innerHTML=me&&!me.mustChangePassword?tabsFor().map(([k,l])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${l}</button>`).join(''):'';}
-function renderClientSel(){$('#clientSel').innerHTML=S.clients.length?[...S.clients].sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${esc(c.id)}"${c.id===S.activeId?' selected':''}>${esc(c.name)}</option>`).join(''):'<option value="">No clients yet</option>';}
-function setStatus(){$('#status').textContent=me?`Signed in as ${me.name} · ${ROLE_LABEL[me.role]||''}`:'Please sign in';$('#topRight').style.display=me?'flex':'none';}
-function go(t){picked=true;if(dirty&&tab==='vouchers'&&t!=='vouchers'){ask('Discard the voucher you are entering?','Discard',true).then(y=>{if(y){dirty=false;go(t);}});return;}
-  tab=t;editing=null;dirty=false;render();window.scrollTo(0,0);}
-function softRender(){const a=document.activeElement;if(dirty||$('#dlg').classList.contains('on')||(a&&$('#main').contains(a)&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))){pending=true;return;}render();}
-document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!dirty){pending=false;softRender();}},50));
-function noBooks(){
-  if(me.role==='client')return `<div class="card"><h2>No books linked to your login yet</h2><p>Ask the firm's admin to give your login access to your business books.</p></div>`;
-  return `<div class="card"><h2>No client books assigned to you yet</h2><p>The firm's admin chooses which clients you work on, in <b>Users &amp; access</b>.</p></div>`;}
-function render(){pending=false;setStatus();
-  if(!booted){$('#main').innerHTML=loadingCard('Connecting…');return;}
-  if(!me){$('#tabs').innerHTML='';$('#main').innerHTML=loginView();bindLogin();return;}
-  if(me.mustChangePassword){$('#tabs').innerHTML='';$('#topRight').style.display='none';$('#main').innerHTML=pwForm(true);bindPw();return;}
-  if(!tabsFor().some(([k])=>k===tab))tab='dash';renderTabs();renderClientSel();
-  $('#clientSel').disabled=!S.clients.length;
-  if(C())syncLoc();
-  if(!S.clients.length&&canManage()&&!picked&&tab==='dash'){tab='clients';renderTabs();}
-  if(!C()&&tab!=='clients'&&tab!=='users'){const lbl=(ALLTABS.find(([k])=>k===tab)||[,''])[1];
-    $('#main').innerHTML=canManage()?`<div class="card"><h2>Add a client first</h2><p>${esc(lbl)} opens once you have at least one client. Add your first client in Clients &amp; backup.</p><button class="btn" onclick="go('clients')">Go to Clients &amp; backup</button></div>`:noBooks();return;}
-  const warn='';
-  $('#main').innerHTML=warn+({dash,vouchers,ledger,tb,pl,bs,coa,clients,users:usersTab}[tab])();
-  if(tab==='vouchers'&&canPost())bindVoucherForm();}
-$('#clientSel').onchange=e=>{if(!e.target.value)return;S.activeId=e.target.value;rememberActive();editing=null;dirty=false;render();};
+      /* ================= Rendering ================= */
+      const ALLTABS = [['dash', 'Dashboard'], ['vouchers', 'Vouchers'], ['ledger', 'Ledger'], ['tb', 'Trial balance'], ['pl', 'Profit & loss'], ['bs', 'Balance sheet'], ['coa', 'Chart of accounts'], ['clients', 'Clients & backup'], ['users', 'Users & access']];
+      const tabsFor = () => ALLTABS.filter(([k]) => k === 'clients' ? canPost() : k === 'users' ? canManage() : true);
+      let tab = 'dash', editing = null, dirty = false, pending = false, picked = false;
+      function renderTabs() { $('#tabs').innerHTML = me && !me.mustChangePassword ? tabsFor().map(([k, l]) => `<button class="${k === tab ? 'on' : ''}" onclick="go('${k}')">${l}</button>`).join('') : ''; }
+      function renderClientSel() { $('#clientSel').innerHTML = S.clients.length ? [...S.clients].sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${esc(c.id)}"${c.id === S.activeId ? ' selected' : ''}>${esc(c.name)}</option>`).join('') : '<option value="">No clients yet</option>'; }
+      function setStatus() { $('#status').textContent = me ? `Signed in as ${me.name} · ${ROLE_LABEL[me.role] || ''}` : 'Please sign in'; $('#topRight').style.display = me ? 'flex' : 'none'; }
+      function go(t) {
+        picked = true; if (dirty && tab === 'vouchers' && t !== 'vouchers') { ask('Discard the voucher you are entering?', 'Discard', true).then(y => { if (y) { dirty = false; go(t); } }); return; }
+        tab = t; editing = null; dirty = false; render(); window.scrollTo(0, 0);
+      }
+      function softRender() { const a = document.activeElement; if (dirty || $('#dlg').classList.contains('on') || (a && $('#main').contains(a) && /INPUT|SELECT|TEXTAREA/.test(a.tagName))) { pending = true; return; } render(); }
+      document.addEventListener('focusout', () => setTimeout(() => { if (pending && !dirty) { pending = false; softRender(); } }, 50));
+      function noBooks() {
+        if (me.role === 'client') return `<div class="card"><h2>No books linked to your login yet</h2><p>Ask the firm's admin to give your login access to your business books.</p></div>`;
+        return `<div class="card"><h2>No client books assigned to you yet</h2><p>The firm's admin chooses which clients you work on, in <b>Users &amp; access</b>.</p></div>`;
+      }
+      function render() {
+        pending = false; setStatus();
+        if (!booted) { $('#main').innerHTML = loadingCard('Connecting…'); return; }
+        if (!me) { $('#tabs').innerHTML = ''; $('#main').innerHTML = loginView(); bindLogin(); return; }
+        if (me.mustChangePassword) { $('#tabs').innerHTML = ''; $('#topRight').style.display = 'none'; $('#main').innerHTML = pwForm(true); bindPw(); return; }
+        if (!tabsFor().some(([k]) => k === tab)) tab = 'dash'; renderTabs(); renderClientSel();
+        $('#clientSel').disabled = !S.clients.length;
+        if (C()) syncLoc();
+        if (!S.clients.length && canManage() && !picked && tab === 'dash') { tab = 'clients'; renderTabs(); }
+        if (!C() && tab !== 'clients' && tab !== 'users') {
+          const lbl = (ALLTABS.find(([k]) => k === tab) || [, ''])[1];
+          $('#main').innerHTML = canManage() ? `<div class="card"><h2>Add a client first</h2><p>${esc(lbl)} opens once you have at least one client. Add your first client in Clients &amp; backup.</p><button class="btn" onclick="go('clients')">Go to Clients &amp; backup</button></div>` : noBooks(); return;
+        }
+        const warn = '';
+        $('#main').innerHTML = warn + ({ dash, vouchers, ledger, tb, pl, bs, coa, clients, users: usersTab }[tab])();
+        if (tab === 'vouchers' && canPost()) bindVoucherForm();
+      }
+      $('#clientSel').onchange = e => { if (!e.target.value) return; S.activeId = e.target.value; rememberActive(); editing = null; dirty = false; render(); };
 
-/* ---------- Dashboard ---------- */
-function dash(){const [f,t]=fyRange(),d=need(`${BP()}/reports/dashboard?from=${f}&to=${t}`);if(!d)return loadingCard();if(d.__err)return errCard(d.__err);
-  return `<div class="card"><h2>${esc(C().name)} <span class="muted small">· financial year ${f} to ${t}</span></h2>
+      /* ---------- Dashboard ---------- */
+      function dash() {
+        const [f, t] = fyRange(), d = need(`${BP()}/reports/dashboard?from=${f}&to=${t}`); if (!d) return loadingCard(); if (d.__err) return errCard(d.__err);
+        return `<div class="card"><h2>${esc(C().name)} <span class="muted small">· financial year ${f} to ${t}</span></h2>
   <div class="kpis"><div class="kpi hero"><span>Net profit this year</span><b>${fmtAcc(d.netProfit)}</b></div>
   <div class="kpi"><span>Income this year</span><b>${fmtAcc(d.income)}</b></div><div class="kpi"><span>Expenses this year</span><b>${fmtAcc(d.expenses)}</b></div>
   <div class="kpi"><span>Cash &amp; bank</span><b>${fmtAcc(d.cash)}</b></div>
   <div class="kpi"><span>Receivables</span><b>${fmtAcc(d.receivables)}</b></div><div class="kpi"><span>Payables</span><b>${fmtAcc(d.payables)}</b></div></div>
-  <p class="${Math.abs(d.difference)<0.01?'ok':'bad'}">${Math.abs(d.difference)<0.01?'✓ Books are in balance':'Books out of balance by '+fmt(d.difference)}</p></div>
-  <div class="card"><h2>Recent vouchers</h2>${d.recent.length?voucherTable(d.recent,false):`<p class="muted">No vouchers yet.${canPost()?' Open <b>Vouchers</b> to post the first entry, starting with opening balances as a JV.':''}</p>`}</div>`;}
+  <p class="${Math.abs(d.difference) < 0.01 ? 'ok' : 'bad'}">${Math.abs(d.difference) < 0.01 ? '✓ Books are in balance' : 'Books out of balance by ' + fmt(d.difference)}</p></div>
+  <div class="card"><h2>Recent vouchers</h2>${d.recent.length ? voucherTable(d.recent, false) : `<p class="muted">No vouchers yet.${canPost() ? ' Open <b>Vouchers</b> to post the first entry, starting with opening balances as a JV.' : ''}</p>`}</div>`;
+      }
 
-/* ---------- Vouchers ---------- */
-let vList=[];
-function voucherTable(list,withButtons=true){const w=withButtons&&canPost();return `<div class="scroll"><table><tr><th>Date</th><th>Voucher</th><th>Narration</th><th class="n">Amount</th>${w?'<th></th>':''}</tr>
- ${list.map(v=>`<tr><td style="white-space:nowrap">${esc(v.date)}</td><td><span class="pill">${esc(v.type)}-${esc(v.no)}</span></td>
- <td>${esc(v.narration)}<div class="muted small">${v.lines.map(l=>esc(accName(l.acc))).join(' · ')}</div>${v.byName?`<div class="muted small">Posted by ${esc(v.byName)}</div>`:''}</td><td class="n">${fmt(v.lines.reduce((s,l)=>s+(+l.dr||0),0))}</td>
- ${w?`<td style="white-space:nowrap"><button class="btn sec sm" onclick="editV('${jsq(v.id)}')">Edit</button> <button class="btn del sm" onclick="delV('${jsq(v.id)}')">Delete</button></td>`:''}</tr>`).join('')}</table></div>`;}
-let vFilter={from:'',to:'',q:''};
-function vouchers(){const d=need(`${BP()}/vouchers?from=${enc(vFilter.from)}&to=${enc(vFilter.to)}&q=${enc(vFilter.q)}&limit=300`);
-  if(d&&!d.__err)vList=d.vouchers;
-  const reg=`<div class="card"><h2>Voucher register</h2><div class="row" style="margin-bottom:10px">
+      /* ---------- Vouchers ---------- */
+      let vList = [];
+      function voucherTable(list, withButtons = true) {
+        const w = withButtons && canPost(); return `<div class="scroll"><table><tr><th>Date</th><th>Voucher</th><th>Narration</th><th class="n">Amount</th>${w ? '<th></th>' : ''}</tr>
+ ${list.map(v => `<tr><td style="white-space:nowrap">${esc(v.date)}</td><td><span class="pill">${esc(v.type)}-${esc(v.no)}</span></td>
+ <td>${esc(v.narration)}<div class="muted small">${v.lines.map(l => esc(accName(l.acc))).join(' · ')}</div>${v.byName ? `<div class="muted small">Posted by ${esc(v.byName)}</div>` : ''}</td><td class="n">${fmt(v.lines.reduce((s, l) => s + (+l.dr || 0), 0))}</td>
+${w?`<td style="white-space:nowrap">
+<button class="btn sec sm" onclick="printVoucher('${jsq(v.id)}')">Print</button>
+<button class="btn sec sm" onclick="editV('${jsq(v.id)}')">Edit</button>
+<button class="btn del sm" onclick="delV('${jsq(v.id)}')">Delete</button>
+</td>`:''}
+ </tr>`).join('')}</table></div>`;
+      }
+      let vFilter = { from: '', to: '', q: '' };
+
+function printVoucher(id) {
+  const v = vList.find(x => x.id === id);
+
+  if (!v) {
+    toast('Voucher not found.', true);
+    return;
+  }
+
+  const c = C();
+  const totalDr = v.lines.reduce((s, l) => s + (+l.dr || 0), 0);
+  const totalCr = v.lines.reduce((s, l) => s + (+l.cr || 0), 0);
+
+  const rows = v.lines.map(l => `
+    <tr>
+      <td>${esc(l.acc)}</td>
+      <td>${esc(accName(l.acc))}</td>
+      <td>${esc(l.memo || '')}</td>
+      <td class="num">${l.dr ? fmt(l.dr) : '-'}</td>
+      <td class="num">${l.cr ? fmt(l.cr) : '-'}</td>
+    </tr>
+  `).join('');
+
+  const html = `
+  <!DOCTYPE html>
+  <html>
+  <head>
+    <meta charset="UTF-8">
+    <title>${esc(v.type)}-${esc(v.no)}</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        color: #222;
+        margin: 40px;
+      }
+
+      h2, h3 { text-align: center; }
+
+      .details {
+        margin: 30px 0;
+        line-height: 2;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+
+      th, td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: left;
+      }
+
+      th { background: #eee; }
+
+      .num {
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .total { font-weight: bold; }
+
+      .signatures {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 100px;
+      }
+
+      .signatures div {
+        border-top: 1px solid #222;
+        width: 180px;
+        text-align: center;
+        padding-top: 8px;
+      }
+
+      @media print {
+        body { margin: 20px; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <h2>${esc(c.name)}</h2>
+    ${c.ntn ? `<h3>NTN: ${esc(c.ntn)}</h3>` : ''}
+    ${c.address ? `<p style="text-align:center">${esc(c.address)}</p>` : ''}
+
+    <hr>
+
+    <h3>${esc(VTYPES[v.type] || 'Voucher')}</h3>
+
+    <div class="details">
+      <b>Voucher No:</b> ${esc(v.type)}-${esc(v.no)}<br>
+      <b>Date:</b> ${esc(v.date)}<br>
+      <b>Narration:</b> ${esc(v.narration)}<br>
+      <b>Posted By:</b> ${esc(v.byName || me.name)}
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Account</th>
+          <th>Memo</th>
+          <th class="num">Debit</th>
+          <th class="num">Credit</th>
+        </tr>
+      </thead>
+
+      <tbody>${rows}</tbody>
+
+      <tfoot>
+        <tr class="total">
+          <td colspan="3">Total</td>
+          <td class="num">${fmt(totalDr)}</td>
+          <td class="num">${fmt(totalCr)}</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="signatures">
+      <div>Prepared By</div>
+      <div>Checked By</div>
+      <div>Approved By</div>
+    </div>
+
+    <script>
+      window.onload = function() {
+        window.print();
+      };
+    <\/script>
+
+  </body>
+  </html>`;
+
+  const win = window.open('', '_blank');
+
+  if (!win) {
+    toast('Please allow popups to print vouchers.', true);
+    return;
+  }
+
+  win.document.open();
+  win.document.write(html);
+  win.document.close();
+}
+
+      function vouchers() {
+        const d = need(`${BP()}/vouchers?from=${enc(vFilter.from)}&to=${enc(vFilter.to)}&q=${enc(vFilter.q)}&limit=300`);
+        if (d && !d.__err) vList = d.vouchers;
+        const reg = `<div class="card"><h2>Voucher register</h2><div class="row" style="margin-bottom:10px">
   <div><label for="fFrom">From</label><input type="date" id="fFrom" value="${esc(vFilter.from)}" onchange="vFilter.from=this.value;render()"></div>
   <div><label for="fTo">To</label><input type="date" id="fTo" value="${esc(vFilter.to)}" onchange="vFilter.to=this.value;render()"></div>
   <div><label for="fQ">Search</label><input id="fQ" value="${esc(vFilter.q)}" onchange="vFilter.q=this.value;render()" placeholder="narration or number"></div>
   <button class="btn sec" onclick="exportVouchers()">Export day book CSV</button></div>
-  ${!d?'<p class="muted">Loading…</p>':d.__err?`<p class="bad">${esc(d.__err)}</p>`:d.vouchers.length?(d.total>d.shown?`<p class="muted small">Showing the latest ${d.shown} of ${d.total} vouchers. Use the dates or search to find older ones.</p>`:'')+voucherTable(d.vouchers):'<p class="muted">No vouchers found.</p>'}</div>`;
-  if(!canPost())return reg;
-  const v=editing?vList.find(x=>x.id===editing):null,src=draft&&draft.editing===editing?draft:null;
-  const lines=src?src.lines:v?v.lines:[{acc:'',memo:'',dr:'',cr:''},{acc:'',memo:'',dr:'',cr:''}];
-  const vt=src?src.type:v?v.type:'JV';
-  return `<div class="card"><h2>${v?'Edit voucher '+esc(v.type)+'-'+esc(v.no):'New voucher'}</h2>
-  <div class="row"><div><label for="vType">Type</label><select id="vType" ${v?'disabled':''}>${Object.entries(VTYPES).map(([k,l])=>`<option value="${k}"${vt===k?' selected':''}>${k} – ${l}</option>`).join('')}</select></div>
-  <div><label for="vDate">Date</label><input type="date" id="vDate" value="${esc(src?src.date:v?v.date:today())}"></div>
-  <div style="flex:1;min-width:220px"><label for="vNarr">Narration</label><input id="vNarr" value="${esc(src?src.narration:v?v.narration:'')}" placeholder="e.g. Paid office rent for December"></div></div>
+  ${!d ? '<p class="muted">Loading…</p>' : d.__err ? `<p class="bad">${esc(d.__err)}</p>` : d.vouchers.length ? (d.total > d.shown ? `<p class="muted small">Showing the latest ${d.shown} of ${d.total} vouchers. Use the dates or search to find older ones.</p>` : '') + voucherTable(d.vouchers) : '<p class="muted">No vouchers found.</p>'}</div>`;
+        if (!canPost()) return reg;
+        const v = editing ? vList.find(x => x.id === editing) : null, src = draft && draft.editing === editing ? draft : null;
+        const lines = src ? src.lines : v ? v.lines : [{ acc: '', memo: '', dr: '', cr: '' }, { acc: '', memo: '', dr: '', cr: '' }];
+        const vt = src ? src.type : v ? v.type : 'JV';
+        return `<div class="card"><h2>${v ? 'Edit voucher ' + esc(v.type) + '-' + esc(v.no) : 'New voucher'}</h2>
+  <div class="row"><div><label for="vType">Type</label><select id="vType" ${v ? 'disabled' : ''}>${Object.entries(VTYPES).map(([k, l]) => `<option value="${k}"${vt === k ? ' selected' : ''}>${k} – ${l}</option>`).join('')}</select></div>
+  <div><label for="vDate">Date</label><input type="date" id="vDate" value="${esc(src ? src.date : v ? v.date : today())}"></div>
+  <div style="flex:1;min-width:220px"><label for="vNarr">Narration</label><input id="vNarr" value="${esc(src ? src.narration : v ? v.narration : '')}" placeholder="e.g. Paid office rent for December"></div></div>
   <div class="scroll" style="margin-top:12px"><table class="lines"><thead><tr><th style="min-width:220px">Account</th><th style="min-width:140px">Line memo</th><th class="n" style="min-width:120px">Debit</th><th class="n" style="min-width:120px">Credit</th><th></th></tr></thead>
   <tbody id="vLines">${lines.map(lineRow).join('')}</tbody>
   <tfoot><tr><td colspan="2"><button class="btn sec sm" id="addLine">+ Add line</button></td><td class="n" id="tDr"></td><td class="n" id="tCr"></td><td></td></tr></tfoot></table></div>
-  <p id="vMsg"></p><div class="row"><button class="btn" id="saveV">${v?'Update voucher':'Post voucher'}</button><button class="btn sec" id="cancelV">${v?'Cancel':'Clear'}</button></div>
-  ${v?'':'<p class="muted small">The server gives the voucher its number when you post it.</p>'}</div>`+reg;}
-let draft=null;
-const lineRow=l=>`<tr><td><select class="lAcc" aria-label="Account"><option value="">Select account</option>${accOptions(l.acc)}</select></td>
- <td><input class="lMemo" aria-label="Memo" value="${esc(l.memo||'')}"></td><td><input type="number" inputmode="decimal" step="0.01" min="0" class="lDr" aria-label="Debit" value="${esc(l.dr||'')}"></td>
- <td><input type="number" inputmode="decimal" step="0.01" min="0" class="lCr" aria-label="Credit" value="${esc(l.cr||'')}"></td><td><button class="btn del sm rmLine" aria-label="Remove line">✕</button></td></tr>`;
-const readLines=()=>[...document.querySelectorAll('#vLines tr')].map(tr=>({acc:tr.querySelector('.lAcc').value,memo:tr.querySelector('.lMemo').value.trim(),
-  dr:r2(tr.querySelector('.lDr').value),cr:r2(tr.querySelector('.lCr').value)}));
-function updTotals(){const ls=readLines(),d=ls.reduce((s,l)=>s+l.dr,0),c=ls.reduce((s,l)=>s+l.cr,0);
-  $('#tDr').textContent=fmt(d);$('#tCr').textContent=fmt(c);
-  $('#vMsg').innerHTML=Math.abs(d-c)<0.005?(d>0?'<span class="ok">✓ Balanced</span>':''):`<span class="bad">Difference: ${fmt(d-c)}</span>`;}
-function bindVoucherForm(){const tb=$('#vLines');if(!tb)return;const card=tb.closest('.card');
-  const keep=()=>{draft={editing,type:$('#vType').value,date:$('#vDate').value,narration:$('#vNarr').value,lines:readLines()};};
-  card.addEventListener('input',e=>{dirty=true;const tr=e.target.closest('#vLines tr');
-    if(tr&&e.target.classList.contains('lDr')&&e.target.value)tr.querySelector('.lCr').value='';
-    if(tr&&e.target.classList.contains('lCr')&&e.target.value)tr.querySelector('.lDr').value='';updTotals();keep();});
-  card.addEventListener('change',()=>{dirty=true;keep();});
-  tb.addEventListener('click',e=>{if(e.target.classList.contains('rmLine')){if(tb.children.length>2)e.target.closest('tr').remove();dirty=true;updTotals();keep();}});
-  $('#addLine').onclick=()=>{const ls=readLines(),d=ls.reduce((s,l)=>s+l.dr,0)-ls.reduce((s,l)=>s+l.cr,0);
-    tb.insertAdjacentHTML('beforeend',lineRow({acc:'',memo:'',dr:d<0?r2(-d):'',cr:d>0?r2(d):''}));dirty=true;updTotals();keep();};
-  $('#saveV').onclick=saveVoucher;if($('#cancelV'))$('#cancelV').onclick=()=>{dirty=false;draft=null;editing=null;render();};updTotals();}
-async function saveVoucher(){if(!canPost())return;const lines=readLines().filter(l=>l.acc||l.dr||l.cr),date=$('#vDate').value,narration=$('#vNarr').value.trim();
-  const err=m=>{$('#vMsg').innerHTML=`<span class="bad">${esc(m)}</span>`;};
-  if(!date)return err('Enter a date.');if(lines.length<2)return err('A voucher needs at least two lines.');
-  if(lines.some(l=>!l.acc))return err('Select an account on every line.');
-  if(lines.some(l=>l.dr<0||l.cr<0||(l.dr&&l.cr)||(!l.dr&&!l.cr)))return err('Each line needs either a debit or a credit amount, not both.');
-  const d=lines.reduce((s,l)=>s+l.dr,0),c=lines.reduce((s,l)=>s+l.cr,0);if(Math.abs(d-c)>=0.005)return err('Debits and credits must be equal.');
-  const btn=$('#saveV');btn.disabled=true;
-  try{const body={type:$('#vType').value,date,narration,lines};
-    const v=editing?await api('PUT',`${BP()}/vouchers/${enc(editing)}`,body):await api('POST',`${BP()}/vouchers`,body);
-    toast(`Voucher ${v.type}-${v.no} ${editing?'updated':'posted'}`);dirty=false;draft=null;editing=null;invalidate();render();}
-  catch(e){err(e.message);btn.disabled=false;}}
-function editV(id){if(!canPost())return;if(dirty)return toast('Post or cancel the voucher you are entering first.',true);editing=id;draft=null;tab='vouchers';render();window.scrollTo(0,0);}
-async function delV(id){if(!canPost())return;const v=vList.find(x=>x.id===id);if(!v||!await ask(`Delete voucher ${esc(v.type)}-${esc(v.no)}? This cannot be undone.`,'Delete',true))return;
-  if(await act(()=>api('DELETE',`${BP()}/vouchers/${enc(id)}`),'Voucher deleted'))render();}
-async function exportVouchers(){try{const list=await api('GET',`${BP()}/reports/day-book`);const rows=[['Date','Voucher','Narration','Account Code','Account','Location','Memo','Debit','Credit']];
-  list.forEach(v=>v.lines.forEach(l=>rows.push([v.date,v.type+'-'+v.no,v.narration,l.acc,accName(l.acc),accLoc(l.acc),l.memo,l.dr||'',l.cr||''])));
-  offerFile(C().name+' - Day Book.csv',csvText(rows));}catch(e){toast(e.message,true);}}
+  <p id="vMsg"></p><div class="row"><button class="btn" id="saveV">${v ? 'Update voucher' : 'Post voucher'}</button><button class="btn sec" id="cancelV">${v ? 'Cancel' : 'Clear'}</button></div>
+  ${v ? '' : '<p class="muted small">The server gives the voucher its number when you post it.</p>'}</div>` + reg;
+      }
+      let draft = null;
+      const lineRow = l => `<tr><td><select class="lAcc" aria-label="Account"><option value="">Select account</option>${accOptions(l.acc)}</select></td>
+ <td><input class="lMemo" aria-label="Memo" value="${esc(l.memo || '')}"></td><td><input type="number" inputmode="decimal" step="0.01" min="0" class="lDr" aria-label="Debit" value="${esc(l.dr || '')}"></td>
+ <td><input type="number" inputmode="decimal" step="0.01" min="0" class="lCr" aria-label="Credit" value="${esc(l.cr || '')}"></td><td><button class="btn del sm rmLine" aria-label="Remove line">✕</button></td></tr>`;
+      const readLines = () => [...document.querySelectorAll('#vLines tr')].map(tr => ({
+        acc: tr.querySelector('.lAcc').value, memo: tr.querySelector('.lMemo').value.trim(),
+        dr: r2(tr.querySelector('.lDr').value), cr: r2(tr.querySelector('.lCr').value)
+      }));
+      function updTotals() {
+        const ls = readLines(), d = ls.reduce((s, l) => s + l.dr, 0), c = ls.reduce((s, l) => s + l.cr, 0);
+        $('#tDr').textContent = fmt(d); $('#tCr').textContent = fmt(c);
+        $('#vMsg').innerHTML = Math.abs(d - c) < 0.005 ? (d > 0 ? '<span class="ok">✓ Balanced</span>' : '') : `<span class="bad">Difference: ${fmt(d - c)}</span>`;
+      }
+      function bindVoucherForm() {
+        const tb = $('#vLines'); if (!tb) return; const card = tb.closest('.card');
+        const keep = () => { draft = { editing, type: $('#vType').value, date: $('#vDate').value, narration: $('#vNarr').value, lines: readLines() }; };
+        card.addEventListener('input', e => {
+          dirty = true; const tr = e.target.closest('#vLines tr');
+          if (tr && e.target.classList.contains('lDr') && e.target.value) tr.querySelector('.lCr').value = '';
+          if (tr && e.target.classList.contains('lCr') && e.target.value) tr.querySelector('.lDr').value = ''; updTotals(); keep();
+        });
+        card.addEventListener('change', () => { dirty = true; keep(); });
+        tb.addEventListener('click', e => { if (e.target.classList.contains('rmLine')) { if (tb.children.length > 2) e.target.closest('tr').remove(); dirty = true; updTotals(); keep(); } });
+        $('#addLine').onclick = () => {
+          const ls = readLines(), d = ls.reduce((s, l) => s + l.dr, 0) - ls.reduce((s, l) => s + l.cr, 0);
+          tb.insertAdjacentHTML('beforeend', lineRow({ acc: '', memo: '', dr: d < 0 ? r2(-d) : '', cr: d > 0 ? r2(d) : '' })); dirty = true; updTotals(); keep();
+        };
+        $('#saveV').onclick = saveVoucher; if ($('#cancelV')) $('#cancelV').onclick = () => { dirty = false; draft = null; editing = null; render(); }; updTotals();
+      }
+      async function saveVoucher() {
+        if (!canPost()) return; const lines = readLines().filter(l => l.acc || l.dr || l.cr), date = $('#vDate').value, narration = $('#vNarr').value.trim();
+        const err = m => { $('#vMsg').innerHTML = `<span class="bad">${esc(m)}</span>`; };
+        if (!date) return err('Enter a date.'); if (lines.length < 2) return err('A voucher needs at least two lines.');
+        if (lines.some(l => !l.acc)) return err('Select an account on every line.');
+        if (lines.some(l => l.dr < 0 || l.cr < 0 || (l.dr && l.cr) || (!l.dr && !l.cr))) return err('Each line needs either a debit or a credit amount, not both.');
+        const d = lines.reduce((s, l) => s + l.dr, 0), c = lines.reduce((s, l) => s + l.cr, 0); if (Math.abs(d - c) >= 0.005) return err('Debits and credits must be equal.');
+        const btn = $('#saveV'); btn.disabled = true;
+        try {
+          const body = { type: $('#vType').value, date, narration, lines };
+          const v = editing ? await api('PUT', `${BP()}/vouchers/${enc(editing)}`, body) : await api('POST', `${BP()}/vouchers`, body);
+          toast(`Voucher ${v.type}-${v.no} ${editing ? 'updated' : 'posted'}`); dirty = false; draft = null; editing = null; invalidate(); render();
+        }
+        catch (e) { err(e.message); btn.disabled = false; }
+      }
+      function editV(id) { if (!canPost()) return; if (dirty) return toast('Post or cancel the voucher you are entering first.', true); editing = id; draft = null; tab = 'vouchers'; render(); window.scrollTo(0, 0); }
+      async function delV(id) {
+        if (!canPost()) return; const v = vList.find(x => x.id === id); if (!v || !await ask(`Delete voucher ${esc(v.type)}-${esc(v.no)}? This cannot be undone.`, 'Delete', true)) return;
+        if (await act(() => api('DELETE', `${BP()}/vouchers/${enc(id)}`), 'Voucher deleted')) render();
+      }
+      async function exportVouchers() {
+        try {
+          const list = await api('GET', `${BP()}/reports/day-book`); const rows = [['Date', 'Voucher', 'Narration', 'Account Code', 'Account', 'Location', 'Memo', 'Debit', 'Credit']];
+          list.forEach(v => v.lines.forEach(l => rows.push([v.date, v.type + '-' + v.no, v.narration, l.acc, accName(l.acc), accLoc(l.acc), l.memo, l.dr || '', l.cr || ''])));
+          offerFile(C().name + ' - Day Book.csv', csvText(rows));
+        } catch (e) { toast(e.message, true); }
+      }
 
-/* ---------- Ledger ---------- */
-let lg={acc:'',from:'',to:'',cid:''},lastLedger=null;
-function ledger(){const [f,t]=fyRange();if(lg.cid!==S.activeId){Object.assign(lg,{acc:'',from:f,to:t,cid:S.activeId});}
-  if(!C().accounts.some(a=>a.code===lg.acc))lg.acc=(sortedAccounts()[0]||{}).code||'';
-  const head=`<div class="card"><div class="row"><div style="min-width:240px;flex:1"><label for="lgAcc">Account</label><select id="lgAcc" onchange="lg.acc=this.value;render()">${accOptions(lg.acc)}</select></div>
+      /* ---------- Ledger ---------- */
+      let lg = { acc: '', from: '', to: '', cid: '' }, lastLedger = null;
+      function ledger() {
+        const [f, t] = fyRange(); if (lg.cid !== S.activeId) { Object.assign(lg, { acc: '', from: f, to: t, cid: S.activeId }); }
+        if (!C().accounts.some(a => a.code === lg.acc)) lg.acc = (sortedAccounts()[0] || {}).code || '';
+        const head = `<div class="card"><div class="row"><div style="min-width:240px;flex:1"><label for="lgAcc">Account</label><select id="lgAcc" onchange="lg.acc=this.value;render()">${accOptions(lg.acc)}</select></div>
   <div><label for="lgF">From</label><input type="date" id="lgF" value="${esc(lg.from)}" onchange="lg.from=this.value;render()"></div>
   <div><label for="lgT">To</label><input type="date" id="lgT" value="${esc(lg.to)}" onchange="lg.to=this.value;render()"></div>
-  ${tools('exportLedger','Ledger '+lg.acc)}</div></div>`;
-  if(!lg.acc)return head+'<div class="card"><p class="muted">Add an account first.</p></div>';
-  const d=need(`${BP()}/reports/ledger?account=${enc(lg.acc)}&from=${enc(lg.from)}&to=${enc(lg.to)}`);if(!d)return head+loadingCard();if(d.__err)return head+errCard(d.__err);
-  lastLedger=d;const loc=d.account.location;
-  return head+`<div class="card report">${reportHead('Ledger: '+d.account.code+' – '+d.account.name,(loc?'Location: '+loc+' · ':'')+'From '+d.from+' to '+d.to,false)}
+  ${tools('exportLedger', 'Ledger ' + lg.acc)}</div></div>`;
+        if (!lg.acc) return head + '<div class="card"><p class="muted">Add an account first.</p></div>';
+        const d = need(`${BP()}/reports/ledger?account=${enc(lg.acc)}&from=${enc(lg.from)}&to=${enc(lg.to)}`); if (!d) return head + loadingCard(); if (d.__err) return head + errCard(d.__err);
+        lastLedger = d; const loc = d.account.location;
+        return head + `<div class="card report">${reportHead('Ledger: ' + d.account.code + ' – ' + d.account.name, (loc ? 'Location: ' + loc + ' · ' : '') + 'From ' + d.from + ' to ' + d.to, false)}
   <div class="scroll"><table><tr><th>Date</th><th>Voucher</th><th>Particulars</th><th class="n">Debit</th><th class="n">Credit</th><th class="n">Balance</th></tr>
   <tr class="sub"><td colspan="5">Opening balance</td><td class="n">${fmtDC(d.opening)}</td></tr>
-  ${d.rows.map(r=>`<tr><td style="white-space:nowrap">${esc(r.date)}</td><td><span class="pill">${esc(r.type)}-${esc(r.no)}</span></td><td>${esc(r.particulars)}<div class="muted small">${esc(r.other)}</div></td>
-  <td class="n">${r.dr?fmt(r.dr):''}</td><td class="n">${r.cr?fmt(r.cr):''}</td><td class="n">${fmtDC(r.balance)}</td></tr>`).join('')}
-  <tr class="tot"><td colspan="3">Totals and closing balance</td><td class="n">${fmt(d.totalDr)}</td><td class="n">${fmt(d.totalCr)}</td><td class="n">${fmtDC(d.closing)}</td></tr></table></div></div>`;}
-function exportLedger(){const L=lastLedger;if(!L||L.__err)return;const rows=[['Account',L.account.code+' – '+L.account.name],['Location',L.account.location],[],['Date','Voucher','Particulars','Contra accounts','Debit','Credit','Balance']];
-  rows.push(['','','Opening balance','','','',fmtDC(L.opening)]);L.rows.forEach(r=>rows.push([r.date,r.type+'-'+r.no,r.particulars,r.other,r.dr||'',r.cr||'',fmtDC(r.balance)]));
-  rows.push(['','','Totals','',r2(L.totalDr),r2(L.totalCr),fmtDC(L.closing)]);offerFile(`${C().name} - Ledger ${L.account.code}.csv`,csvText(rows));}
+  ${d.rows.map(r => `<tr><td style="white-space:nowrap">${esc(r.date)}</td><td><span class="pill">${esc(r.type)}-${esc(r.no)}</span></td><td>${esc(r.particulars)}<div class="muted small">${esc(r.other)}</div></td>
+  <td class="n">${r.dr ? fmt(r.dr) : ''}</td><td class="n">${r.cr ? fmt(r.cr) : ''}</td><td class="n">${fmtDC(r.balance)}</td></tr>`).join('')}
+  <tr class="tot"><td colspan="3">Totals and closing balance</td><td class="n">${fmt(d.totalDr)}</td><td class="n">${fmt(d.totalCr)}</td><td class="n">${fmtDC(d.closing)}</td></tr></table></div></div>`;
+      }
+      function exportLedger() {
+        const L = lastLedger; if (!L || L.__err) return; const rows = [['Account', L.account.code + ' – ' + L.account.name], ['Location', L.account.location], [], ['Date', 'Voucher', 'Particulars', 'Contra accounts', 'Debit', 'Credit', 'Balance']];
+        rows.push(['', '', 'Opening balance', '', '', '', fmtDC(L.opening)]); L.rows.forEach(r => rows.push([r.date, r.type + '-' + r.no, r.particulars, r.other, r.dr || '', r.cr || '', fmtDC(r.balance)]));
+        rows.push(['', '', 'Totals', '', r2(L.totalDr), r2(L.totalCr), fmtDC(L.closing)]); offerFile(`${C().name} - Ledger ${L.account.code}.csv`, csvText(rows));
+      }
 
-/* ---------- Trial balance ---------- */
-let tbDate='',lastTB=null;
-function tb(){if(!tbDate)tbDate=fyRange()[1];const hasLoc=(C().locations||[]).length>0;
-  const head=`<div class="card"><div class="row"><div><label for="tbD">As at</label><input type="date" id="tbD" value="${esc(tbDate)}" onchange="tbDate=this.value;render()"></div>
-  ${locFilter()}${tools('exportTB','Trial Balance '+tbDate+fileTag())}</div></div>`;
-  const d=need(`${BP()}/reports/trial-balance?asAt=${enc(tbDate)}${locQ()}`);if(!d)return head+loadingCard();if(d.__err)return head+errCard(d.__err);lastTB=d;
-  return head+`<div class="card report">${reportHead('Trial Balance','As at '+d.asAt)}${locNote()}<div class="scroll"><table><tr><th>Code</th><th>Account</th>${hasLoc?'<th>Location</th>':''}<th class="n">Debit</th><th class="n">Credit</th></tr>
-  ${d.groups.map(g=>`<tr class="grp"><td colspan="${hasLoc?5:4}">${esc(g.type)}</td></tr>`+g.rows.map(r=>`<tr><td>${esc(r.code)}</td><td>${esc(r.name)}</td>${hasLoc?`<td>${esc(r.location)}</td>`:''}<td class="n">${r.debit?fmt(r.debit):''}</td><td class="n">${r.credit?fmt(r.credit):''}</td></tr>`).join('')).join('')}
-  <tr class="tot"><td colspan="${hasLoc?3:2}">Total ${Math.abs(d.difference)<0.01?'<span class="ok">✓ agreed</span>':'<span class="bad">difference '+fmt(d.difference)+'</span>'}</td><td class="n">${fmt(d.totalDr)}</td><td class="n">${fmt(d.totalCr)}</td></tr></table></div></div>`;}
-function exportTB(){const d=lastTB;if(!d||d.__err)return;const rows=[['Code','Account','Type','Location','Debit','Credit']];d.groups.forEach(g=>g.rows.forEach(r=>rows.push([r.code,r.name,r.type,r.location||'',r.debit||'',r.credit||''])));
-  rows.push(['','Total','','',d.totalDr,d.totalCr]);offerFile(`${C().name} - Trial Balance ${d.asAt}${fileTag()}.csv`,csvText(rows));}
+      /* ---------- Trial balance ---------- */
+      let tbDate = '', lastTB = null;
+      function tb() {
+        if (!tbDate) tbDate = fyRange()[1]; const hasLoc = (C().locations || []).length > 0;
+        const head = `<div class="card"><div class="row"><div><label for="tbD">As at</label><input type="date" id="tbD" value="${esc(tbDate)}" onchange="tbDate=this.value;render()"></div>
+  ${locFilter()}${tools('exportTB', 'Trial Balance ' + tbDate + fileTag())}</div></div>`;
+        const d = need(`${BP()}/reports/trial-balance?asAt=${enc(tbDate)}${locQ()}`); if (!d) return head + loadingCard(); if (d.__err) return head + errCard(d.__err); lastTB = d;
+        return head + `<div class="card report">${reportHead('Trial Balance', 'As at ' + d.asAt)}${locNote()}<div class="scroll"><table><tr><th>Code</th><th>Account</th>${hasLoc ? '<th>Location</th>' : ''}<th class="n">Debit</th><th class="n">Credit</th></tr>
+  ${d.groups.map(g => `<tr class="grp"><td colspan="${hasLoc ? 5 : 4}">${esc(g.type)}</td></tr>` + g.rows.map(r => `<tr><td>${esc(r.code)}</td><td>${esc(r.name)}</td>${hasLoc ? `<td>${esc(r.location)}</td>` : ''}<td class="n">${r.debit ? fmt(r.debit) : ''}</td><td class="n">${r.credit ? fmt(r.credit) : ''}</td></tr>`).join('')).join('')}
+  <tr class="tot"><td colspan="${hasLoc ? 3 : 2}">Total ${Math.abs(d.difference) < 0.01 ? '<span class="ok">✓ agreed</span>' : '<span class="bad">difference ' + fmt(d.difference) + '</span>'}</td><td class="n">${fmt(d.totalDr)}</td><td class="n">${fmt(d.totalCr)}</td></tr></table></div></div>`;
+      }
+      function exportTB() {
+        const d = lastTB; if (!d || d.__err) return; const rows = [['Code', 'Account', 'Type', 'Location', 'Debit', 'Credit']]; d.groups.forEach(g => g.rows.forEach(r => rows.push([r.code, r.name, r.type, r.location || '', r.debit || '', r.credit || ''])));
+        rows.push(['', 'Total', '', '', d.totalDr, d.totalCr]); offerFile(`${C().name} - Trial Balance ${d.asAt}${fileTag()}.csv`, csvText(rows));
+      }
 
-/* ---------- Profit & loss ---------- */
-let plR={from:'',to:'',cid:''},lastPL=null;
-function pl(){if(plR.cid!==S.activeId){const [f,t]=fyRange();Object.assign(plR,{from:f,to:t,cid:S.activeId});}
-  const head=`<div class="card"><div class="row"><div><label for="plF">From</label><input type="date" id="plF" value="${esc(plR.from)}" onchange="plR.from=this.value;render()"></div>
-  <div><label for="plT">To</label><input type="date" id="plT" value="${esc(plR.to)}" onchange="plR.to=this.value;render()"></div>${locFilter()}${tools('exportPL','Profit and Loss'+fileTag())}</div></div>`;
-  const d=need(`${BP()}/reports/profit-loss?from=${enc(plR.from)}&to=${enc(plR.to)}${locQ()}`);if(!d)return head+loadingCard();if(d.__err)return head+errCard(d.__err);lastPL=d;
-  const sec=(title,list,tot)=>`<tr class="grp"><td colspan="2">${title}</td></tr>${list.map(x=>`<tr><td>${esc(x.name)}${x.location&&!locSel?` <span class="muted small">· ${esc(x.location)}</span>`:''}</td><td class="n">${fmtAcc(x.amount)}</td></tr>`).join('')||'<tr><td class="muted" colspan="2">None</td></tr>'}<tr class="sub"><td>Total ${title.toLowerCase()}</td><td class="n">${fmtAcc(tot)}</td></tr>`;
-  return head+`<div class="card report">${reportHead('Profit & Loss Account','For the period '+d.from+' to '+d.to)}<div class="scroll"><table><tr><th>Particulars</th><th class="n">Rupees</th></tr>
-  ${sec('Income',d.income,d.totalIncome)}${sec('Expenses',d.expenses,d.totalExpenses)}<tr class="tot"><td>Net ${d.net>=0?'profit':'loss'}</td><td class="n ${d.net>=0?'ok':'bad'}">${fmtAcc(d.net)}</td></tr></table></div></div>`;}
-function exportPL(){const d=lastPL;if(!d||d.__err)return;const rows=[['Section','Account','Location','Amount']];d.income.forEach(x=>rows.push(['Income',x.name,x.location,x.amount]));rows.push(['Income','Total income','',d.totalIncome]);
-  d.expenses.forEach(x=>rows.push(['Expenses',x.name,x.location,x.amount]));rows.push(['Expenses','Total expenses','',d.totalExpenses]);rows.push(['','Net profit / (loss)','',d.net]);
-  offerFile(`${C().name} - Profit and Loss${fileTag()}.csv`,csvText(rows));}
+      /* ---------- Profit & loss ---------- */
+      let plR = { from: '', to: '', cid: '' }, lastPL = null;
+      function pl() {
+        if (plR.cid !== S.activeId) { const [f, t] = fyRange(); Object.assign(plR, { from: f, to: t, cid: S.activeId }); }
+        const head = `<div class="card"><div class="row"><div><label for="plF">From</label><input type="date" id="plF" value="${esc(plR.from)}" onchange="plR.from=this.value;render()"></div>
+  <div><label for="plT">To</label><input type="date" id="plT" value="${esc(plR.to)}" onchange="plR.to=this.value;render()"></div>${locFilter()}${tools('exportPL', 'Profit and Loss' + fileTag())}</div></div>`;
+        const d = need(`${BP()}/reports/profit-loss?from=${enc(plR.from)}&to=${enc(plR.to)}${locQ()}`); if (!d) return head + loadingCard(); if (d.__err) return head + errCard(d.__err); lastPL = d;
+        const sec = (title, list, tot) => `<tr class="grp"><td colspan="2">${title}</td></tr>${list.map(x => `<tr><td>${esc(x.name)}${x.location && !locSel ? ` <span class="muted small">· ${esc(x.location)}</span>` : ''}</td><td class="n">${fmtAcc(x.amount)}</td></tr>`).join('') || '<tr><td class="muted" colspan="2">None</td></tr>'}<tr class="sub"><td>Total ${title.toLowerCase()}</td><td class="n">${fmtAcc(tot)}</td></tr>`;
+        return head + `<div class="card report">${reportHead('Profit & Loss Account', 'For the period ' + d.from + ' to ' + d.to)}<div class="scroll"><table><tr><th>Particulars</th><th class="n">Rupees</th></tr>
+  ${sec('Income', d.income, d.totalIncome)}${sec('Expenses', d.expenses, d.totalExpenses)}<tr class="tot"><td>Net ${d.net >= 0 ? 'profit' : 'loss'}</td><td class="n ${d.net >= 0 ? 'ok' : 'bad'}">${fmtAcc(d.net)}</td></tr></table></div></div>`;
+      }
+      function exportPL() {
+        const d = lastPL; if (!d || d.__err) return; const rows = [['Section', 'Account', 'Location', 'Amount']]; d.income.forEach(x => rows.push(['Income', x.name, x.location, x.amount])); rows.push(['Income', 'Total income', '', d.totalIncome]);
+        d.expenses.forEach(x => rows.push(['Expenses', x.name, x.location, x.amount])); rows.push(['Expenses', 'Total expenses', '', d.totalExpenses]); rows.push(['', 'Net profit / (loss)', '', d.net]);
+        offerFile(`${C().name} - Profit and Loss${fileTag()}.csv`, csvText(rows));
+      }
 
-/* ---------- Balance sheet ---------- */
-let bsDate='',lastBS=null;
-function bs(){if(!bsDate)bsDate=fyRange()[1];
-  const head=`<div class="card"><div class="row"><div><label for="bsD">As at</label><input type="date" id="bsD" value="${esc(bsDate)}" onchange="bsDate=this.value;render()"></div>${locFilter()}${tools('exportBS','Balance Sheet '+bsDate+fileTag())}</div></div>`;
-  const d=need(`${BP()}/reports/balance-sheet?asAt=${enc(bsDate)}${locQ()}`);if(!d)return head+loadingCard();if(d.__err)return head+errCard(d.__err);lastBS=d;
-  const sec=(title,list)=>`<tr class="grp"><td colspan="2">${title}</td></tr>${list.map(x=>`<tr><td>${esc(x.name)}${x.location&&!locSel?` <span class="muted small">· ${esc(x.location)}</span>`:''}</td><td class="n">${fmtAcc(x.amount)}</td></tr>`).join('')}`;
-  return head+`<div class="card report">${reportHead('Balance Sheet','As at '+d.asAt)}${locNote()}<div class="scroll"><table><tr><th>Particulars</th><th class="n">Rupees</th></tr>
-  ${sec('Assets',d.assets)}<tr class="tot"><td>Total assets</td><td class="n">${fmtAcc(d.totalAssets)}</td></tr>
-  ${sec('Liabilities',d.liabilities)}<tr class="sub"><td>Total liabilities</td><td class="n">${fmtAcc(d.totalLiabilities)}</td></tr>
-  ${sec('Equity',d.equity)}<tr><td>Profit / (loss) not yet transferred to capital</td><td class="n">${fmtAcc(d.profit)}</td></tr><tr class="sub"><td>Total equity</td><td class="n">${fmtAcc(d.totalEquity)}</td></tr>
-  <tr class="tot"><td>Total liabilities &amp; equity ${Math.abs(d.difference)<0.01?'<span class="ok">✓</span>':'<span class="bad">difference '+fmt(d.difference)+'</span>'}</td><td class="n">${fmtAcc(d.totalLiabilities+d.totalEquity)}</td></tr></table></div></div>`;}
-function exportBS(){const d=lastBS;if(!d||d.__err)return;const rows=[['Section','Account','Location','Amount']];d.assets.forEach(x=>rows.push(['Assets',x.name,x.location,x.amount]));rows.push(['','Total assets','',d.totalAssets]);
-  d.liabilities.forEach(x=>rows.push(['Liabilities',x.name,x.location,x.amount]));d.equity.forEach(x=>rows.push(['Equity',x.name,x.location,x.amount]));rows.push(['Equity','Profit / (loss) for period','',d.profit]);
-  rows.push(['','Total liabilities & equity','',r2(d.totalLiabilities+d.totalEquity)]);offerFile(`${C().name} - Balance Sheet ${d.asAt}${fileTag()}.csv`,csvText(rows));}
+      /* ---------- Balance sheet ---------- */
+      let bsDate = '', lastBS = null;
+      function bs() {
+        if (!bsDate) bsDate = fyRange()[1];
+        const head = `<div class="card"><div class="row"><div><label for="bsD">As at</label><input type="date" id="bsD" value="${esc(bsDate)}" onchange="bsDate=this.value;render()"></div>${locFilter()}${tools('exportBS', 'Balance Sheet ' + bsDate + fileTag())}</div></div>`;
+        const d = need(`${BP()}/reports/balance-sheet?asAt=${enc(bsDate)}${locQ()}`); if (!d) return head + loadingCard(); if (d.__err) return head + errCard(d.__err); lastBS = d;
+        const sec = (title, list) => `<tr class="grp"><td colspan="2">${title}</td></tr>${list.map(x => `<tr><td>${esc(x.name)}${x.location && !locSel ? ` <span class="muted small">· ${esc(x.location)}</span>` : ''}</td><td class="n">${fmtAcc(x.amount)}</td></tr>`).join('')}`;
+        return head + `<div class="card report">${reportHead('Balance Sheet', 'As at ' + d.asAt)}${locNote()}<div class="scroll"><table><tr><th>Particulars</th><th class="n">Rupees</th></tr>
+  ${sec('Assets', d.assets)}<tr class="tot"><td>Total assets</td><td class="n">${fmtAcc(d.totalAssets)}</td></tr>
+  ${sec('Liabilities', d.liabilities)}<tr class="sub"><td>Total liabilities</td><td class="n">${fmtAcc(d.totalLiabilities)}</td></tr>
+  ${sec('Equity', d.equity)}<tr><td>Profit / (loss) not yet transferred to capital</td><td class="n">${fmtAcc(d.profit)}</td></tr><tr class="sub"><td>Total equity</td><td class="n">${fmtAcc(d.totalEquity)}</td></tr>
+  <tr class="tot"><td>Total liabilities &amp; equity ${Math.abs(d.difference) < 0.01 ? '<span class="ok">✓</span>' : '<span class="bad">difference ' + fmt(d.difference) + '</span>'}</td><td class="n">${fmtAcc(d.totalLiabilities + d.totalEquity)}</td></tr></table></div></div>`;
+      }
+      function exportBS() {
+        const d = lastBS; if (!d || d.__err) return; const rows = [['Section', 'Account', 'Location', 'Amount']]; d.assets.forEach(x => rows.push(['Assets', x.name, x.location, x.amount])); rows.push(['', 'Total assets', '', d.totalAssets]);
+        d.liabilities.forEach(x => rows.push(['Liabilities', x.name, x.location, x.amount])); d.equity.forEach(x => rows.push(['Equity', x.name, x.location, x.amount])); rows.push(['Equity', 'Profit / (loss) for period', '', d.profit]);
+        rows.push(['', 'Total liabilities & equity', '', r2(d.totalLiabilities + d.totalEquity)]); offerFile(`${C().name} - Balance Sheet ${d.asAt}${fileTag()}.csv`, csvText(rows));
+      }
 
-/* ---------- Chart of accounts ---------- */
-let coaLoc='';
-const locOpts=(sel,blank='No location')=>`<option value="">${blank}</option>`+(C().locations||[]).map(l=>`<option value="${esc(l)}"${l===sel?' selected':''}>${esc(l)}</option>`).join('');
-async function bookCall(method,sub,body,okMsg){const b=await act(()=>api(method,BP()+sub,body),okMsg);if(b&&b.id){putBook(b);render();}return b;}
-function coa(){const sm=need(`${BP()}/reports/summary`)||{balances:{},used:[]};const used=new Set(sm.used||[]),b=sm.balances||{},w=canPost(),L=C().locations||[];
-  if(coaLoc&&coaLoc!=='__none'&&!L.includes(coaLoc))coaLoc='';
-  const list=sortedAccounts().filter(a=>!coaLoc||(coaLoc==='__none'?!a.location:a.location===coaLoc));
-  const cnt=l=>C().accounts.filter(a=>a.location===l).length;
-  const locCard=`<div class="card"><h2>Locations</h2><p class="muted small">Locations are the branches, sites or cities this client works from. Give each account a location to see reports for one location at a time.</p>
-  ${L.length?`<div class="scroll"><table><tr><th>Location</th><th class="n">Accounts</th>${w?'<th></th>':''}</tr>${L.map((l,i)=>`<tr><td>${esc(l)}</td><td class="n">${cnt(l)}</td>${w?`<td style="white-space:nowrap"><button class="btn sec sm" onclick="renLoc(${i})">Rename</button> <button class="btn del sm" onclick="delLoc(${i})">Remove</button></td>`:''}</tr>`).join('')}</table></div>`:'<p class="muted">No locations yet.</p>'}
-  ${w?`<div class="row" style="margin-top:10px"><div style="flex:1;min-width:200px"><label for="nLoc">New location</label><input id="nLoc" placeholder="e.g. Okara head office"></div><button class="btn" onclick="addLoc()">Add location</button></div>`:''}</div>`;
-  const addCard=w?`<div class="card"><h2>Add account</h2><div class="row"><div><label for="nCode">Code</label><input id="nCode" style="width:110px" placeholder="5114"></div>
+      /* ---------- Chart of accounts ---------- */
+      let coaLoc = '';
+      const locOpts = (sel, blank = 'No location') => `<option value="">${blank}</option>` + (C().locations || []).map(l => `<option value="${esc(l)}"${l === sel ? ' selected' : ''}>${esc(l)}</option>`).join('');
+      async function bookCall(method, sub, body, okMsg) { const b = await act(() => api(method, BP() + sub, body), okMsg); if (b && b.id) { putBook(b); render(); } return b; }
+      function coa() {
+        const sm = need(`${BP()}/reports/summary`) || { balances: {}, used: [] }; const used = new Set(sm.used || []), b = sm.balances || {}, w = canPost(), L = C().locations || [];
+        if (coaLoc && coaLoc !== '__none' && !L.includes(coaLoc)) coaLoc = '';
+        const list = sortedAccounts().filter(a => !coaLoc || (coaLoc === '__none' ? !a.location : a.location === coaLoc));
+        const cnt = l => C().accounts.filter(a => a.location === l).length;
+        const locCard = `<div class="card"><h2>Locations</h2><p class="muted small">Locations are the branches, sites or cities this client works from. Give each account a location to see reports for one location at a time.</p>
+  ${L.length ? `<div class="scroll"><table><tr><th>Location</th><th class="n">Accounts</th>${w ? '<th></th>' : ''}</tr>${L.map((l, i) => `<tr><td>${esc(l)}</td><td class="n">${cnt(l)}</td>${w ? `<td style="white-space:nowrap"><button class="btn sec sm" onclick="renLoc(${i})">Rename</button> <button class="btn del sm" onclick="delLoc(${i})">Remove</button></td>` : ''}</tr>`).join('')}</table></div>` : '<p class="muted">No locations yet.</p>'}
+  ${w ? `<div class="row" style="margin-top:10px"><div style="flex:1;min-width:200px"><label for="nLoc">New location</label><input id="nLoc" placeholder="e.g. Okara head office"></div><button class="btn" onclick="addLoc()">Add location</button></div>` : ''}</div>`;
+        const addCard = w ? `<div class="card"><h2>Add account</h2><div class="row"><div><label for="nCode">Code</label><input id="nCode" style="width:110px" placeholder="5114"></div>
   <div style="flex:1;min-width:200px"><label for="nName">Account name</label><input id="nName"></div>
-  <div><label for="nType">Type</label><select id="nType">${TYPES.map(t=>`<option>${t}</option>`).join('')}</select></div>
-  <div><label for="nAccLoc">Location</label><select id="nAccLoc">${locOpts('')}</select></div><button class="btn" onclick="addAcc()">Add</button></div><p id="aMsg"></p></div>`:'';
-  return addCard+`<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Chart of accounts (${C().accounts.length})</h2>
-  ${L.length?`<div><label for="coaF">Show</label><select id="coaF" onchange="coaLoc=this.value;render()"><option value="">All locations</option>${L.map(l=>`<option value="${esc(l)}"${l===coaLoc?' selected':''}>${esc(l)}</option>`).join('')}<option value="__none"${coaLoc==='__none'?' selected':''}>No location</option></select></div>`:''}</div>
-  <div class="scroll"><table><tr><th>Code</th><th>Name</th><th>Type</th><th>Location</th><th class="n">Balance</th>${w?'<th></th>':''}</tr>
-  ${list.map(a=>`<tr><td>${esc(a.code)}</td><td>${w?`<input aria-label="Account name" value="${esc(a.name)}" onchange="renAcc('${jsq(a.code)}',this.value)" style="width:100%;min-width:180px">`:esc(a.name)}</td><td>${esc(a.type)}</td>
-  <td>${w?`<select aria-label="Location" onchange="setAccLoc('${jsq(a.code)}',this.value)" style="min-width:150px">${locOpts(a.location)}</select>`:esc(a.location)||'<span class="muted">–</span>'}</td>
-  <td class="n">${fmtDC(b[a.code]||0)}</td>${w?`<td>${used.has(a.code)?'<span class="muted small">in use</span>':`<button class="btn del sm" onclick="delAcc('${jsq(a.code)}')">Delete</button>`}</td>`:''}</tr>`).join('')}</table></div></div>`+locCard;}
-function addAcc(){if(!canPost())return;const code=$('#nCode').value.trim(),name=$('#nName').value.trim(),type=$('#nType').value,location=$('#nAccLoc').value;
-  if(!code||!name){$('#aMsg').innerHTML='<span class="bad">Enter a code and a name.</span>';return;}
-  if(C().accounts.some(a=>a.code===code)){$('#aMsg').innerHTML='<span class="bad">That code already exists.</span>';return;}
-  bookCall('POST','/accounts',{code,name,type,location},'Account added');}
-function renAcc(code,name){if(!canPost()||!name.trim())return;bookCall('PATCH','/accounts/'+enc(code),{name:name.trim()},'Account renamed');}
-function setAccLoc(code,loc){if(!canPost())return;bookCall('PATCH','/accounts/'+enc(code),{location:loc},loc?'Location set to '+loc:'Location removed');}
-async function delAcc(code){if(!canPost()||!await ask('Delete account '+esc(code)+'?','Delete',true))return;bookCall('DELETE','/accounts/'+enc(code),undefined,'Account deleted');}
-function addLoc(){if(!canPost())return;const n=$('#nLoc').value.trim().replace(/\s+/g,' ');if(!n)return toast('Enter the location name.',true);bookCall('POST','/locations',{name:n},'Location added');}
-async function renLoc(i){if(!canPost())return;const old=C().locations[i];const n=((await askInput('New name for '+esc(old),old))||'').replace(/\s+/g,' ');
-  if(!n||n===old)return;if(locSel===old)locSel=n;if(coaLoc===old)coaLoc=n;bookCall('PATCH','/locations',{from:old,to:n},'Location renamed');}
-async function delLoc(i){if(!canPost())return;const c=C(),l=c.locations[i],n=c.accounts.filter(a=>a.location===l).length;
-  if(!await ask(`Remove the location ${esc(l)}?${n?` ${n} account${n>1?'s':''} will be left with no location.`:''}`,'Remove',true))return;bookCall('POST','/locations/remove',{name:l},'Location removed');}
+  <div><label for="nType">Type</label><select id="nType">${TYPES.map(t => `<option>${t}</option>`).join('')}</select></div>
+  <div><label for="nAccLoc">Location</label><select id="nAccLoc">${locOpts('')}</select></div><button class="btn" onclick="addAcc()">Add</button></div><p id="aMsg"></p></div>` : '';
+        return addCard + `<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Chart of accounts (${C().accounts.length})</h2>
+  ${L.length ? `<div><label for="coaF">Show</label><select id="coaF" onchange="coaLoc=this.value;render()"><option value="">All locations</option>${L.map(l => `<option value="${esc(l)}"${l === coaLoc ? ' selected' : ''}>${esc(l)}</option>`).join('')}<option value="__none"${coaLoc === '__none' ? ' selected' : ''}>No location</option></select></div>` : ''}</div>
+  <div class="scroll"><table><tr><th>Code</th><th>Name</th><th>Type</th><th>Location</th><th class="n">Balance</th>${w ? '<th></th>' : ''}</tr>
+  ${list.map(a => `<tr><td>${esc(a.code)}</td><td>${w ? `<input aria-label="Account name" value="${esc(a.name)}" onchange="renAcc('${jsq(a.code)}',this.value)" style="width:100%;min-width:180px">` : esc(a.name)}</td><td>${esc(a.type)}</td>
+  <td>${w ? `<select aria-label="Location" onchange="setAccLoc('${jsq(a.code)}',this.value)" style="min-width:150px">${locOpts(a.location)}</select>` : esc(a.location) || '<span class="muted">–</span>'}</td>
+  <td class="n">${fmtDC(b[a.code] || 0)}</td>${w ? `<td>${used.has(a.code) ? '<span class="muted small">in use</span>' : `<button class="btn del sm" onclick="delAcc('${jsq(a.code)}')">Delete</button>`}</td>` : ''}</tr>`).join('')}</table></div></div>` + locCard;
+      }
+      function addAcc() {
+        if (!canPost()) return; const code = $('#nCode').value.trim(), name = $('#nName').value.trim(), type = $('#nType').value, location = $('#nAccLoc').value;
+        if (!code || !name) { $('#aMsg').innerHTML = '<span class="bad">Enter a code and a name.</span>'; return; }
+        if (C().accounts.some(a => a.code === code)) { $('#aMsg').innerHTML = '<span class="bad">That code already exists.</span>'; return; }
+        bookCall('POST', '/accounts', { code, name, type, location }, 'Account added');
+      }
+      function renAcc(code, name) { if (!canPost() || !name.trim()) return; bookCall('PATCH', '/accounts/' + enc(code), { name: name.trim() }, 'Account renamed'); }
+      function setAccLoc(code, loc) { if (!canPost()) return; bookCall('PATCH', '/accounts/' + enc(code), { location: loc }, loc ? 'Location set to ' + loc : 'Location removed'); }
+      async function delAcc(code) { if (!canPost() || !await ask('Delete account ' + esc(code) + '?', 'Delete', true)) return; bookCall('DELETE', '/accounts/' + enc(code), undefined, 'Account deleted'); }
+      function addLoc() { if (!canPost()) return; const n = $('#nLoc').value.trim().replace(/\s+/g, ' '); if (!n) return toast('Enter the location name.', true); bookCall('POST', '/locations', { name: n }, 'Location added'); }
+      async function renLoc(i) {
+        if (!canPost()) return; const old = C().locations[i]; const n = ((await askInput('New name for ' + esc(old), old)) || '').replace(/\s+/g, ' ');
+        if (!n || n === old) return; if (locSel === old) locSel = n; if (coaLoc === old) coaLoc = n; bookCall('PATCH', '/locations', { from: old, to: n }, 'Location renamed');
+      }
+      async function delLoc(i) {
+        if (!canPost()) return; const c = C(), l = c.locations[i], n = c.accounts.filter(a => a.location === l).length;
+        if (!await ask(`Remove the location ${esc(l)}?${n ? ` ${n} account${n > 1 ? 's' : ''} will be left with no location.` : ''}`, 'Remove', true)) return; bookCall('POST', '/locations/remove', { name: l }, 'Location removed');
+      }
 
-/* ---------- Clients & backup ---------- */
-function clients(){const c=C(),m=canManage();
-  return `${!S.clients.length?`<div class="card"><h2>Welcome</h2><p>${m?'Add your first client below. Each client gets its own books with a standard chart of accounts you can edit.':'No client books are assigned to you yet.'}</p></div>`:''}
-  ${m?`<div class="card"><h2>Add client</h2><div class="row"><div style="flex:1;min-width:200px"><label for="cName">Client or business name</label><input id="cName"></div>
+      /* ---------- Clients & backup ---------- */
+      function clients() {
+        const c = C(), m = canManage();
+        return `${!S.clients.length ? `<div class="card"><h2>Welcome</h2><p>${m ? 'Add your first client below. Each client gets its own books with a standard chart of accounts you can edit.' : 'No client books are assigned to you yet.'}</p></div>` : ''}
+  ${m ? `<div class="card"><h2>Add client</h2><div class="row"><div style="flex:1;min-width:200px"><label for="cName">Client or business name</label><input id="cName"></div>
   <div><label for="cNtn">NTN</label><input id="cNtn"></div><div style="flex:1;min-width:200px"><label for="cAddr">Address</label><input id="cAddr"></div>
-  <div><label for="cFy">Financial year starts</label><select id="cFy">${MONTHS.map((mn,i)=>`<option value="${i+1}"${i===6?' selected':''}>${mn}</option>`).join('')}</select></div>
-  <button class="btn" onclick="addClient()">Add client</button></div></div>`:''}
-  ${c?`<div class="card"><h2>Current client: ${esc(c.name)}</h2><div class="row"><div style="flex:1;min-width:200px"><label for="eName">Name</label><input id="eName" value="${esc(c.name)}"></div>
+  <div><label for="cFy">Financial year starts</label><select id="cFy">${MONTHS.map((mn, i) => `<option value="${i + 1}"${i === 6 ? ' selected' : ''}>${mn}</option>`).join('')}</select></div>
+  <button class="btn" onclick="addClient()">Add client</button></div></div>`: ''}
+  ${c ? `<div class="card"><h2>Current client: ${esc(c.name)}</h2><div class="row"><div style="flex:1;min-width:200px"><label for="eName">Name</label><input id="eName" value="${esc(c.name)}"></div>
   <div><label for="eNtn">NTN</label><input id="eNtn" value="${esc(c.ntn)}"></div><div style="flex:1;min-width:200px"><label for="eAddr">Address</label><input id="eAddr" value="${esc(c.address)}"></div>
-  <div><label for="eFy">Financial year starts</label><select id="eFy">${MONTHS.map((mn,i)=>`<option value="${i+1}"${i+1===c.fyStart?' selected':''}>${mn}</option>`).join('')}</select></div>
-  <button class="btn" onclick="updClient()">Save</button>${m?'<button class="btn del" onclick="delClient()">Delete client</button>':''}</div>
-  <p class="muted small">${c.voucherCount} vouchers · ${c.accounts.length} accounts · ${(c.locations||[]).length} locations</p></div>`:''}
-  <div class="card"><h2>Backup${m?' &amp; restore':''}</h2><p class="muted">Download a backup of ${m?'every client':'the clients you work on'} regularly and keep it safe. The file also works with the old single-page ledger.${m?' Restoring a backup (old or new) replaces each client in the file with the copy in the file, including its vouchers. Clients not in the file are not touched.':''}</p>
+  <div><label for="eFy">Financial year starts</label><select id="eFy">${MONTHS.map((mn, i) => `<option value="${i + 1}"${i + 1 === c.fyStart ? ' selected' : ''}>${mn}</option>`).join('')}</select></div>
+  <button class="btn" onclick="updClient()">Save</button>${m ? '<button class="btn del" onclick="delClient()">Delete client</button>' : ''}</div>
+  <p class="muted small">${c.voucherCount} vouchers · ${c.accounts.length} accounts · ${(c.locations || []).length} locations</p></div>` : ''}
+  <div class="card"><h2>Backup${m ? ' &amp; restore' : ''}</h2><p class="muted">Download a backup of ${m ? 'every client' : 'the clients you work on'} regularly and keep it safe. The file also works with the old single-page ledger.${m ? ' Restoring a backup (old or new) replaces each client in the file with the copy in the file, including its vouchers. Clients not in the file are not touched.' : ''}</p>
   <div class="row"><button class="btn" onclick="backup()">Download backup</button>
-  ${m?`<label class="btn sec" style="display:inline-flex;align-items:center;color:var(--ink);font-size:15px">Restore from backup<input type="file" accept=".json,application/json" style="display:none" onchange="restore(this.files[0]);this.value=''"></label>`:''}</div></div>`;}
-async function addClient(){if(!canManage())return;const n=$('#cName').value.trim();if(!n)return toast('Enter the client name.',true);
-  const b=await act(()=>api('POST','/books',{name:n,ntn:$('#cNtn').value.trim(),address:$('#cAddr').value.trim(),fyStart:+$('#cFy').value||7}),'Client added');
-  if(b&&b.id){putBook(b);S.activeId=b.id;rememberActive();tab='dash';render();}}
-function updClient(){if(!canPost())return;bookCall('PATCH','',{name:$('#eName').value.trim(),ntn:$('#eNtn').value.trim(),address:$('#eAddr').value.trim(),fyStart:+$('#eFy').value},'Client saved');}
-async function delClient(){if(!canManage())return;const c=C();if(!await askText(`Type <b>${esc(c.name)}</b> to delete this client and all ${c.voucherCount} vouchers permanently.`,c.name))return;
-  if(await act(()=>api('DELETE',BP()),'Client deleted')){S.clients=S.clients.filter(x=>x.id!==c.id);S.activeId=(S.clients[0]||{}).id||null;rememberActive();render();}}
-async function backup(){try{toast('Preparing backup…');const d=await api('GET','/backup');offerFile('GL backup '+today()+'.json',JSON.stringify(d,null,1));}catch(e){toast(e.message,true);}}
-function restore(file){if(!file||!canManage())return;const r=new FileReader();r.onload=async()=>{let d;try{d=JSON.parse(r.result);if(!Array.isArray(d.clients))throw 0;}catch(e){return toast('That file is not a valid ledger backup.',true);}
-  const nv=d.clients.reduce((s,c)=>s+((c&&c.vouchers)||[]).length,0);
-  if(!await ask(`Restore ${d.clients.length} clients and ${nv} vouchers from this backup? Clients with the same identity here are replaced by the copy in the file.`,'Restore'))return;
-  toast('Restoring…');const rep=await act(()=>api('POST','/restore',d));if(!rep)return;await loadBooks();if(!C())S.activeId=(S.clients[0]||{}).id||null;tab='dash';render();
-  const notes=[...rep.skipped.map(s=>'Skipped: '+s),...rep.renumbered.map(s=>'Renumbered: '+s)];
-  dialog(`<h3 style="margin-top:0">Backup restored</h3><p>${rep.clients} clients and ${rep.vouchers} vouchers restored.</p>${notes.length?`<ul class="small">${notes.slice(0,50).map(n=>`<li>${esc(n)}</li>`).join('')}</ul>${notes.length>50?`<p class="muted small">…and ${notes.length-50} more.</p>`:''}`:''}<div class="row"><button class="btn" id="dNo">Close</button></div>`);$('#dNo').onclick=closeDlg;};r.readAsText(file);}
+  ${m ? `<label class="btn sec" style="display:inline-flex;align-items:center;color:var(--ink);font-size:15px">Restore from backup<input type="file" accept=".json,application/json" style="display:none" onchange="restore(this.files[0]);this.value=''"></label>` : ''}</div></div>`;
+      }
+      async function addClient() {
+        if (!canManage()) return; const n = $('#cName').value.trim(); if (!n) return toast('Enter the client name.', true);
+        const b = await act(() => api('POST', '/books', { name: n, ntn: $('#cNtn').value.trim(), address: $('#cAddr').value.trim(), fyStart: +$('#cFy').value || 7 }), 'Client added');
+        if (b && b.id) { putBook(b); S.activeId = b.id; rememberActive(); tab = 'dash'; render(); }
+      }
+      function updClient() { if (!canPost()) return; bookCall('PATCH', '', { name: $('#eName').value.trim(), ntn: $('#eNtn').value.trim(), address: $('#eAddr').value.trim(), fyStart: +$('#eFy').value }, 'Client saved'); }
+      async function delClient() {
+        if (!canManage()) return; const c = C(); if (!await askText(`Type <b>${esc(c.name)}</b> to delete this client and all ${c.voucherCount} vouchers permanently.`, c.name)) return;
+        if (await act(() => api('DELETE', BP()), 'Client deleted')) { S.clients = S.clients.filter(x => x.id !== c.id); S.activeId = (S.clients[0] || {}).id || null; rememberActive(); render(); }
+      }
+      async function backup() { try { toast('Preparing backup…'); const d = await api('GET', '/backup'); offerFile('GL backup ' + today() + '.json', JSON.stringify(d, null, 1)); } catch (e) { toast(e.message, true); } }
+      function restore(file) {
+        if (!file || !canManage()) return; const r = new FileReader(); r.onload = async () => {
+          let d; try { d = JSON.parse(r.result); if (!Array.isArray(d.clients)) throw 0; } catch (e) { return toast('That file is not a valid ledger backup.', true); }
+          const nv = d.clients.reduce((s, c) => s + ((c && c.vouchers) || []).length, 0);
+          if (!await ask(`Restore ${d.clients.length} clients and ${nv} vouchers from this backup? Clients with the same identity here are replaced by the copy in the file.`, 'Restore')) return;
+          toast('Restoring…'); const rep = await act(() => api('POST', '/restore', d)); if (!rep) return; await loadBooks(); if (!C()) S.activeId = (S.clients[0] || {}).id || null; tab = 'dash'; render();
+          const notes = [...rep.skipped.map(s => 'Skipped: ' + s), ...rep.renumbered.map(s => 'Renumbered: ' + s)];
+          dialog(`<h3 style="margin-top:0">Backup restored</h3><p>${rep.clients} clients and ${rep.vouchers} vouchers restored.</p>${notes.length ? `<ul class="small">${notes.slice(0, 50).map(n => `<li>${esc(n)}</li>`).join('')}</ul>${notes.length > 50 ? `<p class="muted small">…and ${notes.length - 50} more.</p>` : ''}` : ''}<div class="row"><button class="btn" id="dNo">Close</button></div>`); $('#dNo').onclick = closeDlg;
+        }; r.readAsText(file);
+      }
 
-/* ---------- Users & access (admin only) ---------- */
-function usersTab(){const list=need('/users');if(!list)return loadingCard();if(list.__err)return errCard(list.__err);
-  const all=[...S.clients].sort((a,b)=>a.name.localeCompare(b.name)),nm=id=>(all.find(c=>c.id===id)||{}).name;
-  return `<div class="card"><h2>Who can sign in</h2>
+      /* ---------- Users & access (admin only) ---------- */
+      function usersTab() {
+        const list = need('/users'); if (!list) return loadingCard(); if (list.__err) return errCard(list.__err);
+        const all = [...S.clients].sort((a, b) => a.name.localeCompare(b.name)), nm = id => (all.find(c => c.id === id) || {}).name;
+        return `<div class="card"><h2>Who can sign in</h2>
   <p>Each person has their own username and password. <b>Accountants</b> and <b>Clients</b> can post vouchers and edit the chart of accounts and locations, but only in the client books you tick for them, never in anyone else's. <b>Admins</b> see and change everything and manage users.</p>
-  <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Client books</th><th></th></tr></thead>${list.map(u=>`<tr><td data-l="Name">${esc(u.name)}${u.active?'':' <span class="pill">switched off</span>'}${u.mustChangePassword?' <span class="muted small">· has not set own password yet</span>':''}</td>
-    <td data-l="Username">${esc(u.username)}</td><td data-l="Role">${esc(ROLE_LABEL[u.role])}</td><td data-l="Client books">${u.role==='admin'?'<span class="muted">All</span>':u.bookIds.length?u.bookIds.map(id=>esc(nm(id)||'?')).join(', '):'<span class="muted">None yet</span>'}</td>
-    <td style="white-space:nowrap"><button class="btn sec sm" onclick="editUser(${u.id})">Change</button>${u.id===me.id?'':` <button class="btn del sm" onclick="removeUser(${u.id})">Remove</button>`}</td></tr>`).join('')}</table></div></div>
-  <div class="card"><h2>Add a person</h2><button class="btn" onclick="editUser(0)">Add a person</button><p class="muted small">You give them a first password. They must choose their own the first time they sign in.</p></div>`;}
-function editUser(id){const list=cache['/users']||[];const u=list.find(x=>x.id===id)||{id:0,name:'',username:'',role:'accountant',active:true,bookIds:[]};
-  const all=[...S.clients].sort((a,b)=>a.name.localeCompare(b.name));
-  dialog(`<h3 style="margin-top:0">${id?'Change '+esc(u.name):'Add a person'}</h3><div style="display:grid;gap:10px">
+  <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Client books</th><th></th></tr></thead>${list.map(u => `<tr><td data-l="Name">${esc(u.name)}${u.active ? '' : ' <span class="pill">switched off</span>'}${u.mustChangePassword ? ' <span class="muted small">· has not set own password yet</span>' : ''}</td>
+    <td data-l="Username">${esc(u.username)}</td><td data-l="Role">${esc(ROLE_LABEL[u.role])}</td><td data-l="Client books">${u.role === 'admin' ? '<span class="muted">All</span>' : u.bookIds.length ? u.bookIds.map(id => esc(nm(id) || '?')).join(', ') : '<span class="muted">None yet</span>'}</td>
+    <td style="white-space:nowrap"><button class="btn sec sm" onclick="editUser(${u.id})">Change</button>${u.id === me.id ? '' : ` <button class="btn del sm" onclick="removeUser(${u.id})">Remove</button>`}</td></tr>`).join('')}</table></div></div>
+  <div class="card"><h2>Add a person</h2><button class="btn" onclick="editUser(0)">Add a person</button><p class="muted small">You give them a first password. They must choose their own the first time they sign in.</p></div>`;
+      }
+      function editUser(id) {
+        const list = cache['/users'] || []; const u = list.find(x => x.id === id) || { id: 0, name: '', username: '', role: 'accountant', active: true, bookIds: [] };
+        const all = [...S.clients].sort((a, b) => a.name.localeCompare(b.name));
+        dialog(`<h3 style="margin-top:0">${id ? 'Change ' + esc(u.name) : 'Add a person'}</h3><div style="display:grid;gap:10px">
   <div><label for="uName">Name</label><input id="uName" style="width:100%" value="${esc(u.name)}"></div>
-  <div><label for="uUser">Username (small letters, no spaces)</label><input id="uUser" style="width:100%" autocapitalize="none" value="${esc(u.username)}" ${id?'disabled':''}></div>
-  <div><label for="uRole">Role</label><select id="uRole" style="width:100%">${['accountant','client','admin'].map(r=>`<option value="${r}"${u.role===r?' selected':''}>${ROLE_LABEL[r]}</option>`).join('')}</select></div>
-  <div><label for="uPw">${id?'New password (leave empty to keep the current one)':'First password (at least 8 characters)'}</label><input id="uPw" type="text" autocomplete="off" style="width:100%"></div>
-  ${id&&id!==me.id?`<label class="chk"><input type="checkbox" id="uAct"${u.active?' checked':''}> Allowed to sign in</label>`:''}
-  <div id="uBooksBox"><label>Client books this person can open</label><div class="chks">${all.length?all.map(c=>`<label class="chk"><input type="checkbox" class="uBook" value="${esc(c.id)}"${u.bookIds.includes(c.id)?' checked':''}> ${esc(c.name)}</label>`).join(''):'<span class="muted small">No clients yet.</span>'}</div></div>
+  <div><label for="uUser">Username (small letters, no spaces)</label><input id="uUser" style="width:100%" autocapitalize="none" value="${esc(u.username)}" ${id ? 'disabled' : ''}></div>
+  <div><label for="uRole">Role</label><select id="uRole" style="width:100%">${['accountant', 'client', 'admin'].map(r => `<option value="${r}"${u.role === r ? ' selected' : ''}>${ROLE_LABEL[r]}</option>`).join('')}</select></div>
+  <div><label for="uPw">${id ? 'New password (leave empty to keep the current one)' : 'First password (at least 8 characters)'}</label><input id="uPw" type="text" autocomplete="off" style="width:100%"></div>
+  ${id && id !== me.id ? `<label class="chk"><input type="checkbox" id="uAct"${u.active ? ' checked' : ''}> Allowed to sign in</label>` : ''}
+  <div id="uBooksBox"><label>Client books this person can open</label><div class="chks">${all.length ? all.map(c => `<label class="chk"><input type="checkbox" class="uBook" value="${esc(c.id)}"${u.bookIds.includes(c.id) ? ' checked' : ''}> ${esc(c.name)}</label>`).join('') : '<span class="muted small">No clients yet.</span>'}</div></div>
   <p id="uMsg" class="bad" style="margin:0"></p><div class="row"><button class="btn" id="dOk">Save</button><button class="btn sec" id="dNo">Cancel</button></div></div>`);
-  const sync=()=>{$('#uBooksBox').style.display=$('#uRole').value==='admin'?'none':'';};$('#uRole').onchange=sync;sync();
-  $('#dNo').onclick=closeDlg;
-  $('#dOk').onclick=async()=>{const body={name:$('#uName').value.trim(),role:$('#uRole').value,bookIds:[...document.querySelectorAll('.uBook:checked')].map(x=>x.value)};
-    const pw=$('#uPw').value;if(pw)body.password=pw;if($('#uAct'))body.active=$('#uAct').checked;if(!id)body.username=$('#uUser').value.trim().toLowerCase();
-    try{await api(id?'PATCH':'POST',id?'/users/'+id:'/users',body);invalidate();closeDlg();toast(id?'Saved':'Person added. Give them their username and first password.');
-      if(id===me.id)me=await api('GET','/auth/me');render();}catch(e){$('#uMsg').textContent=e.message;}};}
-async function removeUser(id){const u=(cache['/users']||[]).find(x=>x.id===id);if(!u)return;
-  if(!await ask(`Remove ${esc(u.name)}? They will no longer be able to sign in. Their vouchers stay in the books.`,'Remove',true))return;
-  if(await act(()=>api('DELETE','/users/'+id),'Removed'))render();}
+        const sync = () => { $('#uBooksBox').style.display = $('#uRole').value === 'admin' ? 'none' : ''; }; $('#uRole').onchange = sync; sync();
+        $('#dNo').onclick = closeDlg;
+        $('#dOk').onclick = async () => {
+          const body = { name: $('#uName').value.trim(), role: $('#uRole').value, bookIds: [...document.querySelectorAll('.uBook:checked')].map(x => x.value) };
+          const pw = $('#uPw').value; if (pw) body.password = pw; if ($('#uAct')) body.active = $('#uAct').checked; if (!id) body.username = $('#uUser').value.trim().toLowerCase();
+          try {
+            await api(id ? 'PATCH' : 'POST', id ? '/users/' + id : '/users', body); invalidate(); closeDlg(); toast(id ? 'Saved' : 'Person added. Give them their username and first password.');
+            if (id === me.id) me = await api('GET', '/auth/me'); render();
+          } catch (e) { $('#uMsg').textContent = e.message; }
+        };
+      }
+      async function removeUser(id) {
+        const u = (cache['/users'] || []).find(x => x.id === id); if (!u) return;
+        if (!await ask(`Remove ${esc(u.name)}? They will no longer be able to sign in. Their vouchers stay in the books.`, 'Remove', true)) return;
+        if (await act(() => api('DELETE', '/users/' + id), 'Removed')) render();
+      }
 
-Object.assign(window,{go,editV,delV,exportVouchers,exportLedger,exportTB,exportPL,exportBS,printable,addAcc,renAcc,delAcc,setAccLoc,addLoc,renLoc,delLoc,setLocSel,
-  addClient,updClient,delClient,backup,restore,editUser,removeUser,signOut,retry,lg,
-  get vFilter(){return vFilter},get plR(){return plR}});
-Object.defineProperty(window,'tbDate',{get:()=>tbDate,set:v=>{tbDate=v;}});
-Object.defineProperty(window,'bsDate',{get:()=>bsDate,set:v=>{bsDate=v;}});
-Object.defineProperty(window,'coaLoc',{get:()=>coaLoc,set:v=>{coaLoc=v;}});
-window.render=render;
+      Object.assign(window, {
+        go, editV, delV, exportVouchers, exportLedger, exportTB, exportPL, exportBS, printable, addAcc, renAcc, delAcc, setAccLoc, addLoc, renLoc, delLoc, setLocSel,
+        addClient, updClient, delClient, backup, restore, editUser, removeUser, signOut, retry, lg,
+        get vFilter() { return vFilter }, get plR() { return plR }
+      });
+      Object.defineProperty(window, 'tbDate', { get: () => tbDate, set: v => { tbDate = v; } });
+      Object.defineProperty(window, 'bsDate', { get: () => bsDate, set: v => { bsDate = v; } });
+      Object.defineProperty(window, 'coaLoc', { get: () => coaLoc, set: v => { coaLoc = v; } });
+      window.render = render;
 
-$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg'){const n=$('#dNo');n?n.click():closeDlg();}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#dlg').classList.contains('on')){const n=$('#dNo');n?n.click():closeDlg();}});
+      $('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg') { const n = $('#dNo'); n ? n.click() : closeDlg(); } });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#dlg').classList.contains('on')) { const n = $('#dNo'); n ? n.click() : closeDlg(); } });
 
-/* ================= Start ================= */
-async function start(){try{if(TOKEN&&!me)me=await api('GET','/auth/me');if(me&&!me.mustChangePassword)await loadBooks();}
-  catch(e){if(TOKEN&&me){$('#main').innerHTML=errCard(e.message);booted=true;return;}}
-  booted=true;render();}
-render();start();
-}
-</script>
+      /* ================= Start ================= */
+      async function start() {
+        try { if (TOKEN && !me) me = await api('GET', '/auth/me'); if (me && !me.mustChangePassword) await loadBooks(); }
+        catch (e) { if (TOKEN && me) { $('#main').innerHTML = errCard(e.message); booted = true; return; } }
+        booted = true; render();
+      }
+      render(); start();
+    }
+  </script>
 </body>
+
 </html>
